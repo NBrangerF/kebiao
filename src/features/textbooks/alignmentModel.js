@@ -72,7 +72,7 @@ export function alignmentUnits(record) {
 export function pointIndex(subject) {
     const index = new Map()
     for (const standard of subject?.standards || []) {
-        for (const item of standard.indicators || []) index.set(item.code, { text: item.text, standard: standard.code, title: standard.level2 || standard.title, level1: standard.level1, grades: standard.grades || [] })
+        for (const item of standard.indicators || []) index.set(item.code, { text: item.text, standard: standard.code, title: standard.level2 || standard.title, level1: standard.level1, grades: standard.grades || [], pages: item.pages || [] })
     }
     return index
 }

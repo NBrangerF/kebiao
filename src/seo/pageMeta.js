@@ -138,10 +138,24 @@ export function textbookAlignmentMeta(book) {
     )
 }
 
-export function textbookUnitMeta(unit, book) {
+const GRADE_NAMES = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+
+// teaching: unitTeaching() of a unit whose page leads with the 课标 要点 and 课堂学习目标 (人教版 数学)
+export function textbookUnitMeta(unit, book, teaching = null) {
     // Some tables of contents repeat a unit heading, so the page keeps titles unique.
     const pageLabel = unit.printed_page ? `第 ${unit.printed_page} 页` : unit.pdf_page ? `PDF 第 ${unit.pdf_page} 页` : ''
     const bookTitle = unit.textbook_title || book?.title || ''
+    const answered = [teaching?.taught.length || teaching?.children.length ? '课标要求' : '', teaching?.withGoals.length ? '教学目标' : ''].filter(Boolean)
+    if (answered.length) {
+        const name = unit.title.replace(/^\*?\d+\.(?:\d+(?:\.\d+)*)?\s*/u, '')
+        const bookName = `${book.edition_name}${bookTitle.replace(/(\d)年级/u, (match, grade) => `${GRADE_NAMES[grade]}年级`)}`
+        const point = teaching.taught[0] || teaching.children[0]?.taught[0]
+        return page(
+            `${name}：${answered.join('与')} · ${bookName}${pageLabel ? `（${pageLabel}）` : ''}`,
+            `${bookName}「${name}」的${answered.join('和')}。${point ? `课标原文：${point.text}${point.pages.length ? `（第 ${point.pages.join('、')} 页）` : ''}` : ''}${teaching.withGoals.length ? `教学目标：${teaching.withGoals[0].goals.items[0][0]}` : ''}`,
+            `/textbook-units/${unit.entry_id || unit.unit_id}`
+        )
+    }
     // 人教版 and 北师大版 数学7上 both have 「第五章 一元一次方程」: the edition keeps the two pages apart
     return page(
         `${unit.title}${pageLabel ? `（${pageLabel}）` : ''} · ${bookTitle}${book?.edition_name ? `（${book.edition_name}）` : ''}`,

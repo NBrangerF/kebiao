@@ -11,6 +11,8 @@ import {
     conceptsMeta, conceptMeta, subjectSkeletonMeta, knowledgeGraphMeta
 } from '../src/seo/pageMeta.js'
 import { logoSvg } from '../src/brand/logo.js'
+import { pointIndex } from '../src/features/textbooks/alignmentModel.js'
+import { hasUnitTeaching, unitTeaching } from '../src/features/textbooks/unitTeaching.js'
 
 const DIST = 'dist'
 const DATA = 'public/data'
@@ -357,8 +359,20 @@ ${[...byUnit].map(([unit, lessons]) => section(unit, list([...lessons].map(([tit
         }
     }
     const alignRows = align => align.map(([code, relation, quote, source, page]) => `${link(`/standards/${code.replace(/\.\d+$/u, '')}#${code}`, code)} ${esc(RELATION_LABEL[relation])}：${esc(v2Points.get(code) || '')}<span class="kbp-note">（“${esc(quote)}”，${esc(SOURCE_LABEL(source, page))}）</span>`).join('<br>')
+    // 人教版 数学: the page opens with the 课标 要点 and 课堂学习目标, in the React page's words
+    const taughtPoints = pointIndex(v2Subjects.find(subject => subject.subject_slug === 'math'))
+    const teachingRecords = new Map(textbooks.filter(book => hasUnitTeaching(book) && hasAlignment(book.edition_id)).map(book => [book.edition_id, { record: readJson(`textbooks/national-lessons/${book.edition_id}.json`), toc: edition(book.edition_id).toc }]))
+    const pointItem = point => `${esc(point.text)} <span class="kbp-note">${link(`/standards/${point.code.replace(/\.\d+$/u, '')}#${point.code}`, point.code)} · ${esc([point.title, pagesNote(point.pages)].filter(Boolean).join(' · '))}${point.quote ? `<br>教材依据：“${esc(point.quote)}”（${esc(SOURCE_LABEL(point.source, point.page))}）` : ''}</span>`
+    const goalsHtml = lesson => `${lesson.name ? `<h3>${esc(lesson.name)}</h3>` : ''}${lesson.goals.take ? `<p>本课承担：${esc(lesson.goals.take)}</p>` : ''}<ol>${lesson.goals.items.map(([text, basis, from, show]) => `<li>${esc(text)}<span class="kbp-note"> 依据 ${esc(basis.join('、'))}「${esc(from)}」${show ? `<br>怎样算做到：${esc(show)}` : ''}</span></li>`).join('')}</ol>${lesson.goals.later ? `<p>留给后面：${esc(lesson.goals.later)}</p>` : ''}`
+    const teachingHtml = ({ taught, touched, withGoals, children }, book) => `${taught.length ? section('课标要求', `<p>《义务教育数学课程标准（2022年版2025年修订）》里，这一部分对应的要求：</p>${list(taught.map(pointItem))}`) : ''}
+${withGoals.length ? section('教学目标', withGoals.map(goalsHtml).join('')) : ''}
+${children.length ? section('各课的课标要求', list(children.map(child => `${link(`/textbook-units/${child.entry_id}`, child.title)}${list(child.taught.map(pointItem))}`))) : ''}
+${touched.length ? section('也涉及的课标要点', list(touched.map(pointItem))) : ''}
+<p class="kbp-note">哪一课教哪几条由 kebiao 逐课读教材后判断，教学目标由 kebiao 依据课标原文起草，都待老师核验。整本书见${link(`/textbooks/${book.edition_id}/standards`, '课标对应表')}。</p>`
     for (const unit of units) {
         const book = textbooksById.get(unit.edition_id)
+        const teachingRecord = teachingRecords.get(unit.edition_id)
+        const teaching = teachingRecord ? unitTeaching(unit, teachingRecord.toc, teachingRecord.record, taughtPoints) : null
         const unitCrumbs = [...crumbs, [book.title, `/textbooks/${book.edition_id}`], [unit.title, `/textbook-units/${unit.entry_id}`]]
         const aligned = []
         const seen = new Set()
@@ -369,16 +383,18 @@ ${[...byUnit].map(([unit, lessons]) => section(unit, list([...lessons].map(([tit
             aligned.push(`${link(`/standards/${item.code}${item.indicator ? `#${item.indicator}` : ''}`, `${found.standard.level2}（${found.subject.subject}${v2StageLabel(found.standard, found.subject)}）`)} <span class="kbp-note">${esc(item.indicator || item.code)} · 机器对齐，待核验</span>`)
         }
         for (const item of NEW_SUBJECTS.has(book.subject_slug) && aligned.length ? [] : unit.alignments || []) {
+            // the lesson-by-lesson judgment replaces the old machine matching here; what a person approved stays
+            if (hasUnitTeaching(book) && (teaching || item.review_status !== 'approved')) continue
             if (seen.has(item.standard_code) || !standardsByCode.has(item.standard_code)) continue
             seen.add(item.standard_code)
             aligned.push(`${standardLink(item.standard_code)}${item.review_status === 'approved' ? '' : ' <span class="kbp-note">机器对齐，待核验</span>'}`)
         }
-        add(textbookUnitMeta(unit, book), `${crumbNav(unitCrumbs)}
+        add(textbookUnitMeta(unit, book, teaching), `${crumbNav(unitCrumbs)}
 <p class="kbp-kicker">${esc([book.edition_name, book.title].join(' · '))}</p>
 <h1>${esc(unit.title)}</h1>
 <p class="kbp-lede">${unit.printed_page ? `教材第 ${esc(unit.printed_page)} 页起` : ''}</p>
-${[...(lessonsByUnit.get(unit.entry_id) || [])].length ? section('这个单元的课教哪几条课标', `${list([...lessonsByUnit.get(unit.entry_id)].slice(0, 16).map(([title, align]) => `<strong>${esc(title)}</strong><br>${alignRows(align)}`))}<p class="kbp-note">kebiao 逐课读教材后判断，待核验。整本书见${link(`/textbooks/${book.edition_id}/standards`, '课标对应表')}。</p>`) : ''}
-${aligned.length ? section('对应的课程标准', list(aligned)) : lessonsByUnit.has(unit.entry_id) ? '' : `<p class="kbp-note">这个单元还没有逐条对应的课标，可以在${link(`/subjects/${['art', 'music'].includes(book.subject_slug) ? 'arts' : book.subject_slug}`, `${['art', 'music'].includes(book.subject_slug) ? '艺术' : book.subject}课程标准`)}里按年级查找。</p>`}`, { jsonLd: [breadcrumbs(unitCrumbs)] })
+${teaching ? teachingHtml(teaching, book) : hasUnitTeaching(book) ? '' : [...(lessonsByUnit.get(unit.entry_id) || [])].length ? section('这个单元的课教哪几条课标', `${list([...lessonsByUnit.get(unit.entry_id)].slice(0, 16).map(([title, align]) => `<strong>${esc(title)}</strong><br>${alignRows(align)}`))}<p class="kbp-note">kebiao 逐课读教材后判断，待核验。整本书见${link(`/textbooks/${book.edition_id}/standards`, '课标对应表')}。</p>`) : ''}
+${aligned.length ? section('对应的课程标准', list(aligned)) : teaching || (lessonsByUnit.has(unit.entry_id) && !hasUnitTeaching(book)) ? '' : `<p class="kbp-note">这个单元还没有逐条对应的课标，可以在${link(`/subjects/${['art', 'music'].includes(book.subject_slug) ? 'arts' : book.subject_slug}`, `${['art', 'music'].includes(book.subject_slug) ? '艺术' : book.subject}课程标准`)}里按年级查找。</p>`}`, { jsonLd: [breadcrumbs(unitCrumbs)] })
     }
 }
 

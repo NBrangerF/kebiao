@@ -9,6 +9,9 @@ import { usePageMeta } from '../seo/usePageMeta.js'
 import { getPrerenderSnapshot } from '../seo/prerenderSnapshot.js'
 import TextbookAlignmentCard from '../features/textbooks/TextbookAlignmentCard'
 import { loadTextbookDetail, loadTextbookUnit } from '../features/textbooks/textbookApi'
+import LessonGoals from '../features/textbooks/LessonGoals'
+import { pointIndex, sourceLabel } from '../features/textbooks/alignmentModel.js'
+import { hasUnitTeaching, unitTeaching } from '../features/textbooks/unitTeaching.js'
 
 // Subjects added with the 2025 revision: their chapters link to their own standards, not to 科学 / 道法 ones.
 const NEW_SUBJECTS = new Set(['history', 'geography', 'physics', 'chemistry', 'biology'])
@@ -70,7 +73,7 @@ const MATERIAL_ORDER = ['视频课程', '课件', '教学设计', '学习任务�
 
 // What a teacher needs first on a textbook page: the new 课标 要点 for this lesson, the free 同步课 on
 // 国家中小学智慧教育平台, and a way to start a lesson plan from here.
-function PrepPanel({ unit, book, prep }) {
+function PrepPanel({ unit, book, prep, showStandards }) {
     const standards = prep?.standards || []
     const national = prep?.national_lessons || []
     // the 国家平台 unit this lesson sits in, for 单元整体设计
@@ -88,20 +91,22 @@ function PrepPanel({ unit, book, prep }) {
                 </span>
             </div>
             <div className={styles.prepGrid}>
-                <div>
-                    <h3>新版课标里对应的要点</h3>
-                    {standards.length ? (
-                        <ul className={styles.prepStandards}>
-                            {standards.slice(0, 4).map(item => (
-                                <li key={item.code}>
-                                    <Link to={`/standards/${item.code}`}><code>{item.code}</code>{item.title}</Link>
-                                    <span>{item.via === 'search' ? '按课题检索，仅供参考' : item.via === 'ai_lesson' ? 'kebiao 逐课读了教材原文判断，待核验' : item.via === 'ai_unit' ? 'kebiao 按教材单元判断，待核验' : '按教材页码机器对齐，待核验'} · {item.indicators.length} 条要点</span>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : <p className={styles.prepEmpty}>{prep ? '还没有对齐到新版课标。可以在备课助手里起草教案时让它帮你找。' : '正在查找…'}</p>}
-                    {standards.some(item => item.via === 'ai_lesson') ? <p className={styles.prepEmpty}>每一课教哪几条、教材原话在哪一页，看<Link to={`/textbooks/${unit.edition_id}/standards`}>这本书的课标对应表</Link>。</p> : null}
-                </div>
+                {showStandards ? (
+                    <div>
+                        <h3>新版课标里对应的要点</h3>
+                        {standards.length ? (
+                            <ul className={styles.prepStandards}>
+                                {standards.slice(0, 4).map(item => (
+                                    <li key={item.code}>
+                                        <Link to={`/standards/${item.code}`}><code>{item.code}</code>{item.title}</Link>
+                                        <span>{item.via === 'search' ? '按课题检索，仅供参考' : item.via === 'ai_lesson' ? 'kebiao 逐课读了教材原文判断，待核验' : item.via === 'ai_unit' ? 'kebiao 按教材单元判断，待核验' : '按教材页码机器对齐，待核验'} · {item.indicators.length} 条要点</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : <p className={styles.prepEmpty}>{prep ? '还没有对齐到新版课标。可以在备课助手里起草教案时让它帮你找。' : '正在查找…'}</p>}
+                        {standards.some(item => item.via === 'ai_lesson') ? <p className={styles.prepEmpty}>每一课教哪几条、教材原话在哪一页，看<Link to={`/textbooks/${unit.edition_id}/standards`}>这本书的课标对应表</Link>。</p> : null}
+                    </div>
+                ) : null}
                 <div>
                     <h3>国家平台上的同步课</h3>
                     {national.length ? (
@@ -121,13 +126,81 @@ function PrepPanel({ unit, book, prep }) {
     )
 }
 
+function PointList({ points }) {
+    return (
+        <ul className={styles.points}>
+            {points.map(point => (
+                <li key={point.code}>
+                    <p>{point.text}</p>
+                    <span><Link to={`/standards/${point.code.replace(/\.\d+$/u, '')}#${point.code}`}>{point.code}</Link> · {[point.title, point.pages.length ? `课标第 ${point.pages.join('、')} 页` : ''].filter(Boolean).join(' · ')}</span>
+                    {point.quote ? <span>教材依据：“{point.quote}”（{sourceLabel(point.source, point.page)}）</span> : null}
+                </li>
+            ))}
+        </ul>
+    )
+}
+
+// 人教版 数学: the question a teacher comes with (课标怎么要求、教学目标是什么) is answered first, in the words of the
+// prerendered page
+function UnitTeaching({ teaching, book }) {
+    const { taught, touched, withGoals, children } = teaching
+    return (
+        <div className={styles.teaching}>
+            {taught.length ? (
+                <section>
+                    <h2>课标要求</h2>
+                    <p className={styles.teachingNote}>《义务教育数学课程标准（2022年版2025年修订）》里，这一部分对应的要求：</p>
+                    <PointList points={taught} />
+                </section>
+            ) : null}
+            {withGoals.length ? (
+                <section>
+                    <h2>教学目标</h2>
+                    {withGoals.map(lesson => (
+                        <div key={lesson.id}>
+                            {lesson.name ? <h3>{lesson.name}</h3> : null}
+                            <LessonGoals goals={lesson.goals} lessonHref={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&lesson=${encodeURIComponent(lesson.id)}`} />
+                        </div>
+                    ))}
+                </section>
+            ) : null}
+            {children.length ? (
+                <section>
+                    <h2>各课的课标要求</h2>
+                    {children.map(child => (
+                        <div key={child.entry_id}>
+                            <h3><Link to={`/textbook-units/${child.entry_id}`}>{child.title}</Link></h3>
+                            <PointList points={child.taught} />
+                        </div>
+                    ))}
+                </section>
+            ) : null}
+            {touched.length ? (
+                <section>
+                    <h2>也涉及的课标要点</h2>
+                    <PointList points={touched} />
+                </section>
+            ) : null}
+            <p className={styles.teachingNote}>哪一课教哪几条由 kebiao 逐课读教材后判断，教学目标由 kebiao 依据课标原文起草，都待老师核验。整本书见<Link to={`/textbooks/${book.edition_id}/standards`}>课标对应表</Link>。</p>
+        </div>
+    )
+}
+
+async function loadTeaching(unit, book) {
+    if (!hasUnitTeaching(book)) return null
+    const json = url => fetch(url).then(response => (response.ok ? response.json() : null))
+    const [record, subject] = await Promise.all([json(`/data/textbooks/national-lessons/${book.edition_id}.json`), json('/data/v2/by_subject/math.json')])
+    return record && subject ? unitTeaching(unit, book.toc || [], record, pointIndex(subject)) : null
+}
+
 export default function TextbookUnitPage() {
     const { unitId } = useParams()
     const { pathname } = useLocation()
     const [unit, setUnit] = useState(null)
     const [book, setBook] = useState(null)
     const [prep, setPrep] = useState(null)
-    usePageMeta(unit && book ? textbookUnitMeta(unit, book) : null)
+    const [teaching, setTeaching] = useState(null)
+    usePageMeta(unit && book ? textbookUnitMeta(unit, book, teaching) : null)
     const [error, setError] = useState('')
     useEffect(() => {
         let active = true
@@ -136,8 +209,10 @@ export default function TextbookUnitPage() {
         setError('')
         loadTextbookUnit(unitId)
             .then(async unitValue => ({ unit: unitValue, book: await loadTextbookDetail(unitValue.edition_id) }))
+            .then(async result => ({ ...result, teaching: await loadTeaching(result.unit, result.book).catch(() => null) }))
             .then(result => {
                 if (!active) return
+                setTeaching(result.teaching)
                 setUnit(result.unit)
                 setBook(result.book)
             })
@@ -156,6 +231,8 @@ export default function TextbookUnitPage() {
     // a crawler that may not call /api/ keeps the prerendered page rather than an error
     if (error) return getPrerenderSnapshot(pathname) ? <PageLoading message="正在整理单元关联" /> : <ErrorState title="单元加载失败" message={error} />
     if (!unit || !book) return <PageLoading message="正在整理单元关联" />
+    // the lesson-by-lesson judgment replaces the old machine matching here; what a person approved stays
+    const alignments = hasUnitTeaching(book) ? unit.alignments.filter(item => item.review_status === 'approved') : unit.alignments
     return (
         <div className={`container ${styles.page}`}>
             <Link className={styles.back} to={`/textbooks/${unit.edition_id}`}><ArrowLeftIcon size={16} aria-hidden="true" /> 返回{book.edition_name}{unit.textbook_title}</Link>
@@ -165,7 +242,8 @@ export default function TextbookUnitPage() {
                 <p>{unit.printed_page ? `印刷页 ${unit.printed_page} · ` : ''}PDF {unit.pdf_page}{unit.end_pdf_page && unit.end_pdf_page !== unit.pdf_page ? `–${unit.end_pdf_page}` : ''}</p>
                 <Link className="btn btn-primary" to={`/textbooks/${unit.edition_id}/read?page=${unit.pdf_page}&node=${encodeURIComponent(unit.entry_id)}&panel=standards`}>打开原书与课标 <ArrowRightIcon size={16} aria-hidden="true" /></Link>
             </header>
-            <PrepPanel unit={unit} book={book} prep={prep} />
+            {teaching ? <UnitTeaching teaching={teaching} book={book} /> : null}
+            <PrepPanel unit={unit} book={book} prep={prep} showStandards={!teaching} />
             <div className={styles.grid}>
                 <section>
                     {unit.standards_v2?.length ? (
@@ -181,8 +259,8 @@ export default function TextbookUnitPage() {
                             <p className={styles.v2Note}>按目录标题和要点的年级依据由机器对齐，待核验。</p>
                         </>
                     ) : null}
-                    {unit.standards_v2?.length && NEW_SUBJECTS.has(unit.subject_slug) ? null : <>
-                    <h2>对应课程标准</h2>{unit.alignments.length ? <div className={styles.list}>{unit.alignments.map(item => <TextbookAlignmentCard key={item.alignment_id} book={book} alignment={item} fallbackPage={unit.pdf_page} />)}</div> : <EmptyState title="暂无可靠的单元级关联" message="该条目尚未生成满足页内证据约束的具体关系。" />}</>}</section>
+                    {teaching || (unit.standards_v2?.length && NEW_SUBJECTS.has(unit.subject_slug)) ? null : <>
+                    <h2>对应课程标准</h2>{alignments.length ? <div className={styles.list}>{alignments.map(item => <TextbookAlignmentCard key={item.alignment_id} book={book} alignment={item} fallbackPage={unit.pdf_page} />)}</div> : <EmptyState title="暂无可靠的单元级关联" message="该条目尚未生成满足页内证据约束的具体关系。" />}</>}</section>
                 <aside className={styles.resourcePanel} aria-labelledby="unit-resource-heading"><h2 id="unit-resource-heading">教师用书与辅助材料</h2><TextbookUnitResources resources={unit.related_resources} /></aside>
             </div>
         </div>
