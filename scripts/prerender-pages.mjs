@@ -304,7 +304,8 @@ ${platformBooks.length ? section('只有课目录的版本', `<p>馆里没有这
         const detail = edition(book.edition_id)
         const bookCrumbs = [...crumbs, [book.title, `/textbooks/${book.edition_id}`]]
         const toc = (detail.toc || []).map(entry => `${link(`/textbook-units/${entry.entry_id}`, entry.title)}${entry.printed_page ? ` <span class="kbp-note">第 ${esc(entry.printed_page)} 页</span>` : ''}`)
-        const aligned = [...new Set((detail.alignments || []).map(item => item.standard_code))].filter(code => standardsByCode.has(code)).map(standardLink)
+        // the old machine matching (2022 codes) is often wrong; only what a person approved is shown
+        const aligned = [...new Set((detail.alignments || []).filter(item => item.review_status === 'approved').map(item => item.standard_code))].filter(code => standardsByCode.has(code)).map(standardLink)
         add(textbookMeta(book), `${crumbNav(bookCrumbs)}
 <p class="kbp-kicker">${esc([book.subject, book.stage_label, book.grade_label, book.volume].filter(Boolean).join(' · '))}</p>
 <h1>${esc(book.title)}</h1>
@@ -383,8 +384,8 @@ ${touched.length ? section('也涉及的课标要点', list(touched.map(pointIte
             aligned.push(`${link(`/standards/${item.code}${item.indicator ? `#${item.indicator}` : ''}`, `${found.standard.level2}（${found.subject.subject}${v2StageLabel(found.standard, found.subject)}）`)} <span class="kbp-note">${esc(item.indicator || item.code)} · 机器对齐，待核验</span>`)
         }
         for (const item of NEW_SUBJECTS.has(book.subject_slug) && aligned.length ? [] : unit.alignments || []) {
-            // the lesson-by-lesson judgment replaces the old machine matching here; what a person approved stays
-            if (hasUnitTeaching(book) && (teaching || item.review_status !== 'approved')) continue
+            // the old machine matching is often wrong: only what a person approved stays, and the lesson-by-lesson judgment replaces even that
+            if (teaching || item.review_status !== 'approved') continue
             if (seen.has(item.standard_code) || !standardsByCode.has(item.standard_code)) continue
             seen.add(item.standard_code)
             aligned.push(`${standardLink(item.standard_code)}${item.review_status === 'approved' ? '' : ' <span class="kbp-note">机器对齐，待核验</span>'}`)

@@ -311,7 +311,9 @@ test('standard page links back to the exact textbook node, evidence and standard
 })
 
 test('textbook detail and unit cards expose evidence metadata and exact reader links', async ({ page }) => {
-    await routeReaderFixture(page)
+    // only a match a person approved is shown; the machine's own (alignment_other_lesson) is not
+    const approved = { ...book.alignments[0], review_status: 'approved' }
+    await routeReaderFixture(page, { ...book, alignments: [approved, book.alignments[1]] })
     await page.route('**/api/v1/units/unit_1', route => route.fulfill({
         contentType: 'application/json',
         body: JSON.stringify({
@@ -323,7 +325,7 @@ test('textbook detail and unit cards expose evidence metadata and exact reader l
                 grade: 5,
                 volume: book.volume,
                 end_pdf_page: 8,
-                alignments: [book.alignments[0]],
+                alignments: [approved, book.alignments[1]],
                 related_resources: []
             }
         })
@@ -333,6 +335,7 @@ test('textbook detail and unit cards expose evidence metadata and exact reader l
     await page.goto(`/textbooks/${EDITION_ID}`)
     const detailCard = page.locator('[data-alignment-id="alignment_1"]')
     await expect(detailCard.getByText(/说说课文围绕/)).toBeVisible()
+    await expect(page.locator('[data-alignment-id="alignment_other_lesson"]')).toHaveCount(0)
     await expect(detailCard.getByText('匹配分').locator('..')).toContainText('87%')
     await expect(detailCard.getByText('置信度').locator('..')).toContainText('93%')
     await expect(detailCard.getByText('算法版本').locator('..')).toContainText('component-evidence-hybrid-v3')
@@ -346,6 +349,7 @@ test('textbook detail and unit cards expose evidence metadata and exact reader l
     await page.goto('/textbook-units/unit_1')
     const unitCard = page.locator('[data-alignment-id="alignment_1"]')
     await expect(unitCard.getByText(/说说课文围绕/)).toBeVisible()
+    await expect(page.locator('[data-alignment-id="alignment_other_lesson"]')).toHaveCount(0)
     await expect(unitCard.getByRole('link', { name: '定位原文与课标 →' })).toHaveAttribute('href', expected)
 })
 

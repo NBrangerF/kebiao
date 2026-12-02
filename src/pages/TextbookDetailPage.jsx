@@ -160,14 +160,16 @@ export default function TextbookDetailPage() {
     const taughtCount = useMemo(() => new Set(mapUnits.flatMap(unit => unit.lessons.flatMap(lesson => lesson.rows.filter(row => row[1] === 'T').map(row => row[0])))).size, [mapUnits])
     const lessonCount = mapUnits.reduce((sum, unit) => sum + unit.lessons.length, 0)
 
+    // the old machine matching (2022 codes) is often wrong; only what a person approved is shown
+    const oldAlignments = useMemo(() => (book?.alignments || []).filter(item => item.review_status === 'approved'), [book])
     const alignmentsByUnit = useMemo(() => {
         const groups = new Map()
-        for (const alignment of book?.alignments || []) {
+        for (const alignment of oldAlignments) {
             if (!groups.has(alignment.unit_id)) groups.set(alignment.unit_id, [])
             groups.get(alignment.unit_id).push(alignment)
         }
         return groups
-    }, [book])
+    }, [oldAlignments])
 
     const standardScopeCodes = useMemo(() => {
         const seen = new Set()
@@ -301,14 +303,14 @@ export default function TextbookDetailPage() {
                         ) : null}
                         {judged ? (
                             <details>
-                                <summary>旧版机器对齐（2022 年版编码，{book.alignments.length} 条）</summary>
-                                {book.alignments.length ? <div className={styles.alignmentList}>{book.alignments.map(item => <TextbookAlignmentCard key={item.alignment_id} book={book} alignment={item} />)}</div> : null}
+                                <summary>旧版对齐（2022 年版编码，人工确认的 {oldAlignments.length} 条）</summary>
+                                {oldAlignments.length ? <div className={styles.alignmentList}>{oldAlignments.map(item => <TextbookAlignmentCard key={item.alignment_id} book={book} alignment={item} />)}</div> : null}
                                 <StandardScopeLinks standardCodes={standardScopeCodes} />
                             </details>
                         ) : (
                             <>
-                                {book.alignments.length ? (
-                                    <div className={styles.alignmentList}>{book.alignments.map(item => <TextbookAlignmentCard key={item.alignment_id} book={book} alignment={item} />)}</div>
+                                {oldAlignments.length ? (
+                                    <div className={styles.alignmentList}>{oldAlignments.map(item => <TextbookAlignmentCard key={item.alignment_id} book={book} alignment={item} />)}</div>
                                 ) : <EmptyState title="暂无可靠的单元级关联" message={standardScopeCodes.length ? `已建立 ${standardScopeCodes.length} 条同学科、同学段课标范围关系；可以先浏览下方相关课标，具体单元证据仍需增强。` : '尚未生成具体单元证据或适用范围关系。'} />}
                                 <StandardScopeLinks standardCodes={standardScopeCodes} />
                             </>

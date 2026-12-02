@@ -231,8 +231,8 @@ export default function TextbookUnitPage() {
     // a crawler that may not call /api/ keeps the prerendered page rather than an error
     if (error) return getPrerenderSnapshot(pathname) ? <PageLoading message="正在整理单元关联" /> : <ErrorState title="单元加载失败" message={error} />
     if (!unit || !book) return <PageLoading message="正在整理单元关联" />
-    // the lesson-by-lesson judgment replaces the old machine matching here; what a person approved stays
-    const alignments = hasUnitTeaching(book) ? unit.alignments.filter(item => item.review_status === 'approved') : unit.alignments
+    // the old machine matching is often wrong: only what a person approved stays, and the lesson-by-lesson judgment replaces even that
+    const alignments = teaching ? [] : unit.alignments.filter(item => item.review_status === 'approved')
     return (
         <div className={`container ${styles.page}`}>
             <Link className={styles.back} to={`/textbooks/${unit.edition_id}`}><ArrowLeftIcon size={16} aria-hidden="true" /> 返回{book.edition_name}{unit.textbook_title}</Link>
