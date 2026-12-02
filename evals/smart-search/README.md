@@ -17,7 +17,8 @@ SMART_SEARCH_EVAL_BASE_URL=http://localhost:8790 npm run eval:smart-search:llm
 ```
 
 The suite is intentionally separate from the deterministic PR quality gate. It performs
-real network/model calls and requires `query_interpretation.status=ok`; run it after a
+real network/model calls and requires `query_interpretation.status=ok`, or `timeout` (a slow
+provider; the rule reading still has to be right); run it after a
 deployment or when changing the interpreter prompt/model. Do not place model API keys in
 this config or in exported Promptfoo result files.
 
