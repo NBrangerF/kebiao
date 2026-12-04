@@ -89,6 +89,7 @@ test('picking another lesson puts the finished plan away; the next lesson starts
         context: query => (query.get('lesson_id') === 'L2' ? contextOf({ lesson: { ...lesson, title: '约分', lesson_id: 'L2' } }) : contextOf())
     })
     await page.goto(`/lesson-plan?subject=${MATH}&edition=${EDITION}&lesson=L1`)
+    await page.getByRole('button', { name: '让 kebiao 找要点' }).click()
     await expect(page.getByRole('checkbox', { name: /能用直观的方式表示分数和小数/ })).toBeChecked()
     await page.getByRole('button', { name: /按选定的 1 条要点起草教案/ }).click()
     await expect(page.getByRole('heading', { name: '七、教学过程' })).toBeVisible()
@@ -102,6 +103,8 @@ test('picking another lesson puts the finished plan away; the next lesson starts
     await expect(page.getByRole('heading', { name: '七、教学过程' })).toHaveCount(0)
     await expect(page.locator('#lp-doc-title')).toHaveCount(0)
     await expect(page.locator('ol li[data-state]')).toHaveCount(0)
+    // the new lesson waits for the teacher's click too
+    await page.getByRole('button', { name: '让 kebiao 找要点' }).click()
     await expect(page.getByRole('button', { name: /按选定的 1 条要点起草教案/ })).toBeEnabled()
     // the plan is not lost: it is in 最近的草稿
     await expect(page.getByRole('button', { name: /分数的基本性质.*数学 · 5 年级/ })).toBeVisible()

@@ -52,14 +52,6 @@ function aiError(errorValue, { drafting = false, kept = false } = {}) {
 // the server takes at most this many 要点 for one draft; the page says so before a request is refused
 const MAX_POINTS = { lesson: 12, unit: 16 }
 
-// automated browsers and crawlers render the page without reading it; there the AI pick waits for a click.
-// Local runs (the e2e tests) keep the automatic pick.
-function automatedVisit() {
-    if (typeof navigator === 'undefined') return false
-    if (/(?:bot|crawler|spider)\/|bytespider|bingpreview|slurp/iu.test(navigator.userAgent || '')) return true
-    return Boolean(navigator.webdriver) && !/^(localhost|127\.0\.0\.1|\[::1\])$/u.test(window.location.hostname)
-}
-
 // WeChat's browser cannot save a downloaded file (as ShareStandardButton notes)
 const inWeChat = () => typeof navigator !== 'undefined' && /MicroMessenger/iu.test(navigator.userAgent || '')
 
@@ -379,7 +371,9 @@ export default function LessonPlanPage() {
             setAi({ status: 'lesson', reasons })
             return
         }
-        if (!hint && !pickAsked && automatedVisit()) {
+        // the pick waits for the teacher's click: crawlers posing as ordinary browsers opened these pages
+        // 500–1,000 times a day, and each load spent a model call nobody read
+        if (!hint && !pickAsked) {
             setAi({ status: 'manual', reasons: {} })
             return
         }
