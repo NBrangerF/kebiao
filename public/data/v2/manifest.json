@@ -4,8 +4,8 @@
  "source_note": "修订版文本取自上海市青浦区凤溪中学网站转载的《义务教育课程标准 日常修订版（2022年版2025年修订）》；以官方出版物为准。",
  "totals": {
   "subjects": 14,
-  "standards": 513,
-  "indicators": 2532,
+  "standards": 529,
+  "indicators": 2631,
   "legacy_codes": 2025
  },
  "subjects": [
@@ -418,7 +418,7 @@
       4
      ],
      "label": "第二学段（3–4 年级）",
-     "standard_count": 3,
+     "standard_count": 7,
      "indicator_count": 19
     },
     {
@@ -429,7 +429,7 @@
       6
      ],
      "label": "第三学段（5–6 年级）",
-     "standard_count": 3,
+     "standard_count": 7,
      "indicator_count": 15
     },
     {
@@ -441,11 +441,11 @@
       9
      ],
      "label": "第四学段（7–9 年级）",
-     "standard_count": 4,
+     "standard_count": 12,
      "indicator_count": 24
     }
    ],
-   "standard_count": 13,
+   "standard_count": 29,
    "indicator_count": 74,
    "legacy_count": 116
   },
@@ -464,7 +464,7 @@
      ],
      "label": "水平一（1–2 年级）",
      "standard_count": 2,
-     "indicator_count": 6
+     "indicator_count": 13
     },
     {
      "stage_code": "S2",
@@ -475,7 +475,7 @@
      ],
      "label": "水平二（3–4 年级）",
      "standard_count": 8,
-     "indicator_count": 24
+     "indicator_count": 54
     },
     {
      "stage_code": "S3",
@@ -486,7 +486,7 @@
      ],
      "label": "水平三（5–6 年级）",
      "standard_count": 8,
-     "indicator_count": 24
+     "indicator_count": 55
     },
     {
      "stage_code": "S4",
@@ -498,11 +498,11 @@
      ],
      "label": "水平四（7–9 年级）",
      "standard_count": 8,
-     "indicator_count": 24
+     "indicator_count": 55
     }
    ],
    "standard_count": 26,
-   "indicator_count": 78,
+   "indicator_count": 177,
    "legacy_count": 211
   },
   {

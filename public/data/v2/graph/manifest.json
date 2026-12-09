@@ -117,7 +117,7 @@
       "color": "#4FD1C5",
       "points": 149,
       "senior_points": 75,
-      "standards": 23,
+      "standards": 39,
       "lanes": 13,
       "taught": 63,
       "edges": 80
@@ -137,12 +137,12 @@
       "slug": "pe",
       "subject": "体育与健康",
       "color": "#F4B32F",
-      "points": 116,
+      "points": 215,
       "senior_points": 38,
       "standards": 34,
       "lanes": 9,
-      "taught": 45,
-      "edges": 27
+      "taught": 61,
+      "edges": 26
     },
     {
       "slug": "arts",
@@ -168,8 +168,8 @@
     }
   ],
   "prerequisites": {
-    "judged": 2492,
-    "kept": 2492,
+    "judged": 2491,
+    "kept": 2491,
     "dropped": 0,
     "audit": {
       "checked": 60,

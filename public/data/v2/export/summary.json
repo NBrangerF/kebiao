@@ -1,22 +1,22 @@
 {
  "totals": {
   "subjects": 14,
-  "standards": 513,
-  "indicators": 2532,
+  "standards": 529,
+  "indicators": 2631,
   "legacy_codes": 2025
  },
  "checks": {
-  "verified": 2192,
+  "verified": 2185,
   "ocr_doubt": 149,
-  "revised": 43,
-  "table": 148
+  "revised": 41,
+  "table": 256
  },
  "statements": {
-  "official": 208,
-  "kebiao_summary": 305
+  "official": 201,
+  "kebiao_summary": 328
  },
  "files": {
-  "standards": 513,
-  "indicators": 2532
+  "standards": 529,
+  "indicators": 2631
  }
 }
