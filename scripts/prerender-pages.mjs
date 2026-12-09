@@ -183,6 +183,8 @@ function standardPage({ standard, subject }) {
     const stage = v2StageLabel(standard, subject)
     const crumbs = [['首页', '/'], [`${subject.subject}课程标准`, `/subjects/${subject.subject_slug}`], [standard.level2, `/standards/${standard.code}`]]
     const indicators = standard.indicators.map(item => `<li id="${esc(item.code)}"><p><span class="kbp-code">${esc(item.code)}${item.grades?.length ? ` · ${item.grades.join('、')} 年级` : ''}</span><br>${esc(item.text)}</p>${item.official_examples ? `<p class="kbp-note">${esc(item.official_examples)}</p>` : ''}<p class="kbp-note">${esc(['课标原文', item.section, pagesNote(item.pages)].filter(Boolean).join(' · '))}${item.check?.status === 'revised' ? ` · 2025 修订，${esc(item.check.summary)}` : ''}</p>${item.examples.length ? `<p class="kbp-note">表现示例（kebiao 整理）：</p>${list(item.examples.map(example => esc(example.text)))}` : ''}</li>`).join('')
+    // Titled by the 课标 section the items come from, when they share one (艺术 keeps 内容要求 here).
+    const sectionOf = (items, fallback) => { const s = [...new Set((items || []).map(item => item.section).filter(Boolean))]; return s.length === 1 ? s[0] : fallback }
     const official = items => list(items.map(item => `${esc(item.text)} <span class="kbp-note">${esc(pagesNote(item.pages))}</span>`))
     const pageEvidence = new Map()
     for (const code of standard.legacy_codes) {
@@ -231,8 +233,8 @@ function standardPage({ standard, subject }) {
 ${standard.statement_source === 'official' ? `<blockquote>${esc(standard.statement)}</blockquote>` : `<p>${esc(standard.statement)}</p>`}
 <p class="kbp-note">${esc(statementNote)}</p>
 ${section(`要点（${standard.indicators.length} 条，课标原文）`, `<ol>${indicators}</ol>`)}
-${section('学习任务群说明', official(standard.intro || []))}
-${section('学业要求', official(standard.requirements))}
+${section(sectionOf(standard.intro, '学习任务群说明'), official(standard.intro || []))}
+${section(sectionOf(standard.requirements, '学业要求'), official(standard.requirements))}
 ${section('教学提示', official(standard.guidance))}
 ${standard.examples.length ? section('表现示例（kebiao 整理）', list(standard.examples.map(example => esc(example.text)))) : ''}
 ${bookLine.length ? section('教材里在哪教', `${list(bookLine)}<p class="kbp-note">kebiao 逐课读了教材原文后判断，待核验。点书名看这本书的课标对应表。</p>`) : section('对应教材', list([...pageEvidence.values()]))}
@@ -364,7 +366,7 @@ ${[...byUnit].map(([unit, lessons]) => section(unit, list([...lessons].map(([tit
     const taughtPoints = pointIndex(v2Subjects.find(subject => subject.subject_slug === 'math'))
     const teachingRecords = new Map(textbooks.filter(book => hasUnitTeaching(book) && hasAlignment(book.edition_id)).map(book => [book.edition_id, { record: readJson(`textbooks/national-lessons/${book.edition_id}.json`), toc: edition(book.edition_id).toc }]))
     const pointItem = point => `${esc(point.text)} <span class="kbp-note">${link(`/standards/${point.code.replace(/\.\d+$/u, '')}#${point.code}`, point.code)} · ${esc([point.title, pagesNote(point.pages)].filter(Boolean).join(' · '))}${point.quote ? `<br>教材依据：“${esc(point.quote)}”（${esc(SOURCE_LABEL(point.source, point.page))}）` : ''}</span>`
-    const goalsHtml = lesson => `${lesson.name ? `<h3>${esc(lesson.name)}</h3>` : ''}${lesson.goals.take ? `<p>本课承担：${esc(lesson.goals.take)}</p>` : ''}<ol>${lesson.goals.items.map(([text, basis, from, show]) => `<li>${esc(text)}<span class="kbp-note"> 依据 ${esc(basis.join('、'))}「${esc(from)}」${show ? `<br>怎样算做到：${esc(show)}` : ''}</span></li>`).join('')}</ol>${lesson.goals.later ? `<p>留给后面：${esc(lesson.goals.later)}</p>` : ''}`
+    const goalsHtml = lesson => `${lesson.name ? `<h3>${esc(lesson.name)}</h3>` : ''}${lesson.goals.take ? `<p>本课承担：${esc(lesson.goals.take)}</p>` : ''}<ol>${lesson.goals.items.map(([text, basis, from, show]) => `<li>${esc(text)}<span class="kbp-note"> ${basis.length ? `依据 ${esc(basis.join('、'))}` : '课标原词'}「${esc(from)}」${show ? `<br>怎样算做到：${esc(show)}` : ''}</span></li>`).join('')}</ol>${lesson.goals.later ? `<p>留给后面：${esc(lesson.goals.later)}</p>` : ''}`
     const teachingHtml = ({ taught, touched, withGoals, children }, book) => `${taught.length ? section('课标要求', `<p>《义务教育数学课程标准（2022年版2025年修订）》里，这一部分对应的要求：</p>${list(taught.map(pointItem))}`) : ''}
 ${withGoals.length ? section('教学目标', withGoals.map(goalsHtml).join('')) : ''}
 ${children.length ? section('各课的课标要求', list(children.map(child => `${link(`/textbook-units/${child.entry_id}`, child.title)}${list(child.taught.map(pointItem))}`))) : ''}

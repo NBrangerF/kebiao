@@ -1319,7 +1319,7 @@ function PromptCopy({ context, selected, isUnit, settings, unitHours }) {
         '',
         '课标依据（《义务教育课程标准（2022年版2025年修订）》原文）：',
         ...points.map(item => `- ${item.code}：${item.text}（修订版第 ${item.pages.join('、')} 页）`),
-        ...(goals.length ? ['', 'kebiao 已为这一课写好的课堂学习目标（可作起点）：', ...goals.map(([goal, basis]) => `- ${goal}（依据 ${basis.join('、')}）`)] : []),
+        ...(goals.length ? ['', 'kebiao 已为这一课写好的课堂学习目标（可作起点）：', ...goals.map(([goal, basis]) => `- ${goal}${basis.length ? `（依据 ${basis.join('、')}）` : ''}`)] : []),
         '',
         '班级与课时：',
         ...situation.map(line => `- ${line}`),
@@ -1625,7 +1625,7 @@ function StandardReading({ evidence, reading, core }) {
                     {standards.map(item => (
                         <div key={item.code}>
                             <p><b>{item.code} {item.title}</b>（{item.stage_label}）{item.statement ? `：${item.statement}` : ''}{item.statement_source === 'kebiao_summary' ? <small>（kebiao 概括）</small> : null}</p>
-                            {item.requirements.length ? <p><b>学业要求</b>{item.requirements.join(' ')}</p> : null}
+                            {item.requirements.length ? <p><b>{item.requirements_label || '学业要求'}</b>{item.requirements.join(' ')}</p> : null}
                             {item.guidance.length ? <p><b>教学提示</b>{item.guidance.join(' ')}</p> : null}
                         </div>
                     ))}

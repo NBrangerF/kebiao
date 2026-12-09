@@ -311,7 +311,8 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
             if (!asked) throw new ToolInputError('请提供编码，例如 MA-S2-NA-02。')
             let code = asked
             let movedFrom: string | null = null
-            if (!V2_CODE.test(asked)) {
+            // a 2022 code, or a 2025 要点 code that moved when its standard was split
+            if (!V2_CODE.test(asked) || (/\.\d+$/u.test(asked) && !(await ctx.v2.find(asked)) && await ctx.v2.movedTo(asked))) {
                 const target = await ctx.v2.movedTo(asked)
                 if (!target) throw new ToolInputError(await codeHint(asked, ctx))
                 if (!target.startsWith('/standards/')) {
@@ -328,6 +329,9 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
             const focus = code !== standard.code ? code : null
             const indicators = standard.indicators.map(item => ({ code: item.code, text: item.text, page: pagesNote(item.pages), grades: item.grades || null, revised_2025: item.check?.status === 'revised' }))
             const requirements = (standard.requirements || []).map(item => ({ text: item.text, page: pagesNote(item.pages) }))
+            // 学业要求 for most subjects; 艺术 keeps its 内容要求 here.
+            const requirementsLabel = [...new Set((standard.requirements || []).map(item => item.section).filter(Boolean))]
+            const requirementsTitle = requirementsLabel.length === 1 ? requirementsLabel[0] : '学业要求'
             const data = { ...briefStandard(standard, subject), ...(movedFrom ? { moved_from: movedFrom } : {}), ...(focus ? { focus_indicator: focus } : {}), indicators, requirements, url: standardUrl(standard.code, focus), source: SOURCE_NOTE }
             const lines = [
                 `${standard.code} ${standard.level2}（${subject.subject} · ${data.stage} · ${standard.level1}）`,
@@ -335,7 +339,7 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
                 `标准句（${data.statement_source}）：${standard.statement}`,
                 '要点（课标原文）：',
                 ...indicators.map(item => `${item.code === focus ? '→ ' : '- '}${item.code} ${item.text}（${item.page}${item.grades ? `，${item.grades.join('、')} 年级` : ''}${item.revised_2025 ? '，2025 修订有改动' : ''}）`),
-                ...(requirements.length ? ['学业要求（课标原文）：', ...requirements.map(item => `- ${item.text}（${item.page}）`)] : []),
+                ...(requirements.length ? [`${requirementsTitle}（课标原文）：`, ...requirements.map(item => `- ${item.text}（${item.page}）`)] : []),
                 `链接：${data.url}`,
                 SOURCE_NOTE
             ]

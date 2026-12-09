@@ -277,7 +277,7 @@ export function planBlocks(plan) {
             { type: 'h', text: '附：课标原文' },
             ...standards.flatMap(item => [
                 { type: 'p', runs: [b(`${item.code} ${item.title}`), stageNote(item), item.statement ? `：${item.statement}` : '', item.statement ? small(statementNote(item)) : ''] },
-                item.requirements.length ? { type: 'indent', runs: labelled('学业要求', item.requirements.join(' ')) } : null,
+                item.requirements.length ? { type: 'indent', runs: labelled(item.requirements_label || '学业要求', item.requirements.join(' ')) } : null,
                 item.guidance.length ? { type: 'indent', runs: labelled('教学提示', item.guidance.join(' ')) } : null
             ].filter(Boolean)),
             standards.some(item => item.statement && statementNote(item)) ? { type: 'note', runs: '标「kebiao 概括」的是 kebiao 对所在标准的概括，引用时请用上面的要点、学业要求和教学提示原文。' } : null
@@ -530,7 +530,7 @@ export function skeletonBlocks(context, selected) {
     const basis = standards.flatMap(standard => [
         { type: 'p', runs: [b(`${standard.code} ${standard.title}`), standard.statement ? `\n${standard.statement}` : '', standard.statement ? small(statementNote(standard)) : ''] },
         { type: 'list', items: standard.points.map(item => [b(item.code), `　${item.text}`, dim(pagesOf(item))]) },
-        standard.requirements?.length ? { type: 'note', runs: `学业要求：${joinItems(standard.requirements)}` } : null,
+        standard.requirements?.length ? { type: 'note', runs: `${standard.requirements_label || '学业要求'}：${joinItems(standard.requirements)}` } : null,
         standard.guidance?.length ? { type: 'note', runs: `教学提示：${joinItems(standard.guidance)}` } : null
     ].filter(Boolean))
     const body = unitLessons ? [

@@ -173,6 +173,17 @@ for (const slug of ordered) {
     })
 }
 
+// v2 要点 that changed code when a standard was split (docs/data/v2/moved/<slug>.tsv): same map, so the 301s, the
+// app's fallback and MCP get_standard follow them too. Counted apart from the 2022 codes.
+const v1LegacyCount = Object.keys(legacyCodes).length
+const MOVED = 'docs/data/v2/moved'
+for (const file of existsSync(MOVED) ? readdirSync(MOVED).filter(f => f.endsWith('.tsv')) : []) {
+    for (const line of readFileSync(join(MOVED, file), 'utf8').split('\n')) {
+        if (!line || line.startsWith('#')) continue
+        const [old, to] = line.split('\t')
+        legacyCodes[old] = `/standards/${to.replace(/\.\d+$/u, '')}#${to}`
+    }
+}
 writeFileSync(join(OUT, 'legacy_codes.json'), `${JSON.stringify(legacyCodes)}\n`)
 
 // Textbook links for the five junior subjects added in 2025 (scripts/v2/align_textbooks.mjs; machine-made, 待核验):
@@ -246,7 +257,7 @@ const totals = {
     subjects: subjects.length,
     standards: subjects.reduce((n, s) => n + s.standard_count, 0),
     indicators: subjects.reduce((n, s) => n + s.indicator_count, 0),
-    legacy_codes: Object.keys(legacyCodes).length
+    legacy_codes: v1LegacyCount
 }
 writeFileSync(join(OUT, 'manifest.json'), `${JSON.stringify({
     schema_version: '2.0.0',

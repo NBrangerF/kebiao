@@ -17,7 +17,8 @@ export default function LessonGoals({ goals, lessonHref, focus = null, compact =
     const items = focus ? goals.items.filter(item => item[1].includes(focus)) : goals.items
     if (!items.length) return null
     async function copy() {
-        const text = items.map(([text, basis, from], index) => `${index + 1}. ${text}（依据 ${basis.join('、')}：「${from}」）`).join('\n')
+        // an objective may rest on no 要点 (体育品德 aims that only the 学业要求 state): then just the 课标's words
+        const text = items.map(([text, basis, from], index) => `${index + 1}. ${text}（${basis.length ? `依据 ${basis.join('、')}：` : '课标原词'}「${from}」）`).join('\n')
         setCopied(await copyText(text))
     }
     return (

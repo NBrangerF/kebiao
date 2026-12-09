@@ -230,6 +230,11 @@ export function registerLessonPlanRoutes(app: Hono<ApiBindings>, deps: Deps) {
         if (!found) return null
         const { standard, subject } = found
         const stage = subject.stages.find(item => item.stage === standard.stage)
+        // The 课标 section of the passages kept under a standard (学业要求; 艺术 keeps 内容要求 there).
+        const requirementsLabel = (list: unknown) => {
+            const sections = [...new Set((Array.isArray(list) ? list : []).map(item => String((item as { section?: string })?.section || '')).filter(Boolean))]
+            return sections.length === 1 ? sections[0] : '学业要求'
+        }
         const texts = (list: unknown) => (Array.isArray(list) ? list : []).map(item => (typeof item === 'string' ? item : String((item as { text?: string })?.text || ''))).filter(Boolean)
         return {
             code: standard.code,
@@ -243,6 +248,7 @@ export function registerLessonPlanRoutes(app: Hono<ApiBindings>, deps: Deps) {
             statement_source: String(standard.statement_source || ''),
             indicators: (standard.indicators || []).map(item => ({ code: item.code, text: item.text, pages: item.pages || [] })),
             requirements: texts(standard.requirements),
+            requirements_label: requirementsLabel(standard.requirements),
             guidance: texts(standard.guidance),
             examples: [...texts(standard.examples), ...(standard.indicators || []).flatMap(item => texts(item.examples))].slice(0, 6)
         }
@@ -671,7 +677,7 @@ export function registerLessonPlanRoutes(app: Hono<ApiBindings>, deps: Deps) {
                 reading: run.output,
                 reading_status: run.status,
                 links: input.links || [],
-                standards: input.standards.map(item => ({ code: item.code, title: item.title, stage_label: item.stage_label, statement: item.statement, statement_source: item.statement_source, requirements: item.requirements, guidance: item.guidance })),
+                standards: input.standards.map(item => ({ code: item.code, title: item.title, stage_label: item.stage_label, statement: item.statement, statement_source: item.statement_source, requirements: item.requirements, requirements_label: item.requirements_label, guidance: item.guidance })),
                 limits: [...new Map(limitsOf(sources).map(item => [item.phrase, item.phrase])).values()],
                 evidence,
                 model: run.model,

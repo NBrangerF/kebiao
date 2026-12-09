@@ -18,6 +18,7 @@ export type PlanStandard = {
     statement_source: string
     indicators: Array<{ code: string, text: string, pages: number[] }>
     requirements: string[]
+    requirements_label?: string
     guidance: string[]
     examples: string[]
 }
@@ -601,7 +602,7 @@ function basisBlock(input: DraftInput) {
         if (!picked.length) continue
         out.push(`【标准 ${standard.code}】${standard.title}（${standard.stage_label}）${standard.statement ? `：${standard.statement}` : ''}`)
         for (const item of picked) out.push(`  ${item.code}：${item.text}`)
-        if (standard.requirements.length) out.push(`  学业要求：${standard.requirements.join(' ').slice(0, 300)}`)
+        if (standard.requirements.length) out.push(`  ${standard.requirements_label || '学业要求'}：${standard.requirements.join(' ').slice(0, 300)}`)
         if (standard.guidance.length) out.push(`  教学提示：${standard.guidance.join(' ').slice(0, 300)}`)
         if (standard.examples.length) out.push(`  表现示例（kebiao 整理，仅供参考）：${standard.examples.slice(0, 3).join('；').slice(0, 300)}`)
     }

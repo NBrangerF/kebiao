@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
-import { loadV2Standard, loadV2Subject, statusLabel, gradesLabel, standardCodeOf, subjectOfCode } from '../data/v2Data.js'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { loadV2Standard, loadV2Subject, statusLabel, gradesLabel, standardCodeOf, subjectOfCode, resolveLegacyCode } from '../data/v2Data.js'
 import { loadLearningResourceCatalog, SUBJECT_COLORS } from '../data/dataLoader'
 import { PageLoading, ErrorState, CopyLinkButton } from '../components/StateComponents'
 import FavoriteButton from '../components/FavoriteButton'
@@ -90,6 +90,12 @@ function Indicator({ item, dimmed, targeted, checks = 0 }) {
             <span className={styles.indicatorPage} aria-label={item.pages?.length ? pagesLabel(item.pages) : undefined}>{item.pages?.length ? `p.${pageSpan(item.pages)}` : ''}</span>
         </li>
     )
+}
+
+// A list of official passages is titled by the 课标 section its items come from, when they share one.
+const sectionOf = (items, fallback) => {
+    const sections = [...new Set((items || []).map(item => item.section).filter(Boolean))]
+    return sections.length === 1 ? sections[0] : fallback
 }
 
 function OfficialList({ title, items, id }) {
@@ -390,6 +396,17 @@ export default function StandardV2Page() {
     // so it does not jump (the prerendered copy stays on screen until then)
     const pending = state.status === 'ready' && (!subject.standards || checkCounts === null || lessonData === undefined)
 
+    // A 要点 that changed code when its standard was split (信息科技 2026-12): go to where it is now.
+    const navigate = useNavigate()
+    useEffect(() => {
+        if (state.status !== 'ready' || !target || !/\.\d+$/u.test(target) || standard.indicators.some(item => item.code === target)) return undefined
+        let cancelled = false
+        resolveLegacyCode(target).then(to => {
+            if (!cancelled && to?.startsWith('/standards/')) navigate(`${to.replace(/#.*/u, '')}?from=${encodeURIComponent(target)}${to.match(/#.*/u)?.[0] || ''}`, { replace: true })
+        }).catch(() => {})
+        return () => { cancelled = true }
+    }, [state.status, standard, target, navigate])
+
     // Open at the 要点 named in the hash (old links land here too).
     useEffect(() => {
         if (state.status !== 'ready' || pending || !target) return undefined
@@ -420,7 +437,7 @@ export default function StandardV2Page() {
     const slug = subject.subject_slug
     const gradeOptions = [...new Set(standard.indicators.flatMap(i => i.grades || []))].sort((a, b) => a - b)
     const hasRevised = standard.indicators.some(i => i.check?.status === 'revised')
-    const fromIndicator = from && standard.indicators.find(i => i.legacy_codes.includes(from))
+    const fromIndicator = from && (standard.indicators.find(i => i.legacy_codes.includes(from)) || standard.indicators.find(i => i.code === target))
     const official = standard.statement_source === 'official'
     const shareURL = `${window.location.origin}/standards/${standard.code}`
     const checkTotal = standard.indicators.reduce((n, item) => n + (checkCounts[item.code]?.length || 0), 0)
@@ -523,8 +540,8 @@ export default function StandardV2Page() {
                     </ol>
                 </Sec>
 
-                <OfficialList title="学习任务群说明" items={standard.intro} id="standard-intro" />
-                <OfficialList title="学业要求" items={standard.requirements} id="standard-requirements" />
+                <OfficialList title={sectionOf(standard.intro, '学习任务群说明')} items={standard.intro} id="standard-intro" />
+                <OfficialList title={sectionOf(standard.requirements, '学业要求')} items={standard.requirements} id="standard-requirements" />
                 <OfficialList title="教学提示" items={standard.guidance} id="standard-guidance" />
 
                 {standard.examples.length ? (
