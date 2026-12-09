@@ -65,9 +65,10 @@ for (const slug of slugs) {
         const name = `${s.stage}|${s.level1}|${s.level2}`
         if (names.has(name)) errors.push(`${s.code}: same name as ${names.get(name)} (${s.level2})`)
         names.set(name, s.code)
-        // 语文's task groups keep their official introduction beside the kebiao statement.
+        // 语文's task groups and 信息科技's module parts keep their official introduction beside the kebiao statement.
         for (const q of s.intro || []) {
             if (!q.pages?.length) errors.push(`${s.code}: intro without a page`)
+            ;(q.source_ids || []).forEach(id => used.add(id))
             const src = grams(sourceText(q.source_ids || []))
             if (Math.max(dice(grams(q.text), src), recall(grams(q.text), src)) < 0.95) errors.push(`${s.code}: intro differs from its source lines`)
         }

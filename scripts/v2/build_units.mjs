@@ -449,9 +449,11 @@ function buildGeneric() {
             if (!summary) problems.push(`no statement: ${u.stage} ${u.unit}`)
         }
         if (u.stage === '7-9' && cfg.junior !== 'none') indicators = indicators.map(i => ({ ...i, ...(i.grades ? {} : gradesFor(u, i.text)), ...(i.text.startsWith('*') ? { optional: true } : {}) }))
-        if (!indicators.length) problems.push(`no 要点: ${u.stage} ${u.unit}`)
         built.push({ ...u, statement, indicators, requirements })
     }
+    // A subject may split a built unit further (信息科技: a module into the parts the 课标 names).
+    if (cfg.splitUnits) built.splice(0, built.length, ...cfg.splitUnits(built, { readTsv, summaries, problems }))
+    for (const u of built) if (!u.indicators.length) problems.push(`no 要点: ${u.stage} ${u.unit}`)
     const areaOrder = Object.keys(cfg.areas)
     const stageOrder = Object.keys(STAGES[slug] || STAGES.default)
     built.sort((a, b) => stageOrder.indexOf(a.stage) - stageOrder.indexOf(b.stage) || areaOrder.indexOf(a.area) - areaOrder.indexOf(b.area))
@@ -470,6 +472,7 @@ function buildGeneric() {
             statement: st.text, statement_source: st.source, statement_section: st.section || null,
             statement_pages: st.pages || [], statement_source_ids: st.source_ids || [], statement_check: st.check || null,
             indicators: u.indicators.map((ind, i) => ({ code: `${code}.${i + 1}`, section: cfg.itemSection || '内容要求', ...ind })),
+            ...(u.intro?.length ? { intro: u.intro } : {}),
             ...(u.requirements.length ? { requirements: u.requirements } : {}),
             guidance: []
         }

@@ -2857,102 +2857,7 @@
    "indicators": [
     {
      "code": "PE-S1-BM-01.1",
-     "section": "学业要求",
-     "text": "知道基本运动技能的内容，能说出表示方向变化、速度快慢、力量大小等的运动术语，协调发展移动性技能、非移动性技能和操控性技能，能保持良好的身体姿态，快乐地参与体育活动。",
-     "pages": [
-      15
-     ],
-     "source_ids": [
-      "pe:2025r:0155"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "PE-D1-HB-001",
-      "PE-D1-LM-001",
-      "PE-D1-LM-002",
-      "PE-D1-LM-003",
-      "PE-D1-LM-004",
-      "PE-D1-LM-005",
-      "PE-D1-LM-006",
-      "PE-D1-LM-007"
-     ],
-     "examples": [
-      {
-       "text": "积极参与各种体育游戏，感受体育活动的乐趣。",
-       "from": "PE-D1-LM-001",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "学练和体验移动性技能、操控性技能、非器械体操等基本运动技能。",
-       "from": "PE-D1-LM-002",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "学习和练习移动性技能、非移动性技能、操控性技能和非器械体操等基本运动技能，达到水平一目标要求。",
-       "from": "PE-D1-LM-003",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "能识别和说出基本运动技能的动作名称。",
-       "from": "PE-D1-LM-004",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "能做出移动性技能、非移动性技能、操控性技能和非器械体操的简单组合动作。",
-       "from": "PE-D1-LM-005",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "能做出不同基本运动技能动作，并能在不同的游戏中运用。",
-       "from": "PE-D1-LM-006",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
-    },
-    {
-     "code": "PE-S1-BM-01.2",
-     "section": "学业要求",
-     "text": "乐于参与基本运动技能学练和游戏，能说出参与体育活动前后的感受；具有时空意识和安全运动意识，能在运动中做好安全方面的自我检查，与他人保持安全距离。",
-     "pages": [
-      15
-     ],
-     "source_ids": [
-      "pe:2025r:0156",
-      "pe:2025r:0157"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "PE-D1-LM-008",
-      "PE-D1-SD-006"
-     ],
-     "examples": []
-    },
-    {
-     "code": "PE-S1-BM-01.3",
-     "section": "学业要求",
-     "text": "在活动中与同伴友爱互助，遵守纪律，文明礼貌，不怕困难，努力坚持学练。",
-     "pages": [
-      15
-     ],
-     "source_ids": [
-      "pe:2025r:0158"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "PE-D1-SD-004",
-      "PE-D1-SD-005"
-     ],
-     "examples": []
-    }
-   ],
-   "requirements": [
-    {
+     "section": "内容要求",
      "text": "了解正确的身体姿势，能做出正确的坐、立、行和读写姿势等。",
      "pages": [
       14
@@ -2963,9 +2868,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S1-BM-01.2",
+     "section": "内容要求",
      "text": "体验移动性技能的具体内容和练习方法，如提踵走、高矮人走、马步跑、追逐跑、垫步跳、跑跳步、钻越、躲避、攀爬和队列练习等活动，以及“青蛙跳荷叶”“动物爬行”“老鹰捉小鸡”等游戏。",
      "pages": [
       14
@@ -2976,9 +2884,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S1-BM-01.3",
+     "section": "内容要求",
      "text": "体验非移动性技能的具体内容和练习方法，如伸展、屈体、扭转、悬垂、支撑与推拉、平衡等活动，以及“高人矮人”“不倒翁”“金鸡独立”“木偶人”等游戏。",
      "pages": [
       15
@@ -2989,9 +2900,14 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [
+      "PE-D1-LM-007"
+     ],
+     "examples": []
     },
     {
+     "code": "PE-S1-BM-01.4",
+     "section": "内容要求",
      "text": "体验操控性技能的具体内容和练习方法，如各种投、传、击、踢、接球，用手或用脚运球，用短（长）柄器械击球等活动，以及“毛毛虫划龙舟”“托乒乓球比赛”等游戏。",
      "pages": [
       15
@@ -3002,9 +2918,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S1-BM-01.5",
+     "section": "内容要求",
      "text": "在运动过程中体验方向、水平、路径、节奏、力量和位移速度的变化，感受与他人或物体的相对关系，知道相关运动术语。",
      "pages": [
       15
@@ -3015,9 +2934,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S1-BM-01.6",
+     "section": "内容要求",
      "text": "感受时空变化，在个人和集体练习中根据指定节拍感受时间变化，在不同活动场景中学会区分自我空间和公共空间。",
      "pages": [
       15
@@ -3037,11 +2959,84 @@
        }
       ]
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "知道基本运动技能的内容，能说出表示方向变化、速度快慢、力量大小等的运动术语，协调发展移动性技能、非移动性技能和操控性技能，能保持良好的身体姿态，快乐地参与体育活动。",
+     "pages": [
+      15
+     ],
+     "source_ids": [
+      "pe:2025r:0155"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "乐于参与基本运动技能学练和游戏，能说出参与体育活动前后的感受；具有时空意识和安全运动意识，能在运动中做好安全方面的自我检查，与他人保持安全距离。",
+     "pages": [
+      15
+     ],
+     "source_ids": [
+      "pe:2025r:0156",
+      "pe:2025r:0157"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "在活动中与同伴友爱互助，遵守纪律，文明礼貌，不怕困难，努力坚持学练。",
+     "pages": [
+      15
+     ],
+     "source_ids": [
+      "pe:2025r:0158"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
     }
    ],
    "guidance": [],
    "examples": [
+    {
+     "text": "积极参与各种体育游戏，感受体育活动的乐趣。",
+     "from": "PE-D1-LM-001",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
+    {
+     "text": "学练和体验移动性技能、操控性技能、非器械体操等基本运动技能。",
+     "from": "PE-D1-LM-002",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
+    {
+     "text": "学习和练习移动性技能、非移动性技能、操控性技能和非器械体操等基本运动技能，达到水平一目标要求。",
+     "from": "PE-D1-LM-003",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
+    {
+     "text": "能识别和说出基本运动技能的动作名称。",
+     "from": "PE-D1-LM-004",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
+    {
+     "text": "能做出移动性技能、非移动性技能、操控性技能和非器械体操的简单组合动作。",
+     "from": "PE-D1-LM-005",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
+    {
+     "text": "能做出不同基本运动技能动作，并能在不同的游戏中运用。",
+     "from": "PE-D1-LM-006",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
     {
      "text": "在体育活动中尊重教师、爱护同学，能扮演不同的运动角色。",
      "from": "PE-D1-SD-007",
@@ -3071,86 +3066,7 @@
    "indicators": [
     {
      "code": "PE-S1-HE-01.1",
-     "section": "学业要求",
-     "text": "说出体育锻炼对健康的益处，并参与户外运动或游戏，愿意与同伴交往，尽量避免可能存在的安全隐患。",
-     "pages": [
-      23
-     ],
-     "source_ids": [
-      "pe:2025r:0242"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "PE-D1-HB-002",
-      "PE-D1-HB-004",
-      "PE-D1-HB-011",
-      "PE-D1-HB-014",
-      "PE-D1-SD-001"
-     ],
-     "examples": [
-      {
-       "text": "能说出体育锻炼对身体健康的益处，在体育锻炼中体验快乐。",
-       "from": "PE-D1-HB-011",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
-    },
-    {
-     "code": "PE-S1-HE-01.2",
-     "section": "学业要求",
-     "text": "适量饮水，不食用不健康的食物，做到不偏食、不挑食、不暴饮暴食，用餐时注意基本的餐桌礼仪；讲究个人和环境卫生；保证充足睡眠时间；保持正确的坐、立、行和读写姿势；合理使用电子产品，读写时正确使用灯光，正确做眼保健操；能说出生命孕育的过程、人体主要器官的名称及功能、男女生的生理差异；配合预防接种，能按规定程序请病假。",
-     "pages": [
-      24
-     ],
-     "source_ids": [
-      "pe:2025r:0243",
-      "pe:2025r:0244",
-      "pe:2025r:0245",
-      "pe:2025r:0246",
-      "pe:2025r:0247",
-      "pe:2025r:0248",
-      "pe:2025r:0249"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "PE-D1-HB-006",
-      "PE-D1-HB-009",
-      "PE-D1-HB-012",
-      "PE-D1-HB-013",
-      "PE-D1-HB-015"
-     ],
-     "examples": [
-      {
-       "text": "提高姿态正确性，形成正确的姿态。",
-       "from": "PE-D1-HB-006",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
-    },
-    {
-     "code": "PE-S1-HE-01.3",
-     "section": "学业要求",
-     "text": "受伤外出血时能及时止血，懂得溺水时基本的自救方法，被动物蜇伤、咬伤或抓伤后能进行简单处理，遇到意外伤病时能拨打急救电话；表现出积极的情绪，初步适应体育活动环境和学习环境。",
-     "pages": [
-      24
-     ],
-     "source_ids": [
-      "pe:2025r:0250",
-      "pe:2025r:0251"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    }
-   ],
-   "requirements": [
-    {
+     "section": "内容要求",
      "text": "知道适量饮水的重要性，知道瓜果蔬菜需要清洗干净才能烹调或入口食用，了解常见食物的种类，了解偏食、挑食、暴饮暴食的危害，了解基本的餐桌礼仪。",
      "pages": [
       23
@@ -3161,10 +3077,13 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
-     "text": "保持卫生，勤洗手，勤洗澡，勤刷牙，勤剪指甲，勤換衣服；不咬手指，不随地吐痰，文明如厕；知道公共场所咳嗽、打喷嚏时遮掩口鼻，患有流行性感冒等传染性呼吸道疾病时戴口罩；知道接种疫苗的注意事项和请病假的程序。",
+     "code": "PE-S1-HE-01.2",
+     "section": "内容要求",
+     "text": "保持卫生，勤洗手，勤洗澡，勤刷牙，勤剪指甲，勤换衣服；不咬手指，不随地吐痰，文明如厕；知道公共场所咳嗽、打喷嚏时遮掩口鼻，患有流行性感冒等传染性呼吸道疾病时戴口罩；知道接种疫苗的注意事项和请病假的程序。",
      "pages": [
       23
      ],
@@ -3183,9 +3102,12 @@
        }
       ]
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S1-HE-01.3",
+     "section": "内容要求",
      "text": "知道体育锻炼有益健康，经常参与户外运动或游戏；知道基本的运动安全知识和方法；伏案学习时保持坐姿端正，行走时身姿挺拔，关注自己的体重。",
      "pages": [
       23
@@ -3198,9 +3120,17 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [
+      "PE-D1-HB-002",
+      "PE-D1-HB-003",
+      "PE-D1-HB-014",
+      "PE-D1-SD-001"
+     ],
+     "examples": []
     },
     {
+     "code": "PE-S1-HE-01.4",
+     "section": "内容要求",
      "text": "知道眼睛的重要性和保护视力的常用方法，树立爱眼意识，预防眼外伤；知道视力异常的症状和正确配戴眼镜的方法，能做到定期检查视力。",
      "pages": [
       23
@@ -3212,9 +3142,14 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [
+      "PE-D1-HB-010"
+     ],
+     "examples": []
     },
     {
+     "code": "PE-S1-HE-01.5",
+     "section": "内容要求",
      "text": "知道生命孕育的过程、人体主要器官的名称及功能、男女生的生理差异。",
      "pages": [
       23
@@ -3225,9 +3160,14 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [
+      "PE-D1-HB-009"
+     ],
+     "examples": []
     },
     {
+     "code": "PE-S1-HE-01.6",
+     "section": "内容要求",
      "text": "知道积极情绪有益健康，能识别、表达情绪，能与他人沟通交流。",
      "pages": [
       23
@@ -3238,10 +3178,13 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
-     "text": "知道受伤外出血时及时止血的方法，知道预防水的知识和基本的自救方法，知道被常见动物蜇伤、咬伤或抓伤后的简单处理方法，知道遇到意外伤病时拨打急救电话。",
+     "code": "PE-S1-HE-01.7",
+     "section": "内容要求",
+     "text": "知道受伤外出血时及时止血的方法，知道预防溺水的知识和基本的自救方法，知道被常见动物蜇伤、咬伤或抓伤后的简单处理方法，知道遇到意外伤病时拨打急救电话。",
      "pages": [
       23
      ],
@@ -3257,11 +3200,70 @@
        }
       ]
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "说出体育锻炼对健康的益处，并参与户外运动或游戏，愿意与同伴交往，尽量避免可能存在的安全隐患。",
+     "pages": [
+      23
+     ],
+     "source_ids": [
+      "pe:2025r:0242"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "适量饮水，不食用不健康的食物，做到不偏食、不挑食、不暴饮暴食，用餐时注意基本的餐桌礼仪；讲究个人和环境卫生；保证充足睡眠时间；保持正确的坐、立、行和读写姿势；合理使用电子产品，读写时正确使用灯光，正确做眼保健操；能说出生命孕育的过程、人体主要器官的名称及功能、男女生的生理差异；配合预防接种，能按规定程序请病假。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "pe:2025r:0243",
+      "pe:2025r:0244",
+      "pe:2025r:0245",
+      "pe:2025r:0246",
+      "pe:2025r:0247",
+      "pe:2025r:0248",
+      "pe:2025r:0249"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "受伤外出血时能及时止血，懂得溺水时基本的自救方法，被动物蜇伤、咬伤或抓伤后能进行简单处理，遇到意外伤病时能拨打急救电话；表现出积极的情绪，初步适应体育活动环境和学习环境。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "pe:2025r:0250",
+      "pe:2025r:0251"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
     }
    ],
    "guidance": [],
    "examples": [
+    {
+     "text": "提高姿态正确性，形成正确的姿态。",
+     "from": "PE-D1-HB-006",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
+    {
+     "text": "能说出体育锻炼对身体健康的益处，在体育锻炼中体验快乐。",
+     "from": "PE-D1-HB-011",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
     {
      "text": "活泼开朗，体验快乐。",
      "from": "PE-D1-SD-002",
@@ -3296,65 +3298,7 @@
    "indicators": [
     {
      "code": "PE-S2-PF-01.1",
-     "section": "学业要求",
-     "text": "参与体能练习、游戏和比赛，能说出相关的体能术语和游戏名称，体能有所发展。",
-     "pages": [
-      17
-     ],
-     "source_ids": [
-      "pe:2025r:0179"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "PE-D2-PF-001"
-     ],
-     "examples": []
-    },
-    {
-     "code": "PE-S2-PF-01.2",
-     "section": "学业要求",
-     "text": "与同伴合作完成体能学练，根据身体感受调整练习节奏，并乐在其中。",
-     "pages": [
-      17
-     ],
-     "source_ids": [
-      "pe:2025r:0180"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "PE-S2-PF-01.3",
-     "section": "学业要求",
-     "text": "按照规则和要求参与体能游戏和比赛，表现出克服困难、奋勇拼搏、相互尊重、乐于助人等意识和行为。",
-     "pages": [
-      17
-     ],
-     "source_ids": [
-      "pe:2025r:0181"
-     ],
-     "check": {
-      "status": "ocr_doubt",
-      "changes": [
-       {
-        "del": "",
-        "ins": "为"
-       }
-      ]
-     },
-     "legacy_codes": [
-      "PE-D2-SD-002"
-     ],
-     "examples": []
-    }
-   ],
-   "requirements": [
-    {
+     "section": "内容要求",
      "text": "知道身体成分的基础知识，如身体成分是肌肉、脂肪、骨骼及其他机体组成成分的相对百分比；知道身体成分的改善方法，如体育活动、合理膳食等。",
      "pages": [
       16
@@ -3366,9 +3310,16 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [
+      "PE-D2-HB-002",
+      "PE-D2-HB-003",
+      "PE-D2-SD-002"
+     ],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.2",
+     "section": "内容要求",
      "text": "体验并知道发展心肺耐力的多种练习方法，如1分钟跳绳、较长距离的游泳或滑冰、折返跑、障碍跑和校园定向运动等。",
      "pages": [
       16
@@ -3379,9 +3330,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.3",
+     "section": "内容要求",
      "text": "体验并知道发展肌肉力量的多种练习方法，如上坡跑、沙地跑、跳越障碍、攀登、仰卧起坐等。",
      "pages": [
       17
@@ -3392,9 +3346,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.4",
+     "section": "内容要求",
      "text": "体验并知道发展肌肉耐力的多种练习方法，如支撑、悬垂、举轻哑铃、连续单脚跳、连续双脚跳、匍匐前进等。",
      "pages": [
       17
@@ -3411,9 +3368,12 @@
        }
       ]
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.5",
+     "section": "内容要求",
      "text": "体验并知道发展柔韧性的多种练习方法，如横/纵叉、仰卧推起成桥、握杆转肩、体侧屈和坐位体前屈等。",
      "pages": [
       17
@@ -3424,9 +3384,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.6",
+     "section": "内容要求",
      "text": "体验并知道发展反应能力的多种练习方法，如正反口令练习，听口令变向跑、起动与制动等。",
      "pages": [
       17
@@ -3437,9 +3400,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.7",
+     "section": "内容要求",
      "text": "体验并知道发展位移速度的多种练习方法，如30米跑、5秒快速高抬腿跑和变速跑等。",
      "pages": [
       17
@@ -3450,9 +3416,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.8",
+     "section": "内容要求",
      "text": "体验并知道发展协调性的多种练习方法，如投掷、抓握、抛接等简单的手眼协调练习，踢毽子、跑动中踢准和射门等眼脚协调练习。",
      "pages": [
       17
@@ -3463,9 +3432,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.9",
+     "section": "内容要求",
      "text": "体验并知道发展灵敏性的多种练习方法，如翻越、十字象限跳、绕杆跑、折返跑、变向跑和追逐跑等。",
      "pages": [
       17
@@ -3476,9 +3448,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.10",
+     "section": "内容要求",
      "text": "体验并知道发展爆发力的多种练习方法，如立卧撑、纵跳摸高和快速斜身引体等。",
      "pages": [
       17
@@ -3489,9 +3464,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S2-PF-01.11",
+     "section": "内容要求",
      "text": "体验并知道发展平衡能力的多种练习方法，如燕式平衡和多点支撑等静态平衡练习，在狭窄路径上行走、跳上或跳下低矮物体和双足脚尖走等动态平衡练习。",
      "pages": [
       17
@@ -3502,7 +3480,55 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "参与体能练习、游戏和比赛，能说出相关的体能术语和游戏名称，体能有所发展。",
+     "pages": [
+      17
+     ],
+     "source_ids": [
+      "pe:2025r:0179"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "与同伴合作完成体能学练，根据身体感受调整练习节奏，并乐在其中。",
+     "pages": [
+      17
+     ],
+     "source_ids": [
+      "pe:2025r:0180"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "按照规则和要求参与体能游戏和比赛，表现出克服困难、奋勇拼搏、相互尊重、乐于助人等意识和行为。",
+     "pages": [
+      17
+     ],
+     "source_ids": [
+      "pe:2025r:0181"
+     ],
+     "check": {
+      "status": "ocr_doubt",
+      "changes": [
+       {
+        "del": "",
+        "ins": "为"
+       }
+      ]
+     },
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -3546,7 +3572,143 @@
    "indicators": [
     {
      "code": "PE-S2-HE-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "了解健康食品和饮料的种类及成分，知道碳酸饮料对身体健康可能造成的危害。",
+     "pages": [
+      25
+     ],
+     "source_ids": [
+      "pe:2025r:0259"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-HE-01.2",
+     "section": "内容要求",
+     "text": "了解吸烟、被动吸烟的危害，拒绝吸烟并抵制二手烟，发现周围有人吸烟时能进行劝阻。",
+     "pages": [
+      25
+     ],
+     "source_ids": [
+      "pe:2025r:0260"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D2-HB-005"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-HE-01.3",
+     "section": "内容要求",
+     "text": "了解参与体育锻炼、充足睡眠、合理膳食对生长发育和身心健康的益处；知道自身身体状况，参加适合的体育锻炼，选择合理的运动负荷。",
+     "pages": [
+      25
+     ],
+     "source_ids": [
+      "pe:2025r:0261",
+      "pe:2025r:0262"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D2-HB-001"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-HE-01.4",
+     "section": "内容要求",
+     "text": "了解近视的成因和科学矫正视力的方法，知道户外运动对预防近视的作用。",
+     "pages": [
+      25
+     ],
+     "source_ids": [
+      "pe:2025r:0263"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D2-HB-007",
+      "PE-D2-HB-008"
+     ],
+     "examples": [
+      {
+       "text": "能通过户外运动预防近视，合理安排户外活动时间。",
+       "from": "PE-D2-HB-008",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    },
+    {
+     "code": "PE-S2-HE-01.5",
+     "section": "内容要求",
+     "text": "了解生长突增、第一性征、第二性征的概念和意义，以及青春期身体的各种变化，知道运动和日常交往中的身体边界，学会保护自己的身体不受侵犯。",
+     "pages": [
+      25
+     ],
+     "source_ids": [
+      "pe:2025r:0264"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D2-HB-010"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-HE-01.6",
+     "section": "内容要求",
+     "text": "掌握一些情绪调控方法，能积极同他人交流与合作。",
+     "pages": [
+      25
+     ],
+     "source_ids": [
+      "pe:2025r:0265"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-HE-01.7",
+     "section": "内容要求",
+     "text": "了解体育与健康课上和课外体育活动中常见的运动伤病及简单处理方法，如割伤、刺伤、擦伤、挫伤、扭伤、冻伤和中暑的预防及简单处理方法。",
+     "pages": [
+      25
+     ],
+     "source_ids": [
+      "pe:2025r:0266"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D2-HB-013"
+     ],
+     "examples": [
+      {
+       "text": "了解运动伤病的预防与简单处理方法（热身、放松、扭伤处理等）。",
+       "from": "PE-D2-HB-013",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    }
+   ],
+   "requirements": [
+    {
      "text": "说出参与体育活动的益处，积极参与体育锻炼；能列举体育活动和比赛中的安全注意事项，表现出主动规避运动伤害和危险的意识与行为；发生运动伤病时能进行简单处理。",
      "pages": [
       25
@@ -3559,21 +3721,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-HB-001",
-      "PE-D2-HB-013"
-     ],
-     "examples": [
-      {
-       "text": "了解运动伤病的预防与简单处理方法（热身、放松、扭伤处理等）。",
-       "from": "PE-D2-HB-013",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-HE-01.2",
-     "section": "学业要求",
      "text": "识别并且避免食用“三无产品”，合理饮用饮料；能列举吸烟的危害，拒绝吸烟并抵制二手烟；注意用眼卫生，能识别近视症状，并运用科学的方法预防近视和矫正视力。",
      "pages": [
       25
@@ -3586,15 +3736,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-HB-005",
-      "PE-D2-HB-007"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-HE-01.3",
-     "section": "学业要求",
      "text": "接受青春期的身体变化并注意保健，能说出促进人体生长发育的主要因素并在生活中加以运用；表现出调控情绪的意识，适应体育运动环境和学习环境。",
      "pages": [
       26
@@ -3606,111 +3750,11 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
-    }
-   ],
-   "requirements": [
-    {
-     "text": "了解健康食品和饮料的种类及成分，知道碳酸饮料对身体健康可能造成的危害。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "pe:2025r:0259"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "了解吸烟、被动吸烟的危害，拒绝吸烟并抵制二手烟，发现周围有人吸烟时能进行劝阻。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "pe:2025r:0260"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "了解参与体育锻炼、充足睡眠、合理膳食对生长发育和身心健康的益处；知道自身身体状况，参加适合的体育锻炼，选择合理的运动负荷。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "pe:2025r:0261",
-      "pe:2025r:0262"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "了解近视的成因和科学矫正视力的方法，知道户外运动对预防近视的作用。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "pe:2025r:0263"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "了解生长突增、第一性征、第二性征的概念和意义，以及青春期身体的各种变化，知道运动和日常交往中的身体边界，学会保护自己的身体不受侵犯。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "pe:2025r:0264"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "掌握一些情绪调控方法，能积极同他人交流与合作。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "pe:2025r:0265"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "了解体育与健康课上和课外体育活动中常见的运动伤病及简单处理方法，如割伤、刺伤、擦伤、挫伤、扭伤、冻伤和中暑的预防及简单处理方法。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "pe:2025r:0266"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
+     "section": "学业要求"
     }
    ],
    "guidance": [],
    "examples": [
-    {
-     "text": "能通过户外运动预防近视，合理安排户外活动时间。",
-     "from": "PE-D2-HB-008",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-    },
     {
      "text": "了解青春期的身心变化，能用恰当方式表达困惑并寻求帮助。",
      "from": "PE-D2-HB-009",
@@ -3755,7 +3799,103 @@
    "indicators": [
     {
      "code": "PE-S2-SS-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在所学球类运动项目的游戏中学习和体验基本动作与简单组合动作；知道所学球类运动项目的基础知识、基本技能和基本方法。",
+     "pages": [
+      30
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-01.2",
+     "section": "内容要求",
+     "text": "在游戏中运用所学球类运动项目的基本动作和简单组合动作。",
+     "pages": [
+      31
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-01.3",
+     "section": "内容要求",
+     "text": "知道所学球类运动项目需要的体能简单学练方法，并乐于参与体能游戏。",
+     "pages": [
+      31
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-01.4",
+     "section": "内容要求",
+     "text": "在所学球类运动项目的游戏中敢于根据不同方向、不同水平要求进行基本动作和简单组合动作展示，并参与形式多样的比赛。",
+     "pages": [
+      31
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-01.5",
+     "section": "内容要求",
+     "text": "知道所学球类运动项目游戏的基本规则和要求；能指出违反规则的行为，并尝试进行判罚。",
+     "pages": [
+      32
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-01.6",
+     "section": "内容要求",
+     "text": "知道所学球类运动项目比赛的观看方式和途径；每学期通过现场、网络或电视观看不少于8次所学球类运动项目的比赛，如观看班级内、校队、全国或国际比赛等。",
+     "pages": [
+      32
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "做出所学球类运动项目的基本动作和简单组合动作，并在游戏和比赛中运用；能参与班级内简化规则与要求的游戏和比赛；体能水平有所提高；说出与所学球类运动项目相关的动作术语；每学期观看不少于8次所学球类运动项目的比赛。",
      "pages": [
       32
@@ -3770,14 +3910,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-PF-002"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-01.2",
-     "section": "学业要求",
      "text": "体验所学球类运动项目游戏的乐趣，能与同伴一起参与学练，适应新的合作环境，与同伴互爱互助，发扬团队精神。",
      "pages": [
       32
@@ -3788,12 +3923,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-01.3",
-     "section": "学业要求",
      "text": "按照所学球类运动项目的规则和要求参与游戏和比赛，在挑战自身身体极限且保证安全的情况下能坚持完成学练任务，表现出克服困难、勇敢坚毅的意志品质。",
      "pages": [
       32,
@@ -3806,8 +3938,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -3835,7 +3966,103 @@
    "indicators": [
     {
      "code": "PE-S2-SS-02.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在所学田径类运动项目的游戏中，学习和体验基本动作和简单组合动作；知道所学田径类运动项目的起源与发展、健身价值、动作名称和练习方法等基础知识。",
+     "pages": [
+      43
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-02.2",
+     "section": "内容要求",
+     "text": "在游戏和比赛中运用所学田径类运动项目的技能。",
+     "pages": [
+      43
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-02.3",
+     "section": "内容要求",
+     "text": "知道所学田径类运动项目需要的体能简单学练方法，并乐于参与体能游戏。",
+     "pages": [
+      44
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-02.4",
+     "section": "内容要求",
+     "text": "在所学田径类运动项目的游戏中敢于根据不同要求展示运动技能，并参与形式多样的比赛。",
+     "pages": [
+      44
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-02.5",
+     "section": "内容要求",
+     "text": "知道所学田径类运动项目游戏的基本规则和要求，尝试判定该运动项目的有效成绩。",
+     "pages": [
+      44
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-02.6",
+     "section": "内容要求",
+     "text": "知道所学田径类运动项目比赛的观看方式和途径；每学期通过现场、网络或电视观看不少于8次所学田径类运动项目的比赛，如观看班级内、校队、全国或国际比赛等。",
+     "pages": [
+      45
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "在降低规则要求的情境下做出所学田径类运动项目的基本动作和简单组合动作，并运用于跑、跳、投掷游戏和比赛中；体能水平有所提高；说出发展跑、跳、投掷能力的动作名称和练习方法；每学期观看不少于8次所学田径类运动项目的比赛。",
      "pages": [
       45
@@ -3849,12 +4076,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-02.2",
-     "section": "学业要求",
      "text": "适应跑、跳、投掷游戏和比赛的环境变化，主动与同伴交流合作，学练有一定难度的动作时能保持情绪稳定，初步树立安全意识。",
      "pages": [
       45
@@ -3865,12 +4089,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-02.3",
-     "section": "学业要求",
      "text": "在田径类运动项目游戏和比赛中积极进取，不怕困难，勇敢顽强。",
      "pages": [
       45
@@ -3881,10 +4102,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-SD-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -3912,7 +4130,103 @@
    "indicators": [
     {
      "code": "PE-S2-SS-03.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在所学体操类运动项目游戏中学习和体验基本动作和简单组合动作，完成多个动作的衔接和组合练习；说出所学体操类运动项目的相关动作术语，知道参与体操类运动对身心健康的益处和安全防护知识。",
+     "pages": [
+      55
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-03.2",
+     "section": "内容要求",
+     "text": "在游戏中运用所学体操类运动项目的基本动作进行衔接练习，并完成多个动作的小组合练习。",
+     "pages": [
+      55
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-03.3",
+     "section": "内容要求",
+     "text": "知道所学体操类运动项目需要的体能简单学练方法，并乐于参与体能游戏。",
+     "pages": [
+      56
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-03.4",
+     "section": "内容要求",
+     "text": "在小组和班级内敢于展示所学体操类运动项目的基本动作，知道展示这些动作的具体要求，初步学会展示前和结束时的礼仪。",
+     "pages": [
+      56
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-03.5",
+     "section": "内容要求",
+     "text": "知道所学体操类运动项目游戏的基本规则和要求；能基本判断动作的对错，并尝试进行打分。",
+     "pages": [
+      56
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-03.6",
+     "section": "内容要求",
+     "text": "知道所学体操类运动项目比赛或表演的观看方式和途径，每学期通过现场、网络或电视观看不少于8次所学体操类运动项目的比赛或表演，如观看班级内、校队、全国、国际比赛或表演等。",
+     "pages": [
+      57
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "做出所学体操类运动项目的基本动作和简单组合动作，并把所学体操类运动知识与技能运用到游戏和展示中；体能水平有所提高；说出所学体操类运动项目的相关动作术语；每学期观看不少于8次所学体操类运动项目的比赛或表演。",
      "pages": [
       57
@@ -3926,12 +4240,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-03.2",
-     "section": "学业要求",
      "text": "乐于参与所学体操类运动项目的学练；学练有一定难度的体操类运动项目时，情绪比较稳定；能与同伴合作，做出自我保护、相互保护与帮助的动作。",
      "pages": [
       57
@@ -3944,20 +4255,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-HB-016"
-     ],
-     "examples": [
-      {
-       "text": "积极与他人沟通交流，能适应自然环境变化并做好自我保护。",
-       "from": "PE-D2-HB-016",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-03.3",
-     "section": "学业要求",
      "text": "按照要求进行学练，敢于在同伴和团队面前展示自己的动作，表现出面对困难与克服困难的勇气。",
      "pages": [
       57
@@ -3968,12 +4268,17 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
-   "examples": []
+   "examples": [
+    {
+     "text": "积极与他人沟通交流，能适应自然环境变化并做好自我保护。",
+     "from": "PE-D2-HB-016",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    }
+   ]
   },
   {
    "code": "PE-S2-SS-04",
@@ -3997,7 +4302,103 @@
    "indicators": [
     {
      "code": "PE-S2-SS-04.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在所学水上或冰雪类运动项目的游戏中，学习和体验基本动作和简单组合动作；说出所学水上或冰雪类运动项目的相关动作术语，知道该项目的起源与发展、健身价值、安全行为守则等基础知识。",
+     "pages": [
+      66
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-04.2",
+     "section": "内容要求",
+     "text": "在游戏中运用所学水上或冰雪类运动项目的基本动作和简单组合动作。",
+     "pages": [
+      67
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-04.3",
+     "section": "内容要求",
+     "text": "知道所学水上或冰雪类运动项目需要的体能简单学练方法，乐于参与体能游戏。",
+     "pages": [
+      67
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-04.4",
+     "section": "内容要求",
+     "text": "在所学水上或冰雪类运动项目的游戏中敢于展示运动技能，并参与形式多样的比赛。",
+     "pages": [
+      67
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-04.5",
+     "section": "内容要求",
+     "text": "知道所学水上或冰雪类运动项目游戏的基本规则和要求；能指出所学项目游戏中违反规则的行为，并尝试进行判罚。",
+     "pages": [
+      68
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-04.6",
+     "section": "内容要求",
+     "text": "知道所学水上或冰雪类运动项目比赛的观看方式和途径；每学期通过现场、网络或电视观看不少于8次所学水上或冰雪类运动项目的比赛，如观看班级内、校队、全国或国际比赛等。",
+     "pages": [
+      68
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "做出所学水上或冰雪类运动项目的基本动作和简单组合动作，并运用于简化规则、降低要求的游戏中；体能水平有所提高；说出所学水上或冰雪类运动项目的基本术语；每学期观看不少于8次所学水上或冰雪类运动项目的比赛。",
      "pages": [
       68
@@ -4011,12 +4412,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-04.2",
-     "section": "学业要求",
      "text": "乐于参与所学水上或冰雪类运动项目，做到情绪稳定，能与同伴交流、协作完成各种活动；适应水上或冰雪环境，能按照水上或冰雪类运动的注意事项安全地参与运动。",
      "pages": [
       68,
@@ -4030,20 +4428,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-SD-005"
-     ],
-     "examples": [
-      {
-       "text": "能保持较稳定的情绪，与同伴交流合作完成练习或比赛。",
-       "from": "PE-D2-SD-005",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
-      }
-     ]
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-04.3",
-     "section": "学业要求",
      "text": "在参与所学水上或冰雪类运动项目的过程中，不怕呛水，不怕摔倒，勇敢顽强。",
      "pages": [
       69
@@ -4054,12 +4441,17 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
-   "examples": []
+   "examples": [
+    {
+     "text": "能保持较稳定的情绪，与同伴交流合作完成练习或比赛。",
+     "from": "PE-D2-SD-005",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
+    }
+   ]
   },
   {
    "code": "PE-S2-SS-05",
@@ -4083,7 +4475,106 @@
    "indicators": [
     {
      "code": "PE-S2-SS-05.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在所学中华传统体育类运动项目游戏中学习和体验基本动作和简单组合动作；说出所学中华传统体育类运动项目的基本动作术语，知道该运动项目的起源与发展、基本礼仪、安全行为守则等基础知识。",
+     "pages": [
+      77,
+      78
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-05.2",
+     "section": "内容要求",
+     "text": "在游戏中运用所学中华传统体育类运动项目的基本动作和简单组合动作。",
+     "pages": [
+      78,
+      79
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-05.3",
+     "section": "内容要求",
+     "text": "知道所学中华传统体育类运动项目需要的体能简单学练方法，乐于参与体能游戏。",
+     "pages": [
+      79
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-05.4",
+     "section": "内容要求",
+     "text": "在所学中华传统体育类运动项目游戏中敢于展示基本动作和简单组合动作，参与形式多样的展示或比赛。",
+     "pages": [
+      79
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-05.5",
+     "section": "内容要求",
+     "text": "知道所学中华传统体育类运动项目游戏的基本规则和要求，能基本判断动作的对错。",
+     "pages": [
+      79,
+      80
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-05.6",
+     "section": "内容要求",
+     "text": "知道所学中华传统体育类运动项目比赛或表演的观看方式和途径；每学期通过现场、网络或电视观看不少于8次所学中华传统体育类运动项目的比赛或表演，如观看班级内、校队、全国比赛或表演等。",
+     "pages": [
+      80
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "做出所学中华传统体育类运动项目的基本动作和简单组合动作，并运用于游戏中；体能水平有所提高；说出所学动作的术语；每学期观看不少于8次所学运动项目的比赛或表演。",
      "pages": [
       80
@@ -4097,12 +4588,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-05.2",
-     "section": "学业要求",
      "text": "说出自己在游戏、演练或展示中的情绪变化；与同伴交流交往，在学练中能相互帮助；在参与所学中华传统体育类运动项目的游戏时表现出自我安全防护行为。",
      "pages": [
       80
@@ -4115,14 +4603,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-HB-017"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-05.3",
-     "section": "学业要求",
      "text": "按照要求参加所学中华传统体育类运动项目的游戏，表现出遵守规则和文明礼貌行为。",
      "pages": [
       80
@@ -4133,8 +4616,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -4162,7 +4644,104 @@
    "indicators": [
     {
      "code": "PE-S2-SS-06.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在所学新兴体育类运动项目的游戏中，学习和体验基本动作和简单组合动作；说出所学新兴体育类运动项目的基本动作术语，知道该运动项目的起源与发展、健身价值、安全防护等基础知识。",
+     "pages": [
+      91,
+      92
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-06.2",
+     "section": "内容要求",
+     "text": "在游戏中运用所学新兴体育类运动项目的基本动作和简单组合动作。",
+     "pages": [
+      92
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-06.3",
+     "section": "内容要求",
+     "text": "知道所学新兴体育类运动项目需要的体能简单学练方法，乐于参与体能游戏。",
+     "pages": [
+      92
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-06.4",
+     "section": "内容要求",
+     "text": "在所学新兴体育类运动项目的游戏中敢于展示运动技能，并参与形式多样的比赛；懂得比赛中的互相保护与行为礼仪。",
+     "pages": [
+      93
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-06.5",
+     "section": "内容要求",
+     "text": "知道所学新兴体育类运动项目游戏与比赛的基本规则和要求、裁判的基本术语；能指出所学新兴体育类运动项目游戏与比赛中违反规则的行为，并尝试进行判罚。",
+     "pages": [
+      93
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S2-SS-06.6",
+     "section": "内容要求",
+     "text": "知道所学新兴体育类运动项目比赛的观看方式和途径；每学期通过现场、网络或电视观看不少于8次所学新兴体育类运动项目的比赛，如观看班级内、校队、全国比赛等。",
+     "pages": [
+      94
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "做出所学新兴体育类运动项目的基本动作和简单组合动作，并能进行自主学练和自我展示，在游戏和比赛中运用；体能水平有所提高；说出所学运动项目的基本动作术语、相应的规则和要求；每学期观看不少于8次所学新兴体育类运动项目的比赛。",
      "pages": [
       94
@@ -4176,12 +4755,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-06.2",
-     "section": "学业要求",
      "text": "在所学新兴体育类运动项目的学练中，与同伴积极沟通和交往；比赛发挥失常时，能在教师指导下自我调控情绪；知道所学项目的安全避险和运动伤病预防等知识和方法，提高安全锻炼的意识和能力。",
      "pages": [
       94
@@ -4194,20 +4770,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D2-LM-001"
-     ],
-     "examples": [
-      {
-       "text": "能在教师指导下进行体育展示或比赛。",
-       "from": "PE-D2-LM-001",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
+     "section": "学业要求"
     },
     {
-     "code": "PE-S2-SS-06.3",
-     "section": "学业要求",
      "text": "按照规则和要求参与所学新兴体育类运动项目的游戏与比赛，遇到困难时能努力克服和继续坚持学练，表现出文明礼貌、团结合作的行为，能接受比赛的结果。",
      "pages": [
       94
@@ -4224,21 +4789,22 @@
        }
       ]
      },
-     "legacy_codes": [
-      "PE-D2-SD-003",
-      "PE-D2-SD-004"
-     ],
-     "examples": [
-      {
-       "text": "在体育活动中表现出文明礼貌、乐于助人的行为。",
-       "from": "PE-D2-SD-003",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
-      }
-     ]
+     "section": "学业要求"
     }
    ],
    "guidance": [],
-   "examples": []
+   "examples": [
+    {
+     "text": "能在教师指导下进行体育展示或比赛。",
+     "from": "PE-D2-LM-001",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    },
+    {
+     "text": "在体育活动中表现出文明礼貌、乐于助人的行为。",
+     "from": "PE-D2-SD-003",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
+    }
+   ]
   },
   {
    "code": "PE-S3-PF-01",
@@ -4262,63 +4828,7 @@
    "indicators": [
     {
      "code": "PE-S3-PF-01.1",
-     "section": "学业要求",
-     "text": "描述各种体能的练习方法并能在游戏和比赛中积极运用，体能水平明显提高，能做到“站如松、坐如钟、卧如弓、行如风”。",
-     "pages": [
-      19
-     ],
-     "source_ids": [
-      "pe:2025r:0201"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "PE-S3-PF-01.2",
-     "section": "学业要求",
-     "text": "适应体能练习中运动密度与强度的变化，在遇到困难时能及时应对，主动克服，积极调控情绪。",
-     "pages": [
-      20
-     ],
-     "source_ids": [
-      "pe:2025r:0202"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "PE-S3-PF-01.3",
-     "section": "学业要求",
-     "text": "根据身体条件和体能基础选择适宜的锻炼方式，在体能活动中自尊自信，积极进取，勇敢顽强。",
-     "pages": [
-      20
-     ],
-     "source_ids": [
-      "pe:2025r:0203"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "PE-D3-PF-003"
-     ],
-     "examples": [
-      {
-       "text": "能根据身体感受监控运动强度（如呼吸、心率或RPE），在体能活动中及时调整节奏并保持良好姿态与安全。",
-       "from": "PE-D3-PF-003",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
-    }
-   ],
-   "requirements": [
-    {
+     "section": "内容要求",
      "text": "了解并运用体能发展的基础知识和多种练习方法，以及科学的体能测评方法，如通过单脚闭眼站立时长测量静态平衡能力，用《国家学生体质健康标准（2014年修订）》评价体能水平等。",
      "pages": [
       18
@@ -4329,9 +4839,20 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [
+      "PE-D3-PF-001"
+     ],
+     "examples": [
+      {
+       "text": "了解并运用体能发展的基础知识与多种练习方法，能选择1项体能进行科学测评并记录变化。",
+       "from": "PE-D3-PF-001",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
     },
     {
+     "code": "PE-S3-PF-01.2",
+     "section": "内容要求",
      "text": "了解并运用身体成分的基础知识和改善身体成分的多种练习方法，如能量摄取和消耗、合理饮食和体育锻炼等。",
      "pages": [
       18
@@ -4342,10 +4863,13 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
-     "text": "了解并运用发展心肺耐力的基础知识和多种练习方法，如50米X8往返跑、长距离跑、负重校园定向运动、定时高拾腿跑和游泳等。",
+     "code": "PE-S3-PF-01.3",
+     "section": "内容要求",
+     "text": "了解并运用发展心肺耐力的基础知识和多种练习方法，如50米×8往返跑、长距离跑、负重校园定向运动、定时高抬腿跑和游泳等。",
      "pages": [
       18,
       19
@@ -4357,9 +4881,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.4",
+     "section": "内容要求",
      "text": "了解并运用发展肌肉力量的基础知识和多种练习方法，如跳台阶、团身跳、举哑铃、角力等。",
      "pages": [
       19
@@ -4370,9 +4897,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.5",
+     "section": "内容要求",
      "text": "了解并运用发展肌肉耐力的基础知识和多种练习方法，如连续做俯卧撑、仰卧卷腹、俯卧两头起和负重匍匐前进等。",
      "pages": [
       19
@@ -4383,9 +4913,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.6",
+     "section": "内容要求",
      "text": "了解并运用发展上肢、下肢与腰腹柔韧性的基础知识和多种练习方法，如坐位体前屈、体侧屈、跪姿肩部拉伸、横/纵叉和站姿小腿肌群拉伸等。",
      "pages": [
       19
@@ -4396,9 +4929,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.7",
+     "section": "内容要求",
      "text": "了解并运用发展反应能力的基础知识和多种练习方法，如根据不同信号进行追逐跑、变向跑和传接球练习等。",
      "pages": [
       19
@@ -4409,9 +4945,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.8",
+     "section": "内容要求",
      "text": "了解并运用发展位移速度的基础知识和多种练习方法，如快速高抬腿跑、50米跑、追逐跑和接力跑等。",
      "pages": [
       19
@@ -4422,9 +4961,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.9",
+     "section": "内容要求",
      "text": "了解并运用发展协调性的基础知识和多种练习方法，如抛球、击球、接反弹球等手眼协调练习，跳绳、健美操、接力跑等四肢协调练习。",
      "pages": [
       19
@@ -4435,9 +4977,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.10",
+     "section": "内容要求",
      "text": "了解并运用发展灵敏性的基础知识和多种练习方法，如原地空中换腿跳、交叉步、跳跃接冲刺跑、跳越障碍、抢夺、躲闪和往返跑等。",
      "pages": [
       19
@@ -4448,9 +4993,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.11",
+     "section": "内容要求",
      "text": "了解并运用发展爆发力的基础知识和多种练习方法，如双手快速推墙、纵跳摸高、蛙跳、踢打和抗阻跑等。",
      "pages": [
       19
@@ -4461,9 +5009,12 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S3-PF-01.12",
+     "section": "内容要求",
      "text": "了解并运用发展平衡能力的基础知识和多种练习方法，如燕式平衡和多点支撑平衡等静态平衡练习，悬吊、翻滚后变向和跳越障碍后变向等动态平衡练习。",
      "pages": [
       19
@@ -4474,7 +5025,49 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "描述各种体能的练习方法并能在游戏和比赛中积极运用，体能水平明显提高，能做到“站如松、坐如钟、卧如弓、行如风”。",
+     "pages": [
+      19
+     ],
+     "source_ids": [
+      "pe:2025r:0201"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "适应体能练习中运动密度与强度的变化，在遇到困难时能及时应对，主动克服，积极调控情绪。",
+     "pages": [
+      20
+     ],
+     "source_ids": [
+      "pe:2025r:0202"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "根据身体条件和体能基础选择适宜的锻炼方式，在体能活动中自尊自信，积极进取，勇敢顽强。",
+     "pages": [
+      20
+     ],
+     "source_ids": [
+      "pe:2025r:0203"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -4485,8 +5078,8 @@
      "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
     },
     {
-     "text": "了解并运用体能发展的基础知识与多种练习方法，能选择1项体能进行科学测评并记录变化。",
-     "from": "PE-D3-PF-001",
+     "text": "能根据身体感受监控运动强度（如呼吸、心率或RPE），在体能活动中及时调整节奏并保持良好姿态与安全。",
+     "from": "PE-D3-PF-003",
      "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
     }
    ]
@@ -4513,7 +5106,204 @@
    "indicators": [
     {
      "code": "PE-S3-HE-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "理解一日三餐的营养要求与作用、合理膳食的意义，以及营养均衡和饮食多样化的益处，知道适当运动有利于食物的消化和营养的吸收。",
+     "pages": [
+      26
+     ],
+     "source_ids": [
+      "pe:2025r:0279"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D3-HB-002"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-HE-01.2",
+     "section": "内容要求",
+     "text": "理解饮酒对健康和生长发育的影响、毒品的常见种类和危害。",
+     "pages": [
+      26
+     ],
+     "source_ids": [
+      "pe:2025r:0280"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D3-HB-004",
+      "PE-D3-HB-005"
+     ],
+     "examples": [
+      {
+       "text": "理解饮酒对健康和生长发育的影响，能在生活情境中拒绝酒精饮品并说明理由。",
+       "from": "PE-D3-HB-004",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    },
+    {
+     "code": "PE-S3-HE-01.3",
+     "section": "内容要求",
+     "text": "理解健康和常见疾病的概念、影响健康的因素及定期体检的必要性；理解正常体重、超重、肥胖和体重不足的概念，以及超重、肥胖与健康问题的关系；了解保持正常体重的方法。",
+     "pages": [
+      26
+     ],
+     "source_ids": [
+      "pe:2025r:0281",
+      "pe:2025r:0282",
+      "pe:2025r:0283"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D3-HB-006",
+      "PE-D3-HB-007",
+      "PE-D3-HB-008",
+      "PE-D3-HB-009"
+     ],
+     "examples": [
+      {
+       "text": "理解健康与常见疾病的概念，能列举影响健康的主要因素并提出可执行的自我管理措施。",
+       "from": "PE-D3-HB-006",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      },
+      {
+       "text": "理解定期体检的必要性，能阅读简单体检信息（如视力、身高体重等）并与家长沟通改进建议。",
+       "from": "PE-D3-HB-007",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      },
+      {
+       "text": "理解正常体重、超重、肥胖和体重不足的概念，能使用身高体重数据进行自我评估并设定合理目标。",
+       "from": "PE-D3-HB-008",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      },
+      {
+       "text": "了解保持正常体重的方法，能用“运动+饮食+作息”策略进行2周自我管理并复盘效果。",
+       "from": "PE-D3-HB-009",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    },
+    {
+     "code": "PE-S3-HE-01.4",
+     "section": "内容要求",
+     "text": "理解视力不良对自身生活质量等方面的影响。",
+     "pages": [
+      26
+     ],
+     "source_ids": [
+      "pe:2025r:0284"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D3-HB-010"
+     ],
+     "examples": [
+      {
+       "text": "理解视力不良对生活质量与运动参与的影响，能在学习与运动中落实用眼卫生与护眼行动。",
+       "from": "PE-D3-HB-010",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    },
+    {
+     "code": "PE-S3-HE-01.5",
+     "section": "内容要求",
+     "text": "描述青春期生理与心理的变化，具有预防运动过程中性骚扰的意识和行为。",
+     "pages": [
+      26,
+      27
+     ],
+     "source_ids": [
+      "pe:2025r:0285",
+      "pe:2025r:0286"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D3-HB-011",
+      "PE-D3-HB-012"
+     ],
+     "examples": [
+      {
+       "text": "能描述青春期生理与心理变化，尊重自己与他人身体界限，遇到困惑能选择恰当方式表达并寻求帮助。",
+       "from": "PE-D3-HB-011",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      },
+      {
+       "text": "具有预防运动过程中性骚扰的意识与行为，能说出安全边界与应对策略。",
+       "from": "PE-D3-HB-012",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    },
+    {
+     "code": "PE-S3-HE-01.6",
+     "section": "内容要求",
+     "text": "掌握并运用一些情绪调控方法，主动同他人交流与合作。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "pe:2025r:0287"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D3-HB-013"
+     ],
+     "examples": [
+      {
+       "text": "掌握并运用情绪调控方法，在受挫或失败后能保持情绪相对稳定并恢复投入活动。",
+       "from": "PE-D3-HB-013",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    },
+    {
+     "code": "PE-S3-HE-01.7",
+     "section": "内容要求",
+     "text": "理解科学锻炼的注意事项，知道骨折和心肺复苏的处理原则与正确处理方法，如固定骨折部位、搬运骨折患者的方法及心肺复苏的操作步骤。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "pe:2025r:0288"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "PE-D3-HB-014",
+      "PE-D3-HB-015"
+     ],
+     "examples": [
+      {
+       "text": "理解科学锻炼的注意事项（热身、强度、补水、恢复等），能在锻炼中进行自我保护并减少运动伤害风险。",
+       "from": "PE-D3-HB-014",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      },
+      {
+       "text": "知道骨折和心肺复苏的处理原则与正确处理方法，在教师指导下能完成模拟演练并遵守安全规范。",
+       "from": "PE-D3-HB-015",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    }
+   ],
+   "requirements": [
+    {
      "text": "认同体育锻炼是文明健康生活方式的重要组成部分，通过有规律的科学锻炼保持正常体重，促进生长发育，能在运动中保护自己。",
      "pages": [
       27
@@ -4533,14 +5323,9 @@
        }
       ]
      },
-     "legacy_codes": [
-      "PE-D3-HB-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-HE-01.2",
-     "section": "学业要求",
      "text": "平衡膳食，做到饮食多样；拒绝饮酒，远离毒品；接受青春期生理与心理的各种变化；通过户外运动缓解眼疲劳，预防近视的发生或发展；向家庭成员讲解定期体检的必要性。",
      "pages": [
       27
@@ -4555,32 +5340,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D3-HB-004",
-      "PE-D3-HB-007",
-      "PE-D3-HB-011"
-     ],
-     "examples": [
-      {
-       "text": "理解饮酒对健康和生长发育的影响，能在生活情境中拒绝酒精饮品并说明理由。",
-       "from": "PE-D3-HB-004",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "理解定期体检的必要性，能阅读简单体检信息（如视力、身高体重等）并与家长沟通改进建议。",
-       "from": "PE-D3-HB-007",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "能描述青春期生理与心理变化，尊重自己与他人身体界限，遇到困惑能选择恰当方式表达并寻求帮助。",
-       "from": "PE-D3-HB-011",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-HE-01.3",
-     "section": "学业要求",
      "text": "知道骨折后要正确固定相关部位，不能强行搬运患者；能根据伤情的轻重和周围环境进行搬运处置；掌握实施心肺复苏的简单方法；保持情绪稳定，能适应自然环境和社会环境。",
      "pages": [
       27
@@ -4594,154 +5356,11 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D3-HB-013",
-      "PE-D3-HB-015"
-     ],
-     "examples": [
-      {
-       "text": "掌握并运用情绪调控方法，在受挫或失败后能保持情绪相对稳定并恢复投入活动。",
-       "from": "PE-D3-HB-013",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      },
-      {
-       "text": "知道骨折和心肺复苏的处理原则与正确处理方法，在教师指导下能完成模拟演练并遵守安全规范。",
-       "from": "PE-D3-HB-015",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
-    }
-   ],
-   "requirements": [
-    {
-     "text": "理解一日三餐的营养要求与作用、合理膳食的意义，以及营养均衡和饮食多样化的益处，知道适当运动有利于食物的消化和营养的吸收。",
-     "pages": [
-      26
-     ],
-     "source_ids": [
-      "pe:2025r:0279"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解饮酒对健康和生长发育的影响、毒品的常见种类和危害。",
-     "pages": [
-      26
-     ],
-     "source_ids": [
-      "pe:2025r:0280"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解健康和常见疾病的概念、影响健康的因素及定期体检的必要性；理解正常体重、超重、肥胖和体重不足的概念，以及超重、肥胖与健康问题的关系；了解保持正常体重的方法。",
-     "pages": [
-      26
-     ],
-     "source_ids": [
-      "pe:2025r:0281",
-      "pe:2025r:0282",
-      "pe:2025r:0283"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解视力不良对自身生活质量等方面的影响。",
-     "pages": [
-      26
-     ],
-     "source_ids": [
-      "pe:2025r:0284"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "描述青春期生理与心理的变化，具有预防运动过程中性骚扰的意识和行为。",
-     "pages": [
-      26,
-      27
-     ],
-     "source_ids": [
-      "pe:2025r:0285",
-      "pe:2025r:0286"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "掌握并运用一些情绪调控方法，主动同他人交流与合作。",
-     "pages": [
-      27
-     ],
-     "source_ids": [
-      "pe:2025r:0287"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解科学锻炼的注意事项，知道骨折和心肺复苏的处理原则与正确处理方法，如固定骨折部位、搬运骨折患者的方法及心肺复苏的操作步骤。",
-     "pages": [
-      27
-     ],
-     "source_ids": [
-      "pe:2025r:0288"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
+     "section": "学业要求"
     }
    ],
    "guidance": [],
-   "examples": [
-    {
-     "text": "理解健康与常见疾病的概念，能列举影响健康的主要因素并提出可执行的自我管理措施。",
-     "from": "PE-D3-HB-006",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-    },
-    {
-     "text": "理解正常体重、超重、肥胖和体重不足的概念，能使用身高体重数据进行自我评估并设定合理目标。",
-     "from": "PE-D3-HB-008",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-    },
-    {
-     "text": "了解保持正常体重的方法，能用“运动+饮食+作息”策略进行2周自我管理并复盘效果。",
-     "from": "PE-D3-HB-009",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-    },
-    {
-     "text": "理解视力不良对生活质量与运动参与的影响，能在学习与运动中落实用眼卫生与护眼行动。",
-     "from": "PE-D3-HB-010",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-    },
-    {
-     "text": "具有预防运动过程中性骚扰的意识与行为，能说出安全边界与应对策略。",
-     "from": "PE-D3-HB-012",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-    },
-    {
-     "text": "理解科学锻炼的注意事项（热身、强度、补水、恢复等），能在锻炼中进行自我保护并减少运动伤害风险。",
-     "from": "PE-D3-HB-014",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-    }
-   ]
+   "examples": []
   },
   {
    "code": "PE-S3-SS-01",
@@ -4765,7 +5384,111 @@
    "indicators": [
     {
      "code": "PE-S3-SS-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学球类运动项目主要的基本动作技术和组合动作技术，并描述基本要领；了解所学球类运动项目的相关知识和文化，以及常见运动损伤的处理方法。",
+     "pages": [
+      34
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-01.2",
+     "section": "内容要求",
+     "text": "在所学球类运动项目的对抗练习中运用组合动作技术和简单战术配合；学会设法得分和阻止对方得分的基本方法。",
+     "pages": [
+      35
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-01.3",
+     "section": "内容要求",
+     "text": "在所学球类运动项目中加强体能练习。",
+     "pages": [
+      35
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-01.4",
+     "section": "内容要求",
+     "text": "运用所学球类运动项目的技战术参与班级内教学比赛，表现出所学球类运动项目比赛的基本礼仪。",
+     "pages": [
+      35
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-01.5",
+     "section": "内容要求",
+     "text": "了解所学球类运动项目比赛的基本规则和裁判基本知识，并能承担班级内比赛的部分裁判工作。",
+     "pages": [
+      36
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-01.6",
+     "section": "内容要求",
+     "text": "学习如何观赏所学球类运动项目的比赛；每学期通过现场、网络或电视观看不少于8次所学球类运动项目的比赛，如观看班级内、校队、全国或国际比赛等；了解与所学球类运动项目有关的重要比赛，并能对这些比赛进行简要评价。",
+     "pages": [
+      36
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [
+      "PE-D3-LM-003"
+     ],
+     "examples": [
+      {
+       "text": "每学期通过现场/网络/电视观看所学项目或重大赛事，能从技术/战术与体育品德两个维度作出简要分析与评价。",
+       "from": "PE-D3-LM-003",
+       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+      }
+     ]
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学球类运动项目主要的基本动作技术和组合动作技术，并运用所学的技战术参与班级内的教学比赛；体能水平进一步提高；能描述所学球类运动项目的基本动作技术要领和基本规则；每学期观看不少于8次所学球类运动项目的比赛，并能进行简要评价。",
      "pages": [
       36
@@ -4779,14 +5502,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D3-PF-002"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-01.2",
-     "section": "学业要求",
      "text": "运用所学球类运动项目积极地参与体育锻炼，在学练和比赛中与同伴交流合作，能调控情绪，运用预防运动损伤的简单方法。",
      "pages": [
       36,
@@ -4799,12 +5517,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-01.3",
-     "section": "学业要求",
      "text": "在所学球类运动项目的学练和比赛中自尊自信，能正确看待运动中的正常碰撞与摔倒，关注同伴，遵守规则，尊重对手，履行自己的职责。",
      "pages": [
       37
@@ -4815,31 +5530,20 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D3-SD-002",
-      "PE-D3-SD-003",
-      "PE-D3-SD-008"
-     ],
-     "examples": [
-      {
-       "text": "遵守各种规范和规则，能在练习与比赛中自觉执行并提醒同伴。",
-       "from": "PE-D3-SD-002",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
-      },
-      {
-       "text": "尊重裁判和对手，能用文明方式表达不同意见并维护公平竞赛氛围。",
-       "from": "PE-D3-SD-003",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
-      }
-     ]
+     "section": "学业要求"
     }
    ],
    "guidance": [],
    "examples": [
     {
-     "text": "每学期通过现场/网络/电视观看所学项目或重大赛事，能从技术/战术与体育品德两个维度作出简要分析与评价。",
-     "from": "PE-D3-LM-003",
-     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+     "text": "遵守各种规范和规则，能在练习与比赛中自觉执行并提醒同伴。",
+     "from": "PE-D3-SD-002",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
+    },
+    {
+     "text": "尊重裁判和对手，能用文明方式表达不同意见并维护公平竞赛氛围。",
+     "from": "PE-D3-SD-003",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
     },
     {
      "text": "能正确看待比赛胜负，胜不骄败不馁，赛后能从技术与态度两方面提出改进计划。",
@@ -4875,7 +5579,103 @@
    "indicators": [
     {
      "code": "PE-S3-SS-02.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学田径类运动项目主要的基本动作技术、组合动作技术和完整动作技术；描述所学田径类运动项目的动作技术要领和练习方法；了解所学田径类运动项目的相关知识和文化，以及常见运动损伤的处理方法。",
+     "pages": [
+      46
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-02.2",
+     "section": "内容要求",
+     "text": "在游戏或比赛中运用所学田径类运动项目主要的基本动作技术和组合动作技术，对所学田径类运动项目有较完整的体验和理解。",
+     "pages": [
+      47
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-02.3",
+     "section": "内容要求",
+     "text": "在所学田径类运动项目中加强体能练习。",
+     "pages": [
+      47
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-02.4",
+     "section": "内容要求",
+     "text": "参与所学田径类运动项目的个人或小组比赛；在比赛中正确展示该项目的动作技术，表现出相关的运动能力，以及所学田径类运动项目比赛的基本礼仪。",
+     "pages": [
+      47
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-02.5",
+     "section": "内容要求",
+     "text": "了解所学田径类运动项目的比赛规则、比赛秩序和成绩测试方法，学习组织班级内该运动项目的小型比赛，学会与同伴合作完成比赛场地、器材、着装的安全检查和成绩记录等。",
+     "pages": [
+      48
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-02.6",
+     "section": "内容要求",
+     "text": "学习如何观赏所学田径类运动项目比赛；每学期通过现场、网络或电视观看不少于8次该运动项目的比赛，如观看班级内、校队、全国或国际比赛等；了解所学田径类运动项目的重要比赛，并能对这些比赛进行简要评价。",
+     "pages": [
+      48
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学田径类运动项目主要的基本动作技术、组合动作技术和完整动作技术，并运用于多种游戏和比赛中；体能水平进一步提高；能描述所学田径类运动项目的动作技术要领、练习方法和比赛基本规则；每学期观看不少于8次所学田径类运动项目的比赛，并能进行简要评价。",
      "pages": [
       48,
@@ -4891,12 +5691,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-02.2",
-     "section": "学业要求",
      "text": "表现出学练田径类运动项目的信心，适应教学比赛环境，情绪稳定，与同伴交流合作；安全地参与所学田径类运动项目的活动，能简单处理田径类运动中的轻度损伤。",
      "pages": [
       49
@@ -4908,12 +5705,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-02.3",
-     "section": "学业要求",
      "text": "在田径类运动项目学练与比赛中不畏困难，勇敢果断，刻苦学练，能接受比赛结果。",
      "pages": [
       49
@@ -4924,8 +5718,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -4953,7 +5746,104 @@
    "indicators": [
     {
      "code": "PE-S3-SS-03.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学体操类运动项目主要的基本动作技术和组合动作技术，并描述基本要领；了解所学体操类运动项目的相关知识和文化，以及常见运动损伤的预防与处理方法。",
+     "pages": [
+      58,
+      59
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-03.2",
+     "section": "内容要求",
+     "text": "在所学体操类运动项目练习中合理运用该运动项目主要的基本动作技术和组合动作技术，并将创编的动作运用到个人、小组、班级的游戏或比赛中。",
+     "pages": [
+      59
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-03.3",
+     "section": "内容要求",
+     "text": "在所学体操类运动项目中加强体能练习。",
+     "pages": [
+      59
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-03.4",
+     "section": "内容要求",
+     "text": "参与所学体操类运动项目的个人展示或小组比赛；在展示或比赛中做出正确、规范的动作，表现出所学项目展示或比赛的基本礼仪。",
+     "pages": [
+      60
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-03.5",
+     "section": "内容要求",
+     "text": "了解所学体操类运动项目的比赛规则与裁判方法，能担任组内展示或比赛的裁判。",
+     "pages": [
+      60
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-03.6",
+     "section": "内容要求",
+     "text": "学习如何观赏所学体操类运动项目的比赛或表演；每学期通过现场、网络或电视观看不少于8次所学体操类运动项目的比赛或表演，如观看班级内、校队、全国、国际比赛或表演等，了解所学体操类运动项目的重要比赛或表演，并能对这些比赛或表演进行简要评价。",
+     "pages": [
+      60
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学体操类运动项目主要的基本动作技术和组合动作技术，并运用这些动作技术主动参与小组、班级的动作展示或比赛；体能水平进一步提高；能描述所学体操类运动项目的动作技术要领、练习方法和比赛基本规则；每学期观看不少于8次所学体操类运动项目的比赛或表演，并能进行简要评价。",
      "pages": [
       61
@@ -4967,12 +5857,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-03.2",
-     "section": "学业要求",
      "text": "积极参与所学体操类运动项目的学练，能独立或与同伴合作完成所学组合动作技术，情绪比较稳定，积极与同伴交流；能在学练之前检查体操器械与场地安全，认真做好准备活动，初步形成安全运动的行为习惯。",
      "pages": [
       61
@@ -4984,12 +5871,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-03.3",
-     "section": "学业要求",
      "text": "按照规则和要求参与所学体操类运动项目的展示或比赛，并能充满信心，积极进取，勇敢顽强，不怕挫折。",
      "pages": [
       61
@@ -5000,8 +5884,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -5029,7 +5912,104 @@
    "indicators": [
     {
      "code": "PE-S3-SS-04.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学水上或冰雪类运动项目主要的基本动作技术和组合动作技术，并描述基本要领；了解所学水上或冰雪类运动项目的相关知识和文化，以及常见运动损伤的处理方法。",
+     "pages": [
+      70
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-04.2",
+     "section": "内容要求",
+     "text": "在游戏或比赛中运用所学水上或冰雪类运动项目主要的基本动作技术和组合动作技术，对所学水上或冰雪类运动项目有较完整的体验和理解。",
+     "pages": [
+      70
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-04.3",
+     "section": "内容要求",
+     "text": "在所学水上或冰雪类运动项目中加强体能练习。",
+     "pages": [
+      71
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-04.4",
+     "section": "内容要求",
+     "text": "参与所学水上或冰雪类运动项目的个人或小组比赛；在比赛中做出正确、规范的动作，表现出所学项目比赛的基本礼仪。",
+     "pages": [
+      71
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-04.5",
+     "section": "内容要求",
+     "text": "了解所学水上或冰雪类运动项目比赛的基本规则和裁判基本知识，能对常见犯规动作进行判断与判罚。",
+     "pages": [
+      71
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-04.6",
+     "section": "内容要求",
+     "text": "学习如何观赏所学水上或冰雪类运动项目的比赛；每学期通过现场、网络或电视观看不少于8次该运动项目的比赛，如观看班级内、校队、全国或国际比赛等；了解所学水上或冰雪类运动项目的重要比赛，并能对这些比赛进行简要评价。",
+     "pages": [
+      71,
+      72
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学水上或冰雪类运动项目主要的基本动作技术和组合动作技术，并运用这些动作技术参与所学项目的比赛；体能水平进一步提高；能描述所学水上或冰雪类运动项目相关器材的使用和保护方法，以及比赛的基本规则；每学期观看不少于8次所学水上或冰雪类运动项目的比赛，并能进行简要评价。",
      "pages": [
       72
@@ -5043,20 +6023,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "PE-D3-LM-002"
-     ],
-     "examples": [
-      {
-       "text": "能依据所学项目的基本规则，承担计分记录、边裁/助理裁判等角色，并做到公平判罚与文明沟通。",
-       "from": "PE-D3-LM-002",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
-      }
-     ]
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-04.2",
-     "section": "学业要求",
      "text": "运用所学水上或冰雪类运动项目在相应环境中进行体育锻炼，表现出交往与沟通能力、情绪调控能力和安全运动意识；能运用简单方法处理运动损伤。",
      "pages": [
       72
@@ -5068,12 +6037,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-04.3",
-     "section": "学业要求",
      "text": "按照规则和要求参与所学水上或冰雪类运动项目的比赛，能团结合作，敢于尝试，努力拼搏，勇往直前。",
      "pages": [
       72
@@ -5084,12 +6050,17 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
-   "examples": []
+   "examples": [
+    {
+     "text": "能依据所学项目的基本规则，承担计分记录、边裁/助理裁判等角色，并做到公平判罚与文明沟通。",
+     "from": "PE-D3-LM-002",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
+    }
+   ]
   },
   {
    "code": "PE-S3-SS-05",
@@ -5113,20 +6084,17 @@
    "indicators": [
     {
      "code": "PE-S3-SS-05.1",
-     "section": "学业要求",
-     "text": "掌握所学中华传统体育类运动项目主要的基本功、基本动作技术、组合动作技术和套路，并运用这些技战术和套路参与所学项目的展示或比赛；体能水平进一步提高；能描述所学中华传统体育类运动项目的基本动作技术要领和特点，以及比赛基本规则和裁判方法；每学期观看不少于8次所学中华传统体育类运动项目的比赛或表演，并能进行简要评价。",
+     "section": "内容要求",
+     "text": "学练所学中华传统体育类运动项目主要的基本功、基本动作技术、组合动作技术和套路等，并描述基本要领；了解所学中华传统体育类运动项目的相关知识和文化，以及常见运动损伤的处理方法。",
      "pages": [
-      85
+      82
      ],
-     "source_ids": [
-      "pe:2025r:1131",
-      "pe:2025r:1132",
-      "pe:2025r:1133",
-      "pe:2025r:1134"
-     ],
+     "source_ids": [],
      "check": {
-      "status": "verified"
+      "status": "table"
      },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
      "legacy_codes": [
       "PE-D3-LM-001"
      ],
@@ -5140,7 +6108,103 @@
     },
     {
      "code": "PE-S3-SS-05.2",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在所学中华传统体育类运动项目的展示或比赛中运用基本动作技术、组合动作技术、配合动作技术或套路等。",
+     "pages": [
+      83
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-05.3",
+     "section": "内容要求",
+     "text": "在所学中华传统体育类运动项目中加强体能练习。",
+     "pages": [
+      83
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-05.4",
+     "section": "内容要求",
+     "text": "参与所学中华传统体育类运动项目的个人展示和小组比赛；在展示或比赛中运用正确、规范、协调的基本动作技术、组合动作技术和套路，表现出所学项目展示或比赛的基本礼仪。",
+     "pages": [
+      83
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-05.5",
+     "section": "内容要求",
+     "text": "了解所学中华传统体育类运动项目的比赛规则、常见犯规动作及裁判方法等，能对常见犯规动作进行判罚。",
+     "pages": [
+      84
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-05.6",
+     "section": "内容要求",
+     "text": "学习如何观赏所学中华传统体育类运动项目的比赛或表演；每学期通过现场、网络或电视观看不少于8次所学中华传统体育类运动项目的比赛或表演，如观看班级内、校队、全国比赛或表演等；了解所学中华传统体育类运动项目的重要比赛，并能对这些比赛进行简要评价。",
+     "pages": [
+      84
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "掌握所学中华传统体育类运动项目主要的基本功、基本动作技术、组合动作技术和套路，并运用这些技战术和套路参与所学项目的展示或比赛；体能水平进一步提高；能描述所学中华传统体育类运动项目的基本动作技术要领和特点，以及比赛基本规则和裁判方法；每学期观看不少于8次所学中华传统体育类运动项目的比赛或表演，并能进行简要评价。",
+     "pages": [
+      85
+     ],
+     "source_ids": [
+      "pe:2025r:1131",
+      "pe:2025r:1132",
+      "pe:2025r:1133",
+      "pe:2025r:1134"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
      "text": "具有运用所学中华传统体育类运动项目进行体育锻炼的习惯，能克服学练中的消极情绪，做到相互尊重；在展示或比赛中根据所学知识与技能做出合理的安全保护动作，能提醒同伴在学练过程中使用安全防护技能，简单处理常见的运动损伤。",
      "pages": [
       85
@@ -5152,12 +6216,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-05.3",
-     "section": "学业要求",
      "text": "按照所学中华传统体育类运动项目的基本规则和要求参与教学比赛，具有冷静克制、果敢坚毅的品质，表现出团结合作、公平竞争的行为，能接受比赛结果。",
      "pages": [
       85
@@ -5174,20 +6235,17 @@
        }
       ]
      },
-     "legacy_codes": [
-      "PE-D3-SD-004"
-     ],
-     "examples": [
-      {
-       "text": "表现出诚信自律与公平竞争意识，拒绝违规、弄虚作假和危险行为。",
-       "from": "PE-D3-SD-004",
-       "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
-      }
-     ]
+     "section": "学业要求"
     }
    ],
    "guidance": [],
-   "examples": []
+   "examples": [
+    {
+     "text": "表现出诚信自律与公平竞争意识，拒绝违规、弄虚作假和危险行为。",
+     "from": "PE-D3-SD-004",
+     "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例；体育品德改作标签，归入它所在的内容部分"
+    }
+   ]
   },
   {
    "code": "PE-S3-SS-06",
@@ -5211,7 +6269,104 @@
    "indicators": [
     {
      "code": "PE-S3-SS-06.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学新兴体育类运动项目主要的个人或多人基本动作技术和组合动作技术，并描述基本要领和练习方法；了解所学新兴体育类运动项目的相关知识和文化，以及常见运动损伤的处理方法。",
+     "pages": [
+      96
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-06.2",
+     "section": "内容要求",
+     "text": "在综合练习、游戏、展示或比赛中运用所学新兴体育类运动项目的单人动作技术、双人或多人配合的组合动作技术，以及简单的个人和局部战术配合。",
+     "pages": [
+      96,
+      97
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-06.3",
+     "section": "内容要求",
+     "text": "在所学新兴体育类运动项目中加强体能练习。",
+     "pages": [
+      97
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-06.4",
+     "section": "内容要求",
+     "text": "参与所学新兴体育类运动项目不同形式的展示或比赛；在展示或比赛中做出正确、规范、连贯、流畅的动作，表现出该运动项目的基本礼仪。",
+     "pages": [
+      97
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-06.5",
+     "section": "内容要求",
+     "text": "了解所学新兴体育类运动项目比赛的基本规则和裁判方法；参与组织班级内的比赛，并能承担比赛的裁判工作。",
+     "pages": [
+      98
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S3-SS-06.6",
+     "section": "内容要求",
+     "text": "学习如何观赏所学新兴体育类运动项目的比赛；每学期通过现场、网络或电视观看不少于8次所学新兴体育类运动项目的比赛，如观看班级内、校队、全国比赛等；了解所学新兴体育类运动项目的重要比赛，并能对这些比赛进行简要评价。",
+     "pages": [
+      98
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学新兴体育类运动项目主要的基本动作技术和组合动作技术，并运用这些动作技术参与所学项目的比赛；体能水平进一步提高；能描述所学新兴体育类运动项目的动作要领、练习方法和基本的比赛规则，参与组织班级内的展示或比赛，具有一定的执裁能力；每学期观看不少于8次所学新兴体育类运动项目的比赛，并能进行简要评价。",
      "pages": [
       99
@@ -5225,12 +6380,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-06.2",
-     "section": "学业要求",
      "text": "在所学新兴体育类运动项目的学练、展示或比赛中，乐于与同伴分享自己的感受，表现出稳定的情绪，安全地参与所学新兴体育类运动项目，能对运动损伤进行简单处理。",
      "pages": [
       99
@@ -5241,12 +6393,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S3-SS-06.3",
-     "section": "学业要求",
      "text": "自信地参与所学新兴体育类运动项目的展示或比赛，能克服困难，挑战自我，表现出遵守规则、服从裁判、团队合作和公平竞争的行为。",
      "pages": [
       99
@@ -5263,8 +6412,7 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -5299,13 +6447,13 @@
    "indicators": [
     {
      "code": "PE-S4-PF-01.1",
-     "section": "学业要求",
-     "text": "描述体能对人体运动与健康的重要性，并制订包含目标、内容、方法和评价的体能锻炼计划，促进体能协调发展。",
+     "section": "内容要求",
+     "text": "理解并运用体能发展的基本原理和方法、体能锻炼计划制订的程序和方法，能根据《国家学生体质健康标准（2014年修订）》测评结果制订相应的体能锻炼计划。",
      "pages": [
-      22
+      20
      ],
      "source_ids": [
-      "pe:2025r:0221"
+      "pe:2025r:0209"
      ],
      "check": {
       "status": "verified"
@@ -5328,39 +6476,13 @@
     },
     {
      "code": "PE-S4-PF-01.2",
-     "section": "学业要求",
-     "text": "表现出对体能学练的兴趣和信心，积极邀请同伴一起练习，情绪稳定，精神饱满，安全、科学地进行体能练习。",
+     "section": "内容要求",
+     "text": "理解并运用改善身体成分的基本原理和多种练习方法，如健康饮食、控制体重、改善体形，合理安排锻炼项目、时间、频率和强度等。",
      "pages": [
-      22
+      21
      ],
      "source_ids": [
-      "pe:2025r:0222"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-PF-005",
-      "PE-H4G8-PF-004",
-      "PE-H4G9-PF-004"
-     ],
-     "examples": []
-    },
-    {
-     "code": "PE-S4-PF-01.3",
-     "section": "学业要求",
-     "text": "主动参与和组织体能活动与比赛，在活动与比赛中勇于挑战，坚忍不拔，遵守规则，公平竞争。",
-     "pages": [
-      22
-     ],
-     "source_ids": [
-      "pe:2025r:0223"
+      "pe:2025r:0210"
      ],
      "check": {
       "status": "verified"
@@ -5373,23 +6495,78 @@
      "grade_basis": null,
      "legacy_codes": [
       "PE-H4G7-PF-004",
-      "PE-H4G7-PF-007",
-      "PE-H4G7-SD-001",
-      "PE-H4G7-SD-013",
-      "PE-H4G7-LM-016",
-      "PE-H4G7-LM-034",
       "PE-H4G8-PF-005",
+      "PE-H4G9-PF-006"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-PF-01.3",
+     "section": "内容要求",
+     "text": "理解并运用发展心肺耐力的基本原理和多种练习方法，如耐力跑、跳绳、游泳、长距离骑行、有氧健身操、校外定向运动、登山和长途行军等。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "pe:2025r:0211"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-PF-01.4",
+     "section": "内容要求",
+     "text": "理解并运用发展肌肉力量的基本原理和多种练习方法，如蛙跳、前抛实心球、哑铃负重深蹲、攀登、翻越、角力等。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "pe:2025r:0212"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-PF-01.5",
+     "section": "内容要求",
+     "text": "理解并运用发展肌肉耐力的基本原理和多种练习方法，如连续做引体向上、仰卧举腿、举哑铃等。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "pe:2025r:0213"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [
+      "PE-H4G7-PF-007",
       "PE-H4G8-PF-008",
-      "PE-H4G8-SD-002",
-      "PE-H4G8-SD-014",
-      "PE-H4G8-LM-017",
-      "PE-H4G8-LM-035",
-      "PE-H4G9-PF-006",
-      "PE-H4G9-PF-009",
-      "PE-H4G9-SD-003",
-      "PE-H4G9-SD-015",
-      "PE-H4G9-LM-018",
-      "PE-H4G9-LM-036"
+      "PE-H4G9-PF-009"
      ],
      "examples": [
       {
@@ -5408,75 +6585,10 @@
        "note": "意思合理，原文对不上；改写为对应学业要求的原句，细节移到表现示例"
       }
      ]
-    }
-   ],
-   "requirements": [
-    {
-     "text": "理解并运用体能发展的基本原理和方法、体能锻炼计划制订的程序和方法，能根据《国家学生体质健康标准（2014年修订）》测评结果制订相应的体能锻炼计划。",
-     "pages": [
-      20
-     ],
-     "source_ids": [
-      "pe:2025r:0209"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
     },
     {
-     "text": "理解并运用改善身体成分的基本原理和多种练习方法，如健康饮食、控制体重、改善体形，合理安排锻炼项目、时间、频率和强度等。",
-     "pages": [
-      21
-     ],
-     "source_ids": [
-      "pe:2025r:0210"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解并运用发展心肺耐力的基本原理和多种练习方法，如耐力跑、跳绳、游泳、长距离骑行、有氧健身操、校外定向运动、登山和长途行军等。",
-     "pages": [
-      21
-     ],
-     "source_ids": [
-      "pe:2025r:0211"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解并运用发展肌肉力量的基本原理和多种练习方法，如蛙跳、前抛实心球、哑铃负重深蹲、攀登、翻越、角力等。",
-     "pages": [
-      21
-     ],
-     "source_ids": [
-      "pe:2025r:0212"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解并运用发展肌肉耐力的基本原理和多种练习方法，如连续做引体向上、仰卧举腿、举哑铃等。",
-     "pages": [
-      21
-     ],
-     "source_ids": [
-      "pe:2025r:0213"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
+     "code": "PE-S4-PF-01.6",
+     "section": "内容要求",
      "text": "理解并运用发展柔韧性的基本原理和多种练习方法，如体侧屈、坐位体前屈、压肩和压腿等。",
      "pages": [
       21
@@ -5496,9 +6608,18 @@
        }
       ]
      },
-     "section": "内容要求"
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S4-PF-01.7",
+     "section": "内容要求",
      "text": "理解并运用发展反应能力的基本原理和多种练习方法，如变换口令的追逐跑、变向跑，两人之间模仿对方动作练习和抢夺等。",
      "pages": [
       21
@@ -5509,10 +6630,19 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
     },
     {
-     "text": "理解并运用发展位移速度的基本原理和多种练习方法，如50米跑、高拾腿跑、后蹬跑、小步跑、牵引跑、加速跑、起动与制动等。",
+     "code": "PE-S4-PF-01.8",
+     "section": "内容要求",
+     "text": "理解并运用发展位移速度的基本原理和多种练习方法，如50米跑、高抬腿跑、后蹬跑、小步跑、牵引跑、加速跑、起动与制动等。",
      "pages": [
       21
      ],
@@ -5528,9 +6658,18 @@
        }
       ]
      },
-     "section": "内容要求"
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S4-PF-01.9",
+     "section": "内容要求",
      "text": "理解并运用发展协调性的基本原理和多种练习方法，如抛接球、接反弹球、交叉步和跳跃后变向等。",
      "pages": [
       21
@@ -5541,9 +6680,18 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S4-PF-01.10",
+     "section": "内容要求",
      "text": "理解并运用发展灵敏性的基本原理和多种练习方法，如跳越障碍、方格跳、十字象限跳、绳梯练习、“T”形跑、曲线运球、格斗和躲闪等。",
      "pages": [
       21
@@ -5554,9 +6702,18 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S4-PF-01.11",
+     "section": "内容要求",
      "text": "理解并运用发展爆发力的基本原理和多种练习方法，如快速俯卧撑、负重加速跑、前抛实心球和蛙跳等。",
      "pages": [
       21
@@ -5567,9 +6724,18 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
     },
     {
+     "code": "PE-S4-PF-01.12",
+     "section": "内容要求",
      "text": "理解并运用发展平衡能力的基本原理和多种练习方法，如燕式平衡、平衡站立、靠墙倒立等静态平衡练习，翻滚后起跳、跳越障碍后变向等动态平衡练习。",
      "pages": [
       21
@@ -5580,7 +6746,55 @@
      "check": {
       "status": "verified"
      },
-     "section": "内容要求"
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "描述体能对人体运动与健康的重要性，并制订包含目标、内容、方法和评价的体能锻炼计划，促进体能协调发展。",
+     "pages": [
+      22
+     ],
+     "source_ids": [
+      "pe:2025r:0221"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "表现出对体能学练的兴趣和信心，积极邀请同伴一起练习，情绪稳定，精神饱满，安全、科学地进行体能练习。",
+     "pages": [
+      22
+     ],
+     "source_ids": [
+      "pe:2025r:0222"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "主动参与和组织体能活动与比赛，在活动与比赛中勇于挑战，坚忍不拔，遵守规则，公平竞争。",
+     "pages": [
+      22
+     ],
+     "source_ids": [
+      "pe:2025r:0223"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -5609,14 +6823,89 @@
    "indicators": [
     {
      "code": "PE-S4-HE-01.1",
-     "section": "学业要求",
-     "text": "体育锻炼时能进行自我监控，预防运动伤病和性骚扰，调控情绪、缓解压力、应对挫折，预防焦虑和抑郁；具有合作意识和能力。",
+     "section": "内容要求",
+     "text": "分析和评估影响健康的因素；了解我国关于控烟、限酒、反兴奋剂、禁毒的法律法规。",
      "pages": [
       28
      ],
      "source_ids": [
-      "pe:2025r:0312",
-      "pe:2025r:0313"
+      "pe:2025r:0303",
+      "pe:2025r:0304"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [
+      "PE-H4G7-HB-004",
+      "PE-H4G8-HB-005",
+      "PE-H4G9-HB-006"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-HE-01.2",
+     "section": "内容要求",
+     "text": "理解肥胖的概念、危害、致因，掌握科学评价和管理体重的方法，以及预防脊柱侧弯的方法。",
+     "pages": [
+      28
+     ],
+     "source_ids": [
+      "pe:2025r:0305"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-HE-01.3",
+     "section": "内容要求",
+     "text": "分析视力不良对职业发展的影响。",
+     "pages": [
+      28
+     ],
+     "source_ids": [
+      "pe:2025r:0306"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [
+      "PE-H4G7-HB-002",
+      "PE-H4G8-HB-001",
+      "PE-H4G9-HB-001"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-HE-01.4",
+     "section": "内容要求",
+     "text": "掌握体育运动中体温、脉搏等的自我测评和监控方法，以及与同伴交流合作的方法等；理解体育运动对促进大脑健康、调控情绪、释放压力、预防焦虑和抑郁的作用。",
+     "pages": [
+      28
+     ],
+     "source_ids": [
+      "pe:2025r:0307",
+      "pe:2025r:0308"
      ],
      "check": {
       "status": "verified"
@@ -5629,18 +6918,109 @@
      "grade_basis": null,
      "legacy_codes": [
       "PE-H4G7-HB-010",
-      "PE-H4G7-HB-003",
       "PE-H4G7-SD-028",
       "PE-H4G8-HB-011",
-      "PE-H4G8-HB-003",
-      "PE-H4G9-HB-012",
-      "PE-H4G9-HB-002"
+      "PE-H4G9-HB-012"
      ],
      "examples": []
     },
     {
-     "code": "PE-S4-HE-01.2",
-     "section": "学业要求",
+     "code": "PE-S4-HE-01.5",
+     "section": "内容要求",
+     "text": "理解性骚扰的危害，提高预防性骚扰的意识和能力。",
+     "pages": [
+      28
+     ],
+     "source_ids": [
+      "pe:2025r:0309"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-HE-01.6",
+     "section": "内容要求",
+     "text": "理解常规体检的具体项目、指标、意义和常见疾病的症状，掌握各种常见疾病的预防方法。",
+     "pages": [
+      28
+     ],
+     "source_ids": [
+      "pe:2025r:0310"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [
+      "PE-H4G7-HB-013",
+      "PE-H4G8-HB-014",
+      "PE-H4G9-HB-015"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-HE-01.7",
+     "section": "内容要求",
+     "text": "掌握预防运动伤病的知识与技能、溺水自救和配合他救的方法，掌握在踩踏事故、火灾、地震、海啸等突发事件中的自我保护和逃生技能，以及重污染天气中的户外防护方法。",
+     "pages": [
+      28
+     ],
+     "source_ids": [
+      "pe:2025r:0311"
+     ],
+     "check": {
+      "status": "ocr_doubt",
+      "changes": [
+       {
+        "del": "啸",
+        "ins": "味"
+       }
+      ]
+     },
+     "grades": [
+      7,
+      8,
+      9
+     ],
+     "grade_basis": null,
+     "legacy_codes": [
+      "PE-H4G7-HB-016",
+      "PE-H4G8-HB-017",
+      "PE-H4G9-HB-018"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "体育锻炼时能进行自我监控，预防运动伤病和性骚扰，调控情绪、缓解压力、应对挫折，预防焦虑和抑郁；具有合作意识和能力。",
+     "pages": [
+      28
+     ],
+     "source_ids": [
+      "pe:2025r:0312",
+      "pe:2025r:0313"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
      "text": "养成良好的卫生习惯，建立公共卫生意识；定期参加常规体检；科学用脑，劳逸结合，形成文明健康的生活方式。",
      "pages": [
       28
@@ -5662,25 +7042,9 @@
        }
       ]
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-HB-013",
-      "PE-H4G7-HB-002",
-      "PE-H4G8-HB-014",
-      "PE-H4G8-HB-001",
-      "PE-H4G9-HB-015",
-      "PE-H4G9-HB-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-HE-01.3",
-     "section": "学业要求",
      "text": "在发生各类自然灾害和公共安全事件时能自我保护、逃生和求助，溺水时能积极自救和配合他救，提高对各种突发事件的应变能力。",
      "pages": [
       28
@@ -5691,119 +7055,7 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-HB-016",
-      "PE-H4G8-HB-017",
-      "PE-H4G9-HB-018"
-     ],
-     "examples": []
-    }
-   ],
-   "requirements": [
-    {
-     "text": "分析和评估影响健康的因素；了解我国关于控烟、限酒、反兴奋剂、禁毒的法律法规。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "pe:2025r:0303",
-      "pe:2025r:0304"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解肥胖的概念、危害、致因，掌握科学评价和管理体重的方法，以及预防脊柱侧弯的方法。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "pe:2025r:0305"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "分析视力不良对职业发展的影响。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "pe:2025r:0306"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "掌握体育运动中体温、脉搏等的自我测评和监控方法，以及与同伴交流合作的方法等；理解体育运动对促进大脑健康、调控情绪、释放压力、预防焦虑和抑郁的作用。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "pe:2025r:0307",
-      "pe:2025r:0308"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解性骚扰的危害，提高预防性骚扰的意识和能力。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "pe:2025r:0309"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "理解常规体检的具体项目、指标、意义和常见疾病的症状，掌握各种常见疾病的预防方法。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "pe:2025r:0310"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "section": "内容要求"
-    },
-    {
-     "text": "掌握预防运动伤病的知识与技能、溺水自救和配合他救的方法，掌握在踩踏事故、火灾、地震、海味等突发事件中的自我保护和逃生技能，以及重污染天气中的户外防护方法。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "pe:2025r:0311"
-     ],
-     "check": {
-      "status": "ocr_doubt",
-      "changes": [
-       {
-        "del": "啸",
-        "ins": "味"
-       }
-      ]
-     },
-     "section": "内容要求"
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -5832,7 +7084,116 @@
    "indicators": [
     {
      "code": "PE-S4-SS-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学球类运动项目的基本动作技术、组合动作技术和战术配合；理解所学球类运动项目动作技术的基本原理和该运动项目的文化，制订并实施该运动项目的学练计划。",
+     "pages": [
+      38
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [
+      "PE-H4G7-SD-004",
+      "PE-H4G7-SD-016",
+      "PE-H4G7-LM-002",
+      "PE-H4G7-LM-010",
+      "PE-H4G8-SD-005",
+      "PE-H4G8-LM-001",
+      "PE-H4G8-LM-011",
+      "PE-H4G9-SD-006",
+      "PE-H4G9-LM-001",
+      "PE-H4G9-LM-012"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-01.2",
+     "section": "内容要求",
+     "text": "在所学球类运动项目的对抗练习中运用多种攻防技战术。",
+     "pages": [
+      39
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-01.3",
+     "section": "内容要求",
+     "text": "在所学球类运动项目中提高体能水平。",
+     "pages": [
+      39
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-01.4",
+     "section": "内容要求",
+     "text": "积极参与班级内的教学比赛，在比赛中正确并熟练运用所学技战术。",
+     "pages": [
+      39
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [
+      "PE-H4G8-LM-023"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-01.5",
+     "section": "内容要求",
+     "text": "理解并运用所学球类运动项目的比赛规则和裁判方法，并能承担班级内比赛的裁判工作。",
+     "pages": [
+      40
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-01.6",
+     "section": "内容要求",
+     "text": "关注所学球类运动项目重要比赛相关信息，提高对该运动项目的认知；每学期通过现场、网络或电视观看不少于8次所学球类运动项目的比赛，如观看班级内、校队、全国或国际比赛等，能对某场高水平的比赛作出分析与评价。",
+     "pages": [
+      40
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学球类运动项目的基本动作技术、组合动作技术和战术配合，运用所学球类运动项目技战术参与班级内的教学比赛；在比赛中表现出充沛的体能；能描述所学球类运动项目的相关原理和文化，在比赛中合理运用主要的比赛规则，承担班级内比赛的裁判工作；每学期观看不少于8次所学球类运动项目的比赛，并能对某场高水平比赛作出分析与评价。",
      "pages": [
       40,
@@ -5854,26 +7215,9 @@
        }
       ]
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-SD-025",
-      "PE-H4G7-LM-002",
-      "PE-H4G7-LM-004",
-      "PE-H4G8-LM-001",
-      "PE-H4G8-LM-005",
-      "PE-H4G9-LM-001",
-      "PE-H4G9-LM-006"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-01.2",
-     "section": "学业要求",
      "text": "在所学球类运动项目学练和比赛中保持良好、稳定的情绪，与同伴默契配合；学会安全地参与运动，发生伤害事故时能进行简单处理；能运用所学球类运动项目知识与技能制订并实施锻炼计划。",
      "pages": [
       41
@@ -5886,18 +7230,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-01.3",
-     "section": "学业要求",
      "text": "在所学球类运动项目的比赛中遵守规则，尊重裁判，尊重对手，勇敢顽强，敢于拼搏，能正确看待比赛胜负。",
      "pages": [
       41
@@ -5908,27 +7243,7 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-SD-004",
-      "PE-H4G7-SD-016",
-      "PE-H4G7-LM-010",
-      "PE-H4G7-LM-022",
-      "PE-H4G8-SD-005",
-      "PE-H4G8-SD-017",
-      "PE-H4G8-LM-011",
-      "PE-H4G8-LM-023",
-      "PE-H4G9-SD-006",
-      "PE-H4G9-SD-018",
-      "PE-H4G9-LM-012",
-      "PE-H4G9-LM-024"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -5957,7 +7272,107 @@
    "indicators": [
     {
      "code": "PE-S4-SS-02.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学田径类运动项目的基本动作技术和组合动作技术，改进和提高完整动作技术；理解所学田径类运动项目动作技术的基本原理和该运动相关历史文化；学会制订并实施所学运动项目的学练计划。",
+     "pages": [
+      50
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-02.2",
+     "section": "内容要求",
+     "text": "在所学田径类运动项目的个人与小组练习和比赛中运用基本动作技术、组合动作技术和完整动作技术。",
+     "pages": [
+      51
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-02.3",
+     "section": "内容要求",
+     "text": "在所学田径类运动项目中提高体能水平。",
+     "pages": [
+      51
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [
+      "PE-H4G7-LM-007",
+      "PE-H4G8-LM-008",
+      "PE-H4G9-LM-009"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-02.4",
+     "section": "内容要求",
+     "text": "积极参与班级内教学比赛，在比赛中正确并熟练运用所学田径类运动项目的技能。",
+     "pages": [
+      51
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-02.5",
+     "section": "内容要求",
+     "text": "理解所学田径类运动项目的比赛规则和裁判方法，参与所学运动项目比赛中的场地布置与器材使用、成绩测量与记录、犯规判罚、名次判定等裁判工作。",
+     "pages": [
+      52
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-02.6",
+     "section": "内容要求",
+     "text": "关注所学田径类运动项目比赛的相关信息，提高对该运动项目的认知；每学期通过现场、网络或电视观看不少于8次该运动项目的比赛，如观看班级内、校队、全国或国际比赛等，能对某场高水平的比赛作出分析与评价。",
+     "pages": [
+      52
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学田径类运动项目的基本动作技术、组合动作技术和完整动作技术，并在比赛中合理运用，具有在田径类运动项目学练和比赛中解决问题的能力；在比赛中表现出充沛的体能；能描述所学田径类运动项目的基本原理和文化，运用所学田径类运动项目的比赛规则与裁判方法；每学期观看不少于8次所学田径类运动项目的比赛，并能对某场高水平比赛作出分析与评价。",
      "pages": [
       52,
@@ -5973,22 +7388,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-LM-007",
-      "PE-H4G8-LM-008",
-      "PE-H4G9-LM-009"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-02.2",
-     "section": "学业要求",
      "text": "表现出对学练田径类运动项目的兴趣和信心，适应比赛环境的能力强，能克服压力、保持良好心态；能简单处理田径类运动中常见的运动损伤。",
      "pages": [
       53
@@ -6000,22 +7402,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-LM-028",
-      "PE-H4G8-LM-029",
-      "PE-H4G9-LM-030"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-02.3",
-     "section": "学业要求",
      "text": "在班级田径类运动项目比赛中能主动克服困难，具有挑战自我的精神，能胜任不同的运动角色，遵守规则。",
      "pages": [
       53
@@ -6026,14 +7415,7 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -6062,7 +7444,105 @@
    "indicators": [
     {
      "code": "PE-S4-SS-03.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学体操类运动项目的基本动作技术和组合动作技术；理解所学体操类运动项目动作技术的基本原理和该运动项目的历史文化；学会制订并实施所学体操类运动项目的学练计划。",
+     "pages": [
+      62
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-03.2",
+     "section": "内容要求",
+     "text": "在所学体操类运动项目的个人和小组练习中运用多种动作技术；结合团队成员特点，小组创编所学体操类运动项目的成套动作。",
+     "pages": [
+      63
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-03.3",
+     "section": "内容要求",
+     "text": "在所学体操类运动项目中提高体能水平。",
+     "pages": [
+      63
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-03.4",
+     "section": "内容要求",
+     "text": "积极参与所学体操类运动项目的成套动作展示，做到动作正确、规范和连贯；参与小组间成套动作创编比赛。",
+     "pages": [
+      63
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [
+      "PE-H4G9-LM-015"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-03.5",
+     "section": "内容要求",
+     "text": "理解所学体操类运动项目的比赛规则和裁判方法，担任组内展示或比赛的裁判，能判断动作质量并正确执裁。",
+     "pages": [
+      63
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-03.6",
+     "section": "内容要求",
+     "text": "关注所学体操类运动项目比赛的相关信息，提高对该运动项目的认知；每学期通过现场、网络或电视观看不少于8次所学体操类运动项目的比赛，如观看班级内、校队、全国或国际比赛等，能对某场高水平的比赛作出分析与评价。",
+     "pages": [
+      64
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "掌握所学体操类运动项目的基本动作技术和组合动作技术，与同伴一起创编成套动作，并在展示或比赛中合理运用；在展示或比赛中表现出较充沛的体能；能描述所学体操类运动项目的基本原理和文化，运用所学体操类运动项目的比赛规则与裁判方法，承担班级内展示或比赛的部分裁判工作；每学期观看不少于8次所学体操类运动项目的比赛，并能对某场高水平比赛作出分析与评价。",
      "pages": [
       64
@@ -6076,20 +7556,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G8-LM-014"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-03.2",
-     "section": "学业要求",
      "text": "在所学体操类运动项目的学练中能调控自己的情绪，主动与同伴交流合作；理解并主动运用所学体操类运动项目的安全知识，做好准备活动和自我保护，能主动帮助他人安全地进行运动。",
      "pages": [
       64
@@ -6101,18 +7570,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-03.3",
-     "section": "学业要求",
      "text": "在所学体操类运动项目的展示或比赛中，自尊自信，积极进取，遵守规则，敢于担当，勇敢顽强，勇于挑战自我。",
      "pages": [
       64,
@@ -6125,16 +7585,7 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G9-LM-015"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -6163,7 +7614,107 @@
    "indicators": [
     {
      "code": "PE-S4-SS-04.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学水上或冰雪类运动项目的基本动作技术、组合动作技术和完整动作技术；理解所学水上或冰雪类运动项目动作技术的基本原理，以及该运动项目的文化、特点与价值，制订并实施该运动项目的学练计划。",
+     "pages": [
+      73
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [
+      "PE-H4G7-LM-019",
+      "PE-H4G9-LM-021"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-04.2",
+     "section": "内容要求",
+     "text": "结合个人和团队成员特点，将所学水上或冰雪类运动项目技战术运用到比赛中。",
+     "pages": [
+      74
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-04.3",
+     "section": "内容要求",
+     "text": "在所学水上或冰雪类运动项目中提高体能水平。",
+     "pages": [
+      74
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-04.4",
+     "section": "内容要求",
+     "text": "积极参与班级内的教学比赛，在比赛中正确并熟练运用所学水上或冰雪类运动项目的完整动作技术。",
+     "pages": [
+      74
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-04.5",
+     "section": "内容要求",
+     "text": "理解所学水上或冰雪类运动项目的比赛规则和裁判方法，能承担班级内和学校比赛的裁判工作。",
+     "pages": [
+      74
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-04.6",
+     "section": "内容要求",
+     "text": "关注所学水上或冰雪类运动项目比赛的相关信息，提高对该运动项目的认知；每学期通过现场、网络或电视观看不少于8次所学水上或冰雪类运动项目的比赛，如观看班级内、校队、全国或国际比赛等，能对某场高水平的比赛作出分析与评价。",
+     "pages": [
+      74,
+      75
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "在所学水上或冰雪类运动项目的比赛中正确运用基本动作技术、组合动作技术和完整动作技术；在比赛中展现出充沛的体能，能进行长距离、有难度的运动；能描述所学水上或冰雪类运动项目的文化、特点与价值，在比赛中合理运用规则，承担部分裁判工作；每学期观看不少于8次所学水上或冰雪类运动项目的比赛，并能对某场高水平的比赛作出分析与评价。",
      "pages": [
       75
@@ -6177,22 +7728,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-LM-019",
-      "PE-H4G8-LM-020",
-      "PE-H4G9-LM-021"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-04.2",
-     "section": "学业要求",
      "text": "在所学水上或冰雪类运动项目学练和比赛中保持情绪稳定，表现出合作能力和团队精神，安全地参与该运动项目，知道如何消除运动中的疲劳。",
      "pages": [
       75
@@ -6203,18 +7741,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-04.3",
-     "section": "学业要求",
      "text": "在所学水上或冰雪类运动项目的学练和比赛过程中，表现出责任意识、规则意识、公平竞争意识，能自尊自信，坚持到底，顽强拼搏。",
      "pages": [
       75
@@ -6225,14 +7754,7 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -6261,7 +7783,114 @@
    "indicators": [
     {
      "code": "PE-S4-SS-05.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学中华传统体育类运动项目的基本功、基本动作技术、组合动作技术和套路；理解所学中华传统体育类运动项目动作技术的基本原理，以及该运动项目的文化、特点与价值，制订并实施该运动项目的学练计划。",
+     "pages": [
+      86
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [
+      "PE-H4G7-SD-019",
+      "PE-H4G7-LM-013"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-05.2",
+     "section": "内容要求",
+     "text": "将所学中华传统体育类运动项目的单一技术、组合技术或战术配合运用到个人和小组展示或比赛中，并思考个人和团队制胜的关键因素。",
+     "pages": [
+      87
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [
+      "PE-H4G7-SD-025",
+      "PE-H4G7-LM-025",
+      "PE-H4G8-LM-026",
+      "PE-H4G9-LM-027"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-05.3",
+     "section": "内容要求",
+     "text": "在所学中华传统体育类运动项目中提高体能水平。",
+     "pages": [
+      87
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-05.4",
+     "section": "内容要求",
+     "text": "积极参与班级内比赛或小组间组合动作创编比赛，在比赛中正确并熟练地运用所学中华传统体育类运动项目技战术。",
+     "pages": [
+      88
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-05.5",
+     "section": "内容要求",
+     "text": "理解所学中华传统体育类运动项目的比赛规则和裁判方法，能承担班级内比赛的部分裁判工作。",
+     "pages": [
+      88
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-05.6",
+     "section": "内容要求",
+     "text": "关注所学中华传统体育类运动项目比赛的相关信息；每学期通过现场、网络或电视观看不少于8次所学中华传统体育类运动项目的比赛或表演，如观看班级内、校队、全国比赛或表演等，能对某场高水平的比赛作出分析与评价。",
+     "pages": [
+      88,
+      89
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [
+      "PE-H4G8-SD-026"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "在展示或比赛中灵活运用所学中华传统体育类运动项目的基本功、基本动作技术、组合动作技术和套路，表现出充沛的体能；能描述所学中华传统体育类运动项目的历史文化，解释所学动作技术的基本原理；能担任教学比赛的裁判；每学期观看不少于8次所学中华传统体育类运动项目的比赛或表演，并能对某场高水平的比赛作出分析与评价。",
      "pages": [
       89
@@ -6275,26 +7904,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-SD-019",
-      "PE-H4G7-LM-013",
-      "PE-H4G7-LM-025",
-      "PE-H4G8-SD-020",
-      "PE-H4G8-LM-026",
-      "PE-H4G9-SD-021",
-      "PE-H4G9-LM-027"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-05.2",
-     "section": "学业要求",
      "text": "在生活中自觉运用所学中华传统体育类运动项目进行锻炼；在学练和比赛中保持良好的情绪，与同伴友好相处；熟练运用所学技术保护自己和同伴，能消除运动中产生的疲劳，并积极进行身心恢复。",
      "pages": [
       89
@@ -6307,18 +7919,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-05.3",
-     "section": "学业要求",
      "text": "在所学中华传统体育类运动项目的展示或比赛中能遵守规则，尊重裁判，尊重对手；自立自强，沉着冷静，克制忍耐，形成正确的胜负观和责任意识。",
      "pages": [
       89
@@ -6330,14 +7933,7 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -6366,7 +7962,111 @@
    "indicators": [
     {
      "code": "PE-S4-SS-06.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "学练所学新兴体育类运动项目的基本动作技术和组合动作技术；理解所学新兴体育类运动项目动作技术的基本原理，以及该运动项目的文化、特点与价值；制订并实施该运动项目的学练计划。",
+     "pages": [
+      100
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "基础知识与基本技能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-06.2",
+     "section": "内容要求",
+     "text": "在综合练习、游戏、展示或比赛中运用所学新兴体育类运动项目的基本动作技术、组合动作技术及战术配合。",
+     "pages": [
+      101
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "技战术运用",
+     "legacy_codes": [
+      "PE-H4G7-LM-031",
+      "PE-H4G8-LM-032",
+      "PE-H4G9-LM-033"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-06.3",
+     "section": "内容要求",
+     "text": "在所学新兴体育类运动项目中提高体能水平。",
+     "pages": [
+      101
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "体能",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-06.4",
+     "section": "内容要求",
+     "text": "积极参与所学新兴体育类运动项目的展示活动或正式比赛；在展示或比赛中正确、规范、流畅地表现所学新兴体育类运动项目的运动技能。",
+     "pages": [
+      101
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "展示或比赛",
+     "legacy_codes": [
+      "PE-H4G7-LM-001",
+      "PE-H4G8-LM-002",
+      "PE-H4G9-LM-003"
+     ],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-06.5",
+     "section": "内容要求",
+     "text": "理解所学新兴体育类运动项目比赛的基本规则和裁判方法；参与组织班级内和班级间该运动项目的比赛，并承担比赛的部分裁判工作。",
+     "pages": [
+      102
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "规则与裁判方法",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "PE-S4-SS-06.6",
+     "section": "内容要求",
+     "text": "关注所学新兴体育类运动项目比赛的相关信息；每学期通过现场、网络或电视观看不少于8次所学新兴体育类运动项目的比赛，如观看班级内、校队、全国比赛等，能对某场高水平的比赛作出分析与评价。",
+     "pages": [
+      102
+     ],
+     "source_ids": [],
+     "check": {
+      "status": "table"
+     },
+     "rebuilt": "table",
+     "label": "观赏与评价",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "合理运用所学新兴体育类运动项目的知识与技能分析、解决体育展示或比赛中遇到的问题；在展示或比赛中表现出充沛的体能；能描述所学新兴体育类运动项目的基本原理和文化，担任课内教学比赛的裁判；每学期观看不少于8次所学新兴体育类运动项目的比赛，并能对某场高水平比赛作出分析与评价。",
      "pages": [
       102,
@@ -6381,23 +8081,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-LM-001",
-      "PE-H4G8-LM-002",
-      "PE-H4G9-LM-003",
-      "PE-H4G9-SD-027"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-06.2",
-     "section": "学业要求",
      "text": "有规律地参与所学新兴体育类运动项目的锻炼，与同伴融洽相处，运用情绪调控方法缓解展示或比赛中的紧张情绪；能综合运用多学科知识进行健康管理，发生运动损伤时能及时处理。",
      "pages": [
       103
@@ -6409,23 +8095,9 @@
      "check": {
       "status": "verified"
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-HB-001",
-      "PE-H4G8-HB-002",
-      "PE-H4G8-SD-029",
-      "PE-H4G9-HB-003"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "PE-S4-SS-06.3",
-     "section": "学业要求",
      "text": "在所学新兴体育类运动项目的展示或比赛中，能自信自强、坚忍不拔、积极进取，文明礼貌、尊重裁判、尊重对手，诚信自律、公平公正，具有责任意识和集体荣誉感，能正确看待比赛的胜负。",
      "pages": [
       103
@@ -6445,18 +8117,7 @@
        }
       ]
      },
-     "grades": [
-      7,
-      8,
-      9
-     ],
-     "grade_basis": null,
-     "legacy_codes": [
-      "PE-H4G7-LM-031",
-      "PE-H4G8-LM-032",
-      "PE-H4G9-LM-033"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],

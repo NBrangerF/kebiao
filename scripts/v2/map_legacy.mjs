@@ -32,6 +32,9 @@ const findStandard = (stage, unit) => standards.find(s => s.stage === stage && s
 // The sentence old records are matched against: 语文's task groups carry a kebiao statement and keep their official
 // introduction in intro, which is what the old records were matched to before.
 const matchText = s => s.intro?.length ? s.intro.map(q => q.text).join('') : s.statement
+// 信息科技's module parts share their module's introduction, so it cannot tell them apart: pick among them by their own text.
+const sharedIntro = s => s.intro?.length > 0 && standards.filter(x => x.intro?.[0]?.text === s.intro[0].text).length > 1
+const ownText = s => sharedIntro(s) ? s.statement : matchText(s)
 // Old records use 1-2 / 3-4 / 5-6 and H4G7–9; a subject with other official stages (艺术 3-5, 6-7, 8-9) maps
 // them by grade, so an old 5-6 record may land in 3-5 or 6-7.
 const candidateStages = r => {
@@ -64,7 +67,7 @@ for (const r of legacy) {
         const quotes0 = [...String(v.reason).matchAll(/「([^」]{3,})」/gu)].map(m => m[1])
         let top = null
         for (const cand of standards.filter(x => stages.includes(x.stage))) {
-            const pieces = [matchText(cand), ...cand.indicators.map(i => i.text + (i.official_examples || '')), ...(cand.requirements || []).map(q => q.text)]
+            const pieces = [ownText(cand), ...cand.indicators.map(i => i.text + (i.official_examples || '')), ...(sharedIntro(cand) ? [] : (cand.requirements || []).map(q => q.text))]
             const quoted = quotes0.length ? Math.max(0, ...pieces.flatMap(t => quotes0.map(q => recall(grams(q), grams(t))))) : 0
             const clauseScore = Math.max(0, ...pieces.flatMap(t => t.split(/[，、；：。]/u).filter(c => c.length >= 3).map(c => recall(grams(c), og))))
             const score = Math.max(quoted >= 0.8 ? 1 + quoted : 0, recall(og, grams(pieces.join(''))), clauseScore * 0.9)

@@ -5,10 +5,15 @@ const IT_AREAS = {
     信息交流与分享: 'IS', 信息隐私与安全: 'PS', 在线学习与生活: 'OL', 数据与编码: 'DC', 身边的算法: 'AL', 过程与控制: 'PC',
     互联网应用与创新: 'IN', 物联网实践与探索: 'IO', 人工智能与智慧社会: 'AI', 跨学科主题: 'XT'
 }
+// 跨学科主题的课标主题名（课程内容图 1 和各学段标题）。
+const IT_THEMES = { '1-2': '数字设备体验', '3-4': '数据编码探秘', '5-6': '小型系统模拟', '7-9': '互联智能设计' }
 
 export const RULES = {
-    // 信息科技：学段 × 内容模块。标准句取模块说明里「通过本模块的学习，学生能……」；要点是内容要求的编号条目；
-    // 学业要求原文附在标准下。跨学科主题每学段一条标准，每个主题一条要点。
+    // 信息科技：学段 × 内容模块 × 部分。课标在 7 个模块的说明里列出「本模块包括“……”三/四部分内容」，标准按部分建
+    // （第一学段两个模块没有部分，仍是一条标准）；要点是内容要求的编号条目，归到哪一部分由 kebiao 判断
+    // （docs/data/v2/units/it-parts.tsv）。拆开的部分标准句由 kebiao 概括，模块说明里「通过本模块的学习，学生能……」
+    // 放在标准下作模块说明；模块的学业要求原文附在每个部分下。跨学科主题每学段一条标准，用课标的主题名
+    // （数字设备体验……），每个子主题一条要点。
     it: {
         areas: IT_AREAS,
         split: 'items',
@@ -17,10 +22,33 @@ export const RULES = {
         unitOf: e => {
             if (e.part !== '课程内容') return null
             const t = e.topic || []
-            if (t[0] === '跨学科主题') return t[1] ? { area: '跨学科主题', unit: '跨学科主题', role: 'activity', group: t[1] } : null
+            if (t[0] === '跨学科主题') return t[1] ? { area: '跨学科主题', unit: IT_THEMES[e.stage], role: 'activity', group: t[1] } : null
             if (!IT_AREAS[t[0]]) return null
             const role = { 内容要求: 'item', 学业要求: 'req' }[e.section] || (!e.section ? 'intro' : null)
             return role ? { area: t[0], unit: t[0], role } : null
+        },
+        splitUnits: (built, { readTsv, summaries, problems }) => {
+            const parts = readTsv('docs/data/v2/units/it-parts.tsv')
+            const out = []
+            for (const u of built) {
+                const mine = parts.filter(([stage, module]) => stage === u.stage && module === u.unit)
+                if (!mine.length) { out.push(u); continue }
+                const used = new Set()
+                const moduleIntro = u.statement?.source === 'official' ? [{ text: u.statement.text, pages: u.statement.pages, source_ids: u.statement.source_ids, check: u.statement.check, section: '模块说明' }] : []
+                for (const [, , part, nums] of mine) {
+                    const indicators = nums.split(',').map(n => {
+                        const i = Number(n) - 1
+                        if (!u.indicators[i] || used.has(i)) problems.push(`it-parts: ${u.stage} ${u.unit} item ${n} missing or used twice`)
+                        used.add(i)
+                        return u.indicators[i]
+                    }).filter(Boolean)
+                    const summary = summaries.get(`${u.stage}|${part}`)
+                    if (!summary) problems.push(`no statement: ${u.stage} ${part}`)
+                    out.push({ ...u, unit: part, statement: summary ? { text: summary, source: 'kebiao_summary' } : { text: '', source: 'missing' }, intro: moduleIntro, indicators })
+                }
+                if (used.size !== u.indicators.length) problems.push(`it-parts: ${u.stage} ${u.unit} has ${u.indicators.length} items, ${used.size} assigned`)
+            }
+            return out
         }
     }
 }
@@ -207,14 +235,23 @@ RULES.science = {
 const PE_AREAS = { 基本运动技能: 'BM', 体能: 'PF', 健康教育: 'HE', 专项运动技能: 'SS' }
 const PE_LEVEL = { 一: '1-2', 二: '3-4', 三: '5-6', 四: '7-9' }
 // 体育与健康：单元是水平 × 内容部分（专项运动技能再按运动类别）。扫描件没有识别出水平，按每段开头的
-// 「达到水平×目标要求」恢复。要点是学业要求的编号条目（第一阶段审阅时体育的锚点层就是学业要求）；
-// 基本运动技能、体能、健康教育的内容要求原文附在标准下；专项运动技能的内容要求是多栏表格，扫描件各栏交错，
-// 不收录，页面提示看 PDF。跨学科主题学习是活动示例，放学段概览。标准句由 kebiao 概括。
+// 「达到水平×目标要求」恢复。要点是【内容要求】的编号条目，和其他学科一致；【学业要求】原文放在标准下。
+// 专项运动技能的内容要求是多栏表格（内容 × 总体要求 × 三个案例项目），扫描件各栏交错：要点取「总体要求」栏的
+// 6 行（基础知识与基本技能……观赏与评价），文字见 docs/data/v2/units/pe-sport-tables.tsv；案例项目栏不收。
+// 跨学科主题学习是活动示例，放学段概览。标准句由 kebiao 概括。
 RULES.pe = {
     areas: PE_AREAS,
     split: 'items',
-    itemSection: '学业要求',
-    title: u => (u.area === '专项运动技能' ? `${u.unit}（${PE_LEVEL_NAME[u.stage]}）` : `${u.unit}（${PE_LEVEL_NAME[u.stage]}）`),
+    title: u => `${u.unit}（${PE_LEVEL_NAME[u.stage]}）`,
+    splitUnits: (built, { readTsv, problems }) => {
+        const rows = readTsv('docs/data/v2/units/pe-sport-tables.tsv')
+        for (const u of built.filter(x => x.area === '专项运动技能')) {
+            const mine = rows.filter(([stage, cat]) => stage === u.stage && cat === u.unit)
+            if (mine.length !== 6) problems.push(`pe-sport-tables: ${u.stage} ${u.unit} has ${mine.length} rows`)
+            u.indicators = mine.map(([, , dim, pages, text]) => ({ text, pages: pages.split(',').map(Number), source_ids: [], check: { status: 'table' }, rebuilt: 'table', label: dim }))
+        }
+        return built
+    },
     prepare: lines => {
         const out = new Map()
         const stageOf = new Map()
@@ -229,7 +266,7 @@ RULES.pe = {
             if (!stage) continue
             const unit = t[0] === '专项运动技能' ? t[1] : t[0]
             if (!unit) continue
-            const role = e.section === '学业要求' ? 'item' : e.section === '内容要求' ? (t[0] === '专项运动技能' ? 'other' : 'req') : null
+            const role = e.section === '学业要求' ? 'req' : e.section === '内容要求' ? (t[0] === '专项运动技能' ? 'other' : 'item') : null
             if (role) out.set(e.id, { area: t[0], unit, role, stage })
         }
         return out
