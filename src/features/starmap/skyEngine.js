@@ -205,9 +205,21 @@ export function createSkyEngine(canvas, tipEl) {
         const need = cells.map(c => Math.max(...c.map((x, b) => (x.length * spN) / mid(b) / maxRows(b))))
         const seam = 0.34, gap = 0.045, avail = Math.PI * 2 - seam - gap * D
         const tot = need.reduce((x, y) => x + y, 0) || 1
-        let spans = need.map(x => Math.max(avail * 0.06, (avail * x) / tot))
-        const fit = avail / spans.reduce((x, y) => x + y, 0)
-        spans = spans.map(x => x * fit)
+        // a sector is at least as wide as its arc label (信息科技 has ten 领域, some with few 要点)
+        // and when all the labels cannot fit at full size, the labels get smaller instead of overlapping
+        const px0 = W < 900 ? 10.5 : 13, rr = chart.R + (W < 900 ? 22 : 30)
+        // widths in units of px, as arcText sets them: 1.12 a character, 0.4 the space, ~0.9 a digit, plus a gap
+        const chars = cells.map((c, d) => [...K.subjects[s].domains[d]].length * 1.12 + 0.4 + String(c.flat().length).length * 0.9 + 1.6)
+        const px = Math.max(px0 * 0.62, Math.min(px0, (avail * rr) / chars.reduce((x, y) => x + y, 0)))
+        chart.labelPx = px
+        const labelSpan = d => (chars[d] * px) / rr
+        // the label widths are a floor; only the room above them is shared out by 要点 count
+        const floor = need.map((_, d) => Math.max(avail * 0.06, labelSpan(d)))
+        const want = need.map((x, d) => Math.max(floor[d], (avail * x) / tot))
+        const sumF = floor.reduce((x, y) => x + y, 0), sumW = want.reduce((x, y) => x + y, 0)
+        const spans = sumW <= avail
+            ? want.map(x => (x * avail) / sumW)
+            : want.map((x, d) => floor[d] * Math.min(1, avail / sumF) + (x - floor[d]) * Math.max(0, avail - sumF) / (sumW - sumF || 1))
         let a = -Math.PI / 2 + seam / 2 + gap / 2
         chart.sect = []
         const theta = new Map()
@@ -654,7 +666,7 @@ export function createSkyEngine(canvas, tipEl) {
         const g = chart, E = CHART_E, R = g.R, fade = chartFade(ov)
         if (fade < 0.01) return
         const sweep = chartSweep(), A0 = -Math.PI / 2 + g.rot, col = K.subjects[g.s].color
-        const small = W < 900, px = small ? 10.5 : 13, rr = R + (small ? 22 : 30)
+        const small = W < 900, px = g.labelPx || (small ? 10.5 : 13), rr = R + (small ? 22 : 30)
         const hs = g.hoverSect >= 0 ? g.hoverSect : g.hlSect
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
         g.sect.forEach((sc, d) => {

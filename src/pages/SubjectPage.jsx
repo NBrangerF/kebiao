@@ -49,8 +49,24 @@ function RailButton({ color, name, count, onClick, onEnter, onLeave, disabled, t
     )
 }
 
-/** Domain × stage table: one block per domain, one row per stage, one entry per standard (a constellation of 要点). */
-function StageTable({ K, s, focus, setFocus, ts, query, tableRef, onMeasure, summary }) {
+/**
+ * How a subject's 领域 sit across its 学段. Most subjects keep the same 领域 from stage to stage, so the table reads
+ * 领域 first. 信息科技 changes its modules every 学段 (在线学习与生活 only in 3–4, 身边的算法 only in 5–6 …): read
+ * 领域 first, every module is a block with one row, so such a subject reads 学段 first, its modules as rows.
+ */
+function domainLayout(K, s) {
+    const sub = K.subjects[s]
+    const cons = K.consBySubject[s]
+    const bands = sub.domains.map((_, d) => sub.stages.map(st => st.band).filter(b => cons.some(c => K.cons[c][C.DOMAIN] === d && K.cons[c][C.BAND] === b)))
+    const single = bands.map(list => list.length === 1)
+    const byStage = sub.stages.length > 1 && single.filter(Boolean).length * 2 > sub.domains.length
+    // modules of one 学段 first, the ones running through every 学段 (跨学科主题) last
+    const order = [...sub.domains.keys()].sort((a, b) => Number(!single[a]) - Number(!single[b]) || a - b)
+    return { byStage, single, order, firstBand: bands.map(list => list[0]) }
+}
+
+/** Domain × stage table: one block per domain (or per stage, see domainLayout), one entry per standard (a constellation of 要点). */
+function StageTable({ K, s, focus, setFocus, ts, query, tableRef, onMeasure, summary, layout }) {
     const { revealTo, engineRef } = useSky()
     const sub = K.subjects[s]
     const cons = K.consBySubject[s]
@@ -72,6 +88,28 @@ function StageTable({ K, s, focus, setFocus, ts, query, tableRef, onMeasure, sum
     const cols = sub.stages.map(stage => ({ b: stage.band, stage, n: cons.filter(c => K.cons[c][C.BAND] === stage.band).length }))
     const shown = focus < 0 ? cols : cols.filter(col => col.b === focus)
 
+    const entry = c => {
+        const row = K.cons[c]
+        const to = `/standards/${encodeURIComponent(row[C.CODE])}`
+        return (
+            <li key={row[C.CODE]}>
+                <Link
+                    to={to}
+                    data-star={row[C.FIRST]}
+                    className={`${styles.mi} ${c === active ? styles.on : ''} ${filtering && lit(c) ? styles.lit : ''}`}
+                    onPointerEnter={() => setActive(c)}
+                    onFocus={() => setActive(c)}
+                    onClick={event => { event.preventDefault(); const r = event.currentTarget.getBoundingClientRect(); revealTo(to, r.left + 12, r.top + 16) }}
+                >
+                    <i className={styles.dot} data-dot aria-hidden="true" />
+                    <code>{row[C.CODE]} · {row[C.COUNT]} 条要点</code>
+                    <strong>{row[C.NAME]}</strong>
+                    <span>{row[C.TEXT]}</span>
+                </Link>
+            </li>
+        )
+    }
+
     return (
         <>
             <div className={styles.ctrl} role="group" aria-label="学段">
@@ -91,7 +129,24 @@ function StageTable({ K, s, focus, setFocus, ts, query, tableRef, onMeasure, sum
                 onPointerLeave={() => setActive(-1)}
                 onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setActive(-1) }}
             >
-                {sub.domains.map((name, d) => {
+                {layout.byStage ? shown.map(({ b, stage, n }) => {
+                    const bl = cons.filter(c => K.cons[c][C.BAND] === b)
+                    return (
+                        <section key={b} className={styles.dom} aria-labelledby={`band-${b}-t`}>
+                            <h3 id={`band-${b}-t`}><b>{stage.range}</b><small>{stageName(K, s, b)} · {n} 条标准</small></h3>
+                            {layout.order.map(d => {
+                                const cell = bl.filter(c => K.cons[c][C.DOMAIN] === d)
+                                if (!cell.length) return null
+                                return (
+                                    <div key={d} id={layout.firstBand[d] === b ? `dom-${d}` : undefined} className={`${styles.stageRow} ${styles.domRow}`}>
+                                        <p className={styles.stageLab}><b>{sub.domains[d]}</b><small>{cell.length} 条标准</small></p>
+                                        <ol>{cell.map(entry)}</ol>
+                                    </div>
+                                )
+                            })}
+                        </section>
+                    )
+                }) : sub.domains.map((name, d) => {
                     const dl = cons.filter(c => K.cons[c][C.DOMAIN] === d)
                     const rows = shown.map(col => ({ ...col, cell: dl.filter(c => K.cons[c][C.BAND] === col.b) })).filter(row => row.cell.length)
                     return (
@@ -100,29 +155,7 @@ function StageTable({ K, s, focus, setFocus, ts, query, tableRef, onMeasure, sum
                             {!rows.length ? <p className={styles.nil}>这个学段没有{name}的标准</p> : rows.map(({ b, stage, cell }) => (
                                 <div key={b} className={styles.stageRow}>
                                     <p className={styles.stageLab}><b>{stage.range}</b><small>{stageName(K, s, b)}</small></p>
-                                    <ol>
-                                        {cell.map(c => {
-                                            const row = K.cons[c]
-                                            const to = `/standards/${encodeURIComponent(row[C.CODE])}`
-                                            return (
-                                                <li key={row[C.CODE]}>
-                                                    <Link
-                                                        to={to}
-                                                        data-star={row[C.FIRST]}
-                                                        className={`${styles.mi} ${c === active ? styles.on : ''} ${filtering && lit(c) ? styles.lit : ''}`}
-                                                        onPointerEnter={() => setActive(c)}
-                                                        onFocus={() => setActive(c)}
-                                                        onClick={event => { event.preventDefault(); const r = event.currentTarget.getBoundingClientRect(); revealTo(to, r.left + 12, r.top + 16) }}
-                                                    >
-                                                        <i className={styles.dot} data-dot aria-hidden="true" />
-                                                        <code>{row[C.CODE]} · {row[C.COUNT]} 条要点</code>
-                                                        <strong>{row[C.NAME]}</strong>
-                                                        <span>{row[C.TEXT]}</span>
-                                                    </Link>
-                                                </li>
-                                            )
-                                        })}
-                                    </ol>
+                                    <ol>{cell.map(entry)}</ol>
                                 </div>
                             ))}
                         </section>
@@ -260,9 +293,13 @@ function SubjectPage() {
         setSearchParams(mergeGraphStateIntoURL(searchParams, next), { replace: options.replace === true })
     }, [searchParams, setSearchParams, slug])
 
-    function jumpDomain(d) {
+    function jumpDomain(d, retry = true) {
         const row = document.getElementById(`dom-${d}`)
-        if (!row) return
+        // read 学段 first, a module's row is hidden while another 学段 is picked: show them all, then go
+        if (!row) {
+            if (retry) { setFocus(-1); setTimeout(() => jumpDomain(d, false), 60) }
+            return
+        }
         row.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })
         row.classList.remove(styles.flash)
         void row.offsetWidth
@@ -286,6 +323,7 @@ function SubjectPage() {
 
     const sub = K.subjects[s]
     const list = K.bySubject[s]
+    const layout = domainLayout(K, s)
     const firstGrade = Number(sub.stages[0]?.range.match(/\d/u)?.[0] || 1)
     const years = 10 - firstGrade
     const stageCount = sub.stages.length
@@ -306,6 +344,41 @@ function SubjectPage() {
                             <Stat value={list.length} label="条要点" />
                             <Stat value={years} label="个年级" />
                         </div>
+                        {layout.byStage ? (
+                            <>
+                                {/* 学段 first: each 学段 with the modules it teaches; a 领域 running through all of them after */}
+                                <p className={styles.entryLabel} id="s-band-label">从学段进入 · 条要点</p>
+                                <ul className={styles.bandRail} aria-labelledby="s-band-label">
+                                    {sub.stages.map(stage => {
+                                        const b = stage.band
+                                        const bl = list.filter(i => K.S[i][F.BAND] === b)
+                                        const doms = layout.order.filter(d => layout.single[d] && layout.firstBand[d] === b)
+                                        return (
+                                            <li key={stage.code}>
+                                                <ul className={styles.srail}>
+                                                    <RailButton color={sub.color} name={stage.range} title={stage.label} count={bl.length} disabled={!bl.length} onClick={() => focusStage(b)} onEnter={hl({ ring: b, list: bl })} onLeave={hl({})} />
+                                                </ul>
+                                                <p className={styles.bandDoms}>
+                                                    {doms.map(d => {
+                                                        const dl = list.filter(i => K.S[i][F.DOMAIN] === d)
+                                                        return <button key={d} type="button" onClick={() => jumpDomain(d)} onPointerEnter={hl({ sect: d, list: dl })} onPointerLeave={hl({})} onFocus={hl({ sect: d, list: dl })} onBlur={hl({})}>{sub.domains[d]}</button>
+                                                    })}
+                                                </p>
+                                            </li>
+                                        )
+                                    })}
+                                </ul>
+                                {layout.order.some(d => !layout.single[d]) ? (
+                                    <ul className={`${styles.srail} ${styles.through}`} aria-label="贯穿各学段">
+                                        {layout.order.filter(d => !layout.single[d]).map(d => {
+                                            const dl = list.filter(i => K.S[i][F.DOMAIN] === d)
+                                            return <RailButton key={d} color={sub.color} name={`${sub.domains[d]} · 每个学段`} title={sub.domains[d]} count={dl.length} onClick={() => jumpDomain(d)} onEnter={hl({ sect: d, list: dl })} onLeave={hl({})} />
+                                        })}
+                                    </ul>
+                                ) : null}
+                            </>
+                        ) : (
+                            <>
                         <p className={styles.entryLabel} id="s-dom-label">从领域进入 · 条要点</p>
                         <ul className={`${styles.srail} ${styles.two}`} aria-labelledby="s-dom-label">
                             {sub.domains.map((name, d) => {
@@ -321,6 +394,8 @@ function SubjectPage() {
                                 return <RailButton key={stage.code} color={sub.color} name={stage.range} title={stage.label} count={bl.length} disabled={!bl.length} onClick={() => focusStage(b)} onEnter={hl({ ring: b, list: bl })} onLeave={hl({})} />
                             })}
                         </ul>
+                            </>
+                        )}
                         <p className={styles.viewLinks}>
                             <Link to={`/concepts/subjects/${slug}`}>课标骨架与课程理念</Link>
                             <Link to={`/interdisciplinary?subject=${slug}`}>跨学科主题</Link>
@@ -369,10 +444,13 @@ function SubjectPage() {
                     ) : (
                         <>
                             <div className={styles.controls}>
-                                <div className={styles.ctrl}>
-                                    <span>领域</span>
-                                    {sub.domains.map((d, k) => <button key={d} type="button" onClick={() => jumpDomain(k)}>{d}</button>)}
-                                </div>
+                                {/* 学段 first: the 学段 buttons above the table already say where each module is */}
+                                {layout.byStage ? null : (
+                                    <div className={styles.ctrl}>
+                                        <span>领域</span>
+                                        {sub.domains.map((d, k) => <button key={d} type="button" onClick={() => jumpDomain(k)}>{d}</button>)}
+                                    </div>
+                                )}
                                 <div className={styles.ctrl}>
                                     <span>能力</span>
                                     <button type="button" aria-pressed={ts < 0} onClick={() => setTs(-1)}>全部</button>
@@ -383,7 +461,7 @@ function SubjectPage() {
                                 </div>
                             </div>
 <StageTable
-                                K={K} s={s} focus={focus} setFocus={setFocus} ts={ts} query={query} tableRef={tableRef} onMeasure={measure}
+                                K={K} s={s} focus={focus} setFocus={setFocus} ts={ts} query={query} tableRef={tableRef} onMeasure={measure} layout={layout}
                                 summary={(
                                     <p className={styles.summary}>
                                         {ts >= 0 || terms ? `${ts >= 0 ? `${K.skills[ts][0]} ${K.skills[ts][1]} · ` : ''}${terms ? `「${terms}」 · ` : ''}${litCount} 条要点亮起` : `${sub.name} · ${sub.standards} 条标准 · ${list.length} 条要点（课标原文）`}

@@ -115,7 +115,19 @@
 .dom h3 { display: flex; align-items: baseline; gap: 16px; margin: 0; padding-top: 12px; border-top: 1px solid var(--kb-line-strong); }
 .dom h3 b { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
 .dom h3 small { color: var(--kb-dim); font-family: var(--font-mono); font-size: 12px; }
-.flash h3 b { animation: flash 1.2s var(--kb-ease); }
+.flash h3 b,
+.flash .stageLab b { animation: flash 1.2s var(--kb-ease); }
+.domRow { scroll-margin-top: 140px; }
+
+/* 学段 first (信息科技): each 学段 with the modules it teaches beside it */
+.bandRail { margin: 6px 0 0; padding: 0; list-style: none; }
+.bandRail > li { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); column-gap: 20px; align-items: center; border-top: 1px solid var(--kb-line); }
+.bandRail .sbtn { border-top: 0; }
+.bandDoms { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 10px 0; }
+.bandDoms button { padding: 2px 0; border: 0; background: none; color: var(--kb-mist); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: color 0.2s; }
+.bandDoms button:hover,
+.bandDoms button:focus-visible { color: var(--kb-moon); }
+.through { margin-top: 4px; }
 
 @keyframes flash { 0%, 40% { color: var(--kb-gold); } }
 
@@ -232,7 +244,7 @@ a.peer:hover, a.peer:focus-visible { border-top-color: var(--kb-moon); color: va
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cue i, .pd i, .flash h3 b { animation: none; }
+    .cue i, .pd i, .flash h3 b, .flash .stageLab b { animation: none; }
 }
 
 /* links to the subject's other views */
