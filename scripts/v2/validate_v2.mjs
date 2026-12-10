@@ -10,8 +10,10 @@
 //   grades     — junior 要点 grades sit inside 7–9 and name their textbook basis
 //   review     — revised / OCR-doubt sentences not yet listed in docs/data/v2/reviewed/<slug>.tsv (warning)
 //   wording    — kebiao summaries use the subject's own words (bigram recall ≥ 0.9, warning)
+//   levels     — standards are one kind of unit and 要点 one kind of item within the subject (scripts/v2/levels.mjs)
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { RULES } from './subject_rules.mjs'
+import { checkLevels } from './levels.mjs'
 import { SUBJECT_PREFIX, STAGES, loadCatalog, loadOcrFixes, applyFixes, tidy, grams, recall, dice, readTsv, strip } from './lib.mjs'
 
 // Which catalogue clauses each subject promises to cover (docs/STANDARDS_METHOD_V2.md §2).
@@ -107,6 +109,9 @@ for (const slug of slugs) {
         for (const ex of s.examples || []) if (!ex.from) errors.push(`${s.code}: example without its old code`)
     }
     for (const q of overview.theme_requirements || []) q.source_ids.forEach(id => used.add(id))
+    const levels = checkLevels(slug, data.standards)
+    errors.push(...levels.errors)
+    warnings.push(...levels.warnings)
     // Lines the builder drops on purpose: grade headings, task introductions, text after a missed section heading.
     for (const x of data.skipped_source_ids || []) used.add(x.id)
 

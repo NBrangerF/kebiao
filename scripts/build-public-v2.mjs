@@ -6,6 +6,7 @@
 //   public/data/v2/legacy_codes.json        every old (v1) code → its new page, used for 301s and the client fallback
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { checkLevels } from './v2/levels.mjs'
 
 const SOURCE = 'data/v2'
 const OUT = 'public/data/v2'
@@ -122,8 +123,11 @@ const slugs = readdirSync(join(SOURCE, 'by_subject')).map(f => f.replace(/\.json
 const ordered = [...SUBJECT_ORDER.filter(s => slugs.includes(s)), ...slugs.filter(s => !SUBJECT_ORDER.includes(s)).sort()]
 const legacyCodes = {}
 const subjects = []
+const levelErrors = []
 for (const slug of ordered) {
     const data = readJson(join(SOURCE, 'by_subject', `${slug}.json`))
+    // Same kind of standard and 要点 throughout the subject (scripts/v2/levels.mjs); a new finding stops the build.
+    levelErrors.push(...checkLevels(slug, data.standards).errors)
     const overview = readJson(join(SOURCE, 'stage_overview', `${slug}.json`))
     const legacy = readJson(join(SOURCE, 'legacy', `${slug}.json`))
     const oldCodesOf = code => legacy.filter(m => m.to === code).map(m => m.code)
@@ -171,6 +175,10 @@ for (const slug of ordered) {
         indicator_count: standards.reduce((n, s) => n + s.indicators.length, 0),
         legacy_count: legacy.length
     })
+}
+if (levelErrors.length) {
+    console.error(`standard levels (scripts/v2/levels.mjs; known cases go in docs/data/v2/level-exceptions.tsv):\n  ${levelErrors.join('\n  ')}`)
+    process.exit(1)
 }
 
 // v2 要点 that changed code when a standard was split (docs/data/v2/moved/<slug>.tsv): same map, so the 301s, the
