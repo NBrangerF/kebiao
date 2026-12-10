@@ -311,8 +311,8 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
             if (!asked) throw new ToolInputError('请提供编码，例如 MA-S2-NA-02。')
             let code = asked
             let movedFrom: string | null = null
-            // a 2022 code, or a 2025 要点 code that moved when its standard was split
-            if (!V2_CODE.test(asked) || (/\.\d+$/u.test(asked) && !(await ctx.v2.find(asked)) && await ctx.v2.movedTo(asked))) {
+            // a 2022 code, or a 2025 code that moved when its standard was split (a 要点, or a whole standard: 科学 2026-12)
+            if (!V2_CODE.test(asked) || (!(await ctx.v2.find(asked)) && await ctx.v2.movedTo(asked))) {
                 const target = await ctx.v2.movedTo(asked)
                 if (!target) throw new ToolInputError(await codeHint(asked, ctx))
                 if (!target.startsWith('/standards/')) {
@@ -327,15 +327,19 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
             if (!found) throw new ToolInputError(await codeHint(asked, ctx))
             const { standard, subject } = found
             const focus = code !== standard.code ? code : null
+            // an old standard code that was split goes to the first of its parts, which share its 学段 and level1 (科学
+            // 2026-12); one that was merged into another standard goes to its first 要点 there (地理 2026-12)
+            const movedStandard = Boolean(movedFrom && V2_CODE.test(movedFrom) && !/\.\d+$/u.test(movedFrom))
+            const splitInto = movedStandard && !focus ? subject.standards.filter(item => item.stage_code === standard.stage_code && item.level1 === standard.level1).map(item => item.code) : null
             const indicators = standard.indicators.map(item => ({ code: item.code, text: item.text, page: pagesNote(item.pages), grades: item.grades || null, revised_2025: item.check?.status === 'revised' }))
             const requirements = (standard.requirements || []).map(item => ({ text: item.text, page: pagesNote(item.pages) }))
             // 学业要求 for most subjects; 艺术 keeps its 内容要求 here.
             const requirementsLabel = [...new Set((standard.requirements || []).map(item => item.section).filter(Boolean))]
             const requirementsTitle = requirementsLabel.length === 1 ? requirementsLabel[0] : '学业要求'
-            const data = { ...briefStandard(standard, subject), ...(movedFrom ? { moved_from: movedFrom } : {}), ...(focus ? { focus_indicator: focus } : {}), indicators, requirements, url: standardUrl(standard.code, focus), source: SOURCE_NOTE }
+            const data = { ...briefStandard(standard, subject), ...(movedFrom ? { moved_from: movedFrom } : {}), ...(splitInto ? { split_into: splitInto } : {}), ...(focus ? { focus_indicator: focus } : {}), indicators, requirements, url: standardUrl(standard.code, focus), source: SOURCE_NOTE }
             const lines = [
                 `${standard.code} ${standard.level2}（${subject.subject} · ${data.stage} · ${standard.level1}）`,
-                movedFrom ? `（旧编码 ${movedFrom} 已并入这条标准${focus ? `的要点 ${focus}` : ''}）` : '',
+                splitInto ? `（旧编码 ${movedFrom} 已按课标更细一级的内容拆成 ${splitInto.length} 条标准：${splitInto.join('、')}；下面是第一条）` : movedStandard && focus ? `（旧编码 ${movedFrom} 的标准已并入这条标准，从要点 ${focus} 起）` : movedFrom ? `（旧编码 ${movedFrom} 已并入这条标准${focus ? `的要点 ${focus}` : ''}）` : '',
                 `标准句（${data.statement_source}）：${standard.statement}`,
                 '要点（课标原文）：',
                 ...indicators.map(item => `${item.code === focus ? '→ ' : '- '}${item.code} ${item.text}（${item.page}${item.grades ? `，${item.grades.join('、')} 年级` : ''}${item.revised_2025 ? '，2025 修订有改动' : ''}）`),

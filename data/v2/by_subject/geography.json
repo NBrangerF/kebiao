@@ -356,10 +356,9 @@
     9
    ],
    "level1": "认识全球",
-   "theme": "自然环境",
-   "level2": "陆地和海洋",
-   "title": "陆地和海洋（7–9 年级）",
-   "statement": "描述世界海陆分布状况和主要地形的分布，区别山地、丘陵、高原、平原、盆地的形态特征，说明海洋和陆地处于不断的运动变化之中。",
+   "level2": "自然环境",
+   "title": "自然环境（7–9 年级）",
+   "statement": "描述世界海陆分布状况，区别山地、丘陵、高原、平原、盆地的形态特征，说明海洋和陆地处于不断的运动变化之中；识别常见的天气符号，描述和简要归纳世界气温、降水分布特点和主要气候类型的分布特征，说明天气和气候对人们生产生活的影响。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -379,6 +378,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "陆地和海洋",
      "grades": [
       7,
       8,
@@ -401,6 +401,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "陆地和海洋",
      "grades": [
       7,
       8,
@@ -423,6 +424,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "陆地和海洋",
      "grades": [
       7,
       8,
@@ -446,6 +448,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "陆地和海洋",
      "grades": [
       7,
       8,
@@ -468,6 +471,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "陆地和海洋",
      "grades": [
       7,
       8,
@@ -476,35 +480,9 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    }
-   ],
-   "guidance": [],
-   "examples": []
-  },
-  {
-   "code": "GE-S4-GL-06",
-   "subject": "地理",
-   "subject_slug": "geography",
-   "stage": "7-9",
-   "stage_code": "S4",
-   "grades": [
-    7,
-    8,
-    9
-   ],
-   "level1": "认识全球",
-   "theme": "自然环境",
-   "level2": "天气与气候",
-   "title": "天气与气候（7–9 年级）",
-   "statement": "识别常见的天气符号，描述和简要归纳世界气温、降水分布特点和主要气候类型的分布特征，说明天气和气候对人们生产生活的影响。",
-   "statement_source": "kebiao_summary",
-   "statement_section": null,
-   "statement_pages": [],
-   "statement_source_ids": [],
-   "statement_check": null,
-   "indicators": [
+    },
     {
-     "code": "GE-S4-GL-06.1",
+     "code": "GE-S4-GL-05.6",
      "section": "内容要求",
      "text": "收看天气预报节目，识别常见的天气符号，模拟播报天气。",
      "pages": [
@@ -516,6 +494,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "天气与气候",
      "grades": [
       7,
       8,
@@ -526,7 +505,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-GL-06.2",
+     "code": "GE-S4-GL-05.7",
      "section": "内容要求",
      "text": "阅读世界年平均气温和1月、7月平均气温分布图，描述和简要归纳世界气温分布特点。",
      "pages": [
@@ -538,6 +517,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "天气与气候",
      "grades": [
       7,
       8,
@@ -548,7 +528,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-GL-06.3",
+     "code": "GE-S4-GL-05.8",
      "section": "内容要求",
      "text": "阅读世界年降水量分布图，描述和简要归纳世界降水分布特点。",
      "pages": [
@@ -560,6 +540,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "天气与气候",
      "grades": [
       7,
       8,
@@ -570,7 +551,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-GL-06.4",
+     "code": "GE-S4-GL-05.9",
      "section": "内容要求",
      "text": "阅读某地区气温、降水数据资料，并据此绘制气温曲线图和降水量柱状图，说出气温与降水量随时间变化的特点。",
      "pages": [
@@ -582,6 +563,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "天气与气候",
      "grades": [
       7,
       8,
@@ -592,7 +574,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-GL-06.5",
+     "code": "GE-S4-GL-05.10",
      "section": "内容要求",
      "text": "阅读世界气候类型分布图，描述世界主要气候类型的分布特征；结合实例，说明纬度位置、海陆分布、地形等对气候的影响。",
      "pages": [
@@ -605,6 +587,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "天气与气候",
      "grades": [
       7,
       8,
@@ -615,7 +598,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-GL-06.6",
+     "code": "GE-S4-GL-05.11",
      "section": "内容要求",
      "text": "结合实例，说明天气和气候对人们生产生活的影响。",
      "pages": [
@@ -627,6 +610,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "天气与气候",
      "grades": [
       7,
       8,
@@ -652,10 +636,9 @@
     9
    ],
    "level1": "认识全球",
-   "theme": "人文环境",
-   "level2": "居民与文化",
-   "title": "居民与文化（7–9 年级）",
-   "statement": "描述并简要归纳世界人口数量变化和人口空间分布特点，描述城镇与乡村的景观特征及其变化和世界文化的丰富多彩。",
+   "level2": "人文环境",
+   "title": "人文环境（7–9 年级）",
+   "statement": "描述并简要归纳世界人口数量变化和人口空间分布特点，描述城镇与乡村的景观特征及其变化和世界文化的丰富多彩，描述不同国家发展水平的差异，说明交通运输在全球经济发展中的重要作用和加强国际合作的重要意义。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -675,6 +658,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "居民与文化",
      "grades": [
       7,
       8,
@@ -697,6 +681,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "居民与文化",
      "grades": [
       7,
       8,
@@ -719,6 +704,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "居民与文化",
      "grades": [
       7,
       8,
@@ -727,35 +713,9 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    }
-   ],
-   "guidance": [],
-   "examples": []
-  },
-  {
-   "code": "GE-S4-GL-08",
-   "subject": "地理",
-   "subject_slug": "geography",
-   "stage": "7-9",
-   "stage_code": "S4",
-   "grades": [
-    7,
-    8,
-    9
-   ],
-   "level1": "认识全球",
-   "theme": "人文环境",
-   "level2": "发展与合作",
-   "title": "发展与合作（7–9 年级）",
-   "statement": "描述不同国家发展水平的差异，说明交通运输在全球经济发展中的重要作用和加强国际合作的重要意义。",
-   "statement_source": "kebiao_summary",
-   "statement_section": null,
-   "statement_pages": [],
-   "statement_source_ids": [],
-   "statement_check": null,
-   "indicators": [
+    },
     {
-     "code": "GE-S4-GL-08.1",
+     "code": "GE-S4-GL-07.4",
      "section": "内容要求",
      "text": "以某发达国家和某发展中国家为例，描述不同国家发展水平的差异。",
      "pages": [
@@ -767,6 +727,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "发展与合作",
      "grades": [
       7,
       8,
@@ -777,7 +738,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-GL-08.2",
+     "code": "GE-S4-GL-07.5",
      "section": "内容要求",
      "text": "结合实例，说明交通运输在全球经济发展中的重要作用。",
      "pages": [
@@ -789,6 +750,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "发展与合作",
      "grades": [
       7,
       8,
@@ -799,7 +761,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-GL-08.3",
+     "code": "GE-S4-GL-07.6",
      "section": "内容要求",
      "text": "结合实例，说明加强国际合作的重要意义。",
      "pages": [
@@ -811,6 +773,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "发展与合作",
      "grades": [
       7,
       8,
@@ -907,7 +870,7 @@
    "level1": "认识区域",
    "level2": "认识地区",
    "title": "认识地区（7–9 年级）",
-   "statement": "运用地图和相关资料，描述某地区的地理位置和自然地理特征，说明某地区的资源和旅游业，说明开展极地科学考察和保护极地环境的重要性。",
+   "statement": "运用地图和相关资料，描述某地区的地理位置，简要归纳自然地理特征，以某地区的一种自然资源为例说出该资源的分布状况和重要意义，说明某地区发展旅游业的优势，说明开展极地科学考察和保护极地环境的重要性。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1026,7 +989,7 @@
    "level1": "认识区域",
    "level2": "认识国家",
    "title": "认识国家（7–9 年级）",
-   "statement": "运用地图和相关资料，说出某国家的地理位置、自然地理特征和人文地理主要特点，简要分析该国因地制宜发展经济和资源开发、环境保护的经验和教训。",
+   "statement": "运用地图和相关资料，说出某国家的地理位置，描述某国家突出的自然地理特征，说出某国家人文地理主要特点，简要分析该国因地制宜发展经济的途径和在资源开发、环境保护方面的经验和教训。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1746,10 +1709,9 @@
     9
    ],
    "level1": "地理工具与地理实践",
-   "theme": "地理工具",
-   "level2": "地球仪",
-   "title": "地球仪（7–9 年级）",
-   "statement": "观察和制作地球仪模型，在地球仪上识别经线和纬线，用经纬度描述地理事物或现象的位置。",
+   "level2": "地理工具",
+   "title": "地理工具（7–9 年级）",
+   "statement": "观察地球仪并制作地球仪模型，在地球仪上识别经线和纬线，用经纬度描述某一地理事物或现象所在地的位置；在地图上辨别方向，判读经度和纬度，量算距离，识别图例，说出等高线地形图、分层设色地形图表示地形的方法，根据需要选择适用的地图，描述数字地图的应用。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1769,6 +1731,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地球仪",
      "grades": [
       7,
       8,
@@ -1792,6 +1755,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地球仪",
      "grades": [
       7,
       8,
@@ -1814,6 +1778,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地球仪",
      "grades": [
       7,
       8,
@@ -1822,35 +1787,9 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    }
-   ],
-   "guidance": [],
-   "examples": []
-  },
-  {
-   "code": "GE-S4-TP-02",
-   "subject": "地理",
-   "subject_slug": "geography",
-   "stage": "7-9",
-   "stage_code": "S4",
-   "grades": [
-    7,
-    8,
-    9
-   ],
-   "level1": "地理工具与地理实践",
-   "theme": "地理工具",
-   "level2": "地图",
-   "title": "地图（7–9 年级）",
-   "statement": "在地图上辨别方向、判读经纬度、量算距离、识别图例，识别等高线地形图和分层设色地形图，根据需要选择和使用地图，描述数字地图的应用。",
-   "statement_source": "kebiao_summary",
-   "statement_section": null,
-   "statement_pages": [],
-   "statement_source_ids": [],
-   "statement_check": null,
-   "indicators": [
+    },
     {
-     "code": "GE-S4-TP-02.1",
+     "code": "GE-S4-TP-01.4",
      "section": "内容要求",
      "text": "在地图上辨别方向，判读经度和纬度，量算距离，识别图例所表示的地理事物或现象，并描述地理事物或现象的空间分布特征。",
      "pages": [
@@ -1862,6 +1801,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地图",
      "grades": [
       7,
       8,
@@ -1872,7 +1812,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-TP-02.2",
+     "code": "GE-S4-TP-01.5",
      "section": "内容要求",
      "text": "结合地形观察，说出等高线地形图、分层设色地形图表示地形的方法；在地形图上识别一些基本地形。",
      "pages": [
@@ -1885,6 +1825,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地图",
      "grades": [
       7,
       8,
@@ -1895,7 +1836,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-TP-02.3",
+     "code": "GE-S4-TP-01.6",
      "section": "内容要求",
      "text": "根据需要选择适用的地图，查找所需要的地理信息，养成使用地图的习惯。",
      "pages": [
@@ -1907,6 +1848,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地图",
      "grades": [
       7,
       8,
@@ -1917,7 +1859,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-TP-02.4",
+     "code": "GE-S4-TP-01.7",
      "section": "内容要求",
      "text": "结合生活实例，描述数字地图和卫星导航系统给人们生活带来的便捷。",
      "pages": [
@@ -1929,6 +1871,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地图",
      "grades": [
       7,
       8,
@@ -1939,7 +1882,7 @@
      "examples": []
     },
     {
-     "code": "GE-S4-TP-02.5",
+     "code": "GE-S4-TP-01.8",
      "section": "内容要求",
      "text": "结合实例，描述数字地图在城市管理、资源调查、灾害监测等方面的应用。",
      "pages": [
@@ -1951,6 +1894,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "地图",
      "grades": [
       7,
       8,

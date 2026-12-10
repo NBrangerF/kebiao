@@ -430,8 +430,8 @@ test('GET /api/v1/meta returns data summary', async () => {
     assert.equal(response.status, 200)
     assert.ok(response.headers.get('x-ratelimit-limit'))
     const body = await json(response)
-    assert.equal(body.data.standard_count, 529)
-    assert.equal(body.data.indicator_count, 2631)
+    assert.equal(body.data.standard_count, 655)
+    assert.equal(body.data.indicator_count, 2579)
     assert.equal(body.data.source_version, '义务教育课程标准（2022年版2025年修订）')
     assert.deepEqual(body.data.filters.stages, ['S1', 'S2', 'S3', 'S4'])
     assert.ok(body.data.filters.domains.math.includes('数与代数'))
@@ -1175,8 +1175,9 @@ test('POST /api/v1/standards/search validates filters and searches the 2025 stan
     const byGrade = await json(await post({ subjects: ['english'], grades: [3], limit: 50 }))
     assert.ok(byGrade.data.length > 0 && byGrade.data.every((item: any) => item.grades.includes(3)))
 
-    const domain = await json(await post({ subjects: ['science'], domains: ['物质科学'], limit: 100 }))
-    assert.ok(domain.data.length > 0 && domain.data.every((item: any) => item.level1 === '物质科学'))
+    // 科学's level1 is the 学科核心概念 (2026-12; it was the 领域 物质科学, 生命科学 …)
+    const domain = await json(await post({ subjects: ['science'], domains: ['物质的结构与性质'], limit: 100 }))
+    assert.ok(domain.data.length > 0 && domain.data.every((item: any) => item.level1 === '物质的结构与性质'))
     const skill = await json(await post({ subjects: ['math'], skills: ['ts1'], limit: 100 }))
     assert.ok(skill.data.length > 0 && skill.data.every((item: any) => [...item.ts_primary, ...item.ts_secondary].includes('TS1')))
 })
@@ -1605,18 +1606,20 @@ test('GET /api/v1/subjects/:subject_slug/domains returns taxonomy', async () => 
     assert.equal(response.status, 200)
     const body = await json(response)
     assert.equal(body.data.subject_slug, 'science')
-    assert.ok(body.data.domains.length > 0)
+    // the 13 核心概念 in 课标 order, though 能的转化与能量守恒 (the 4th) only starts in 3–4 年级
+    assert.equal(body.data.domains.length, 13)
+    assert.deepEqual(body.data.domains.slice(0, 5).map((d: any) => d.name), ['物质的结构与性质', '物质的变化与化学反应', '物质的运动与相互作用', '能的转化与能量守恒', '生命系统的构成层次'])
 })
 
 test('GET /api/v1/standards/:code/neighbors returns the standards next to it in the same 学段 and 领域', async () => {
-    const response = await app.request('/api/v1/standards/SC-S2-PS-02/neighbors', { headers: { 'x-forwarded-for': 'v2-api-test-3' } })
+    const response = await app.request('/api/v1/standards/SC-S2-MI-02/neighbors', { headers: { 'x-forwarded-for': 'v2-api-test-3' } })
     assert.equal(response.status, 200)
     const body = await json(response)
-    assert.equal(body.data.previous.code, 'SC-S2-PS-01')
-    assert.equal(body.data.next.code, 'SC-S2-PS-03')
-    assert.ok(body.data.same_stage_domain.every((item: any) => item.stage_code === 'S2' && item.level1 === '物质科学'))
+    assert.equal(body.data.previous.code, 'SC-S2-MI-01')
+    assert.equal(body.data.next.code, 'SC-S2-MI-03')
+    assert.ok(body.data.same_stage_domain.every((item: any) => item.stage_code === 'S2' && item.level1 === '物质的运动与相互作用'))
     const moved = await json(await app.request('/api/v1/standards/SC-D2-SC-010/neighbors', { headers: { 'x-forwarded-for': 'v2-api-test-3' } }))
-    assert.equal(moved.data.standard.code, 'SC-S2-PS-02')
+    assert.equal(moved.data.standard.code, 'SC-S2-MC-03')
     assert.equal(moved.meta.moved_from, 'SC-D2-SC-010')
 
     const legacy = await json(await app.request('/api/v1/legacy/standards/SC-D2-SC-010/neighbors', { headers: { 'x-forwarded-for': 'v2-api-test-3' } }))
@@ -1625,12 +1628,12 @@ test('GET /api/v1/standards/:code/neighbors returns the standards next to it in 
 })
 
 test('GET /api/v1/standards/:code/progression follows the same content across 学段', async () => {
-    const response = await app.request('/api/v1/standards/SC-S2-PS-01/progression', { headers: { 'x-forwarded-for': 'v2-api-test-4' } })
+    const response = await app.request('/api/v1/standards/SC-S2-MS-02/progression', { headers: { 'x-forwarded-for': 'v2-api-test-4' } })
     assert.equal(response.status, 200)
     const body = await json(response)
     assert.equal(body.data.method, 'same_name')
-    assert.deepEqual(body.data.chain.map((item: any) => item.code), ['SC-S1-PS-01', 'SC-S2-PS-01', 'SC-S3-PS-01', 'SC-S4-PS-01'])
-    assert.deepEqual(body.data.chain.filter((item: any) => item.current).map((item: any) => item.code), ['SC-S2-PS-01'])
+    assert.deepEqual(body.data.chain.map((item: any) => item.code), ['SC-S1-MS-02', 'SC-S2-MS-02', 'SC-S3-MS-02', 'SC-S4-MS-02'])
+    assert.deepEqual(body.data.chain.filter((item: any) => item.current).map((item: any) => item.code), ['SC-S2-MS-02'])
     const single = await json(await app.request('/api/v1/standards/PH-S4-MA-01/progression', { headers: { 'x-forwarded-for': 'v2-api-test-4' } }))
     assert.ok(['same_name', 'same_domain'].includes(single.data.method))
 })
@@ -1675,14 +1678,14 @@ test('POST /api/v1/standards/compare returns common and different fields', async
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-            codes: ['SC-S1-PS-01', 'SC-D2-SC-010']
+            codes: ['SC-S1-MC-02', 'SC-D2-SC-010']
         })
     })
     assert.equal(response.status, 200)
     const body = await json(response)
-    assert.deepEqual(body.data.standards.map((item: any) => item.code), ['SC-S1-PS-01', 'SC-S2-PS-02'])
+    assert.deepEqual(body.data.standards.map((item: any) => item.code), ['SC-S1-MC-02', 'SC-S2-MC-03'])
     assert.equal(body.data.common_fields.subject_slug, 'science')
-    assert.equal(body.data.common_fields.level1, '物质科学')
+    assert.equal(body.data.common_fields.level1, '物质的变化与化学反应')
     assert.ok(body.data.different_fields.includes('stage_code'))
 })
 
@@ -2160,25 +2163,25 @@ test('search judge grades candidates in parallel batches and ignores codes it wa
 })
 
 test('search judge turns a match into 0 when its quote is not in the standard', async () => {
-    const candidates = [{ code: 'SC-S2-TE-01', subject: '科学', stage: '3–4 年级', title: '技术、工程与社会', statement: '区别天然材料和人造材料，举例说出工具的应用', indicators: [{ code: 'SC-S2-TE-01.2', text: '举例说出工具在生产和生活中的应用' }] }]
+    const candidates = [{ code: 'SC-S2-TS-01', subject: '科学', stage: '3–4 年级', title: '技术、工程与社会', statement: '区别天然材料和人造材料，举例说出工具的应用', indicators: [{ code: 'SC-S2-TS-01.2', text: '举例说出工具在生产和生活中的应用' }] }]
     const invented = await judgeSearchCandidates('跟阅读有关的标准', '', candidates, {
         env: { KEBIAO_LLM_API_KEY: 'test-secret' },
-        fetchImpl: fakeModel(() => ({ grade: 1, reason: '涉及阅读说明材料', aspect: '读技术说明', point: 'SC-S2-TE-01.2', quote: '需读懂说明材料' }))
+        fetchImpl: fakeModel(() => ({ grade: 1, reason: '涉及阅读说明材料', aspect: '读技术说明', point: 'SC-S2-TS-01.2', quote: '需读懂说明材料' }))
     })
-    assert.equal(invented.judgements.get('SC-S2-TE-01')?.grade, 0)
+    assert.equal(invented.judgements.get('SC-S2-TS-01')?.grade, 0)
     // punctuation and spacing in a quote do not matter
     const real = await judgeSearchCandidates('跟工具有关的标准', '', candidates, {
         env: { KEBIAO_LLM_API_KEY: 'test-secret' },
         fetchImpl: fakeModel(() => ({ grade: 2, reason: '举例说出工具的应用', aspect: '工具应用', point: '', quote: '工具 在生产、和生活中' }))
     })
-    assert.equal(real.judgements.get('SC-S2-TE-01')?.grade, 2)
-    assert.equal(real.judgements.get('SC-S2-TE-01')?.point, 'SC-S2-TE-01.2')
+    assert.equal(real.judgements.get('SC-S2-TS-01')?.grade, 2)
+    assert.equal(real.judgements.get('SC-S2-TS-01')?.point, 'SC-S2-TS-01.2')
     // a real quote with an aspect that shares no word with it is not evidence of the match
     const unrelated = await judgeSearchCandidates('跟阅读有关的标准', '', candidates, {
         env: { KEBIAO_LLM_API_KEY: 'test-secret' },
         fetchImpl: fakeModel(() => ({ grade: 1, reason: '涉及说明材料', aspect: '读技术说明', point: '', quote: '举例说出工具在生产和生活中的应用' }))
     })
-    assert.equal(unrelated.judgements.get('SC-S2-TE-01')?.grade, 0)
+    assert.equal(unrelated.judgements.get('SC-S2-TS-01')?.grade, 0)
 })
 
 test('the check lists only matches: a complete answer marks the rest 0, and an empty list is an answer', async () => {

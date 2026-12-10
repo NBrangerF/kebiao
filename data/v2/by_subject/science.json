@@ -6,7 +6,7 @@
  "source_note": "修订版文本取自上海市青浦区凤溪中学网站转载的《义务教育课程标准 日常修订版（2022年版2025年修订）》；以官方出版物为准。",
  "standards": [
   {
-   "code": "SC-S1-PS-01",
+   "code": "SC-S1-MS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -15,10 +15,10 @@
     1,
     2
    ],
-   "level1": "物质科学",
-   "level2": "物质的结构与性质",
-   "title": "物质的结构与性质（1–2 年级）",
-   "statement": "观察并描述物体的外部特征，识别生活中常见的材料，认识空气和水的特征，知道金属是常见的材料。",
+   "level1": "物质的结构与性质",
+   "level2": "物质具有一定的特性与功能",
+   "title": "物质具有一定的特性与功能（1–2 年级）",
+   "statement": "观察并描述物体的外部特征，对物体进行简单分类，识别生活中常见的材料。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -26,7 +26,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-PS-01.1",
+     "code": "SC-S1-MS-01.1",
      "section": "内容要求",
      "text": "观察并描述物体的轻重、薄厚、颜色、表面粗糙程度、形状等外部特征，能根据物体的外部特征对其进行简单分类。",
      "pages": [
@@ -42,7 +42,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-PS-01.2",
+     "code": "SC-S1-MS-01.2",
      "section": "内容要求",
      "text": "识别生活中常见的材料。",
      "pages": [
@@ -56,9 +56,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-MS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "空气与水是重要的物质",
+   "title": "空气与水是重要的物质（1–2 年级）",
+   "statement": "认识空气是无色、无味的气体，描述水的颜色、状态、气味等特征。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-PS-01.3",
+     "code": "SC-S1-MS-02.1",
      "section": "内容要求",
      "text": "认识空气是无色、无味的气体。",
      "pages": [
@@ -74,7 +98,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-PS-01.4",
+     "code": "SC-S1-MS-02.2",
      "section": "内容要求",
      "text": "观察并描述水的颜色、状态、气味等特征。",
      "pages": [
@@ -88,9 +112,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-MS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "金属及合金是重要的材料",
+   "title": "金属及合金是重要的材料（1–2 年级）",
+   "statement": "知道金属是生活中常见的材料。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-PS-01.5",
+     "code": "SC-S1-MS-03.1",
      "section": "内容要求",
      "text": "举例说出生活中常见的金属，知道金属是常见的材料。",
      "pages": [
@@ -110,7 +158,7 @@
    "examples": []
   },
   {
-   "code": "SC-S1-PS-02",
+   "code": "SC-S1-MC-02",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -119,9 +167,9 @@
     1,
     2
    ],
-   "level1": "物质科学",
-   "level2": "物质的变化与化学反应",
-   "title": "物质的变化与化学反应（1–2 年级）",
+   "level1": "物质的变化与化学反应",
+   "level2": "物质的溶解和溶液",
+   "title": "物质的溶解和溶液（1–2 年级）",
    "statement": "知道有些物质能溶解在水中，有些物质很难溶解在水中。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
@@ -130,7 +178,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-PS-02.1",
+     "code": "SC-S1-MC-02.1",
      "section": "内容要求",
      "text": "知道有些物质能溶解在水中，如食盐和白糖等；有些物质很难溶解在水中，如沙和食用油等。",
      "pages": [
@@ -151,7 +199,7 @@
    "examples": []
   },
   {
-   "code": "SC-S1-PS-03",
+   "code": "SC-S1-MI-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -160,10 +208,10 @@
     1,
     2
    ],
-   "level1": "物质科学",
-   "level2": "物质的运动与相互作用",
-   "title": "物质的运动与相互作用（1–2 年级）",
-   "statement": "描述物体所处的位置和方向，知道推力和拉力是常见的力，知道磁铁能吸引铁、镍等材料。",
+   "level1": "物质的运动与相互作用",
+   "level2": "力是改变物体运动状态的原因",
+   "title": "力是改变物体运动状态的原因（1–2 年级）",
+   "statement": "描述物体所处的位置和方向，知道推力和拉力是常见的力，力可以使物体的形状发生改变。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -171,7 +219,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-PS-03.1",
+     "code": "SC-S1-MI-01.1",
      "section": "内容要求",
      "text": "使用前后左右、东南西北、上下、远近等描述物体所处的位置和方向。",
      "pages": [
@@ -187,7 +235,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-PS-03.2",
+     "code": "SC-S1-MI-01.2",
      "section": "内容要求",
      "text": "知道推力和拉力是常见的力，力可以使物体的形状发生改变。",
      "pages": [
@@ -201,9 +249,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-MI-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "物质的运动与相互作用",
+   "level2": "电磁相互作用",
+   "title": "电磁相互作用（1–2 年级）",
+   "statement": "列举常用的不同形状的磁铁，知道磁铁可以吸引铁、镍等材料。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-PS-03.3",
+     "code": "SC-S1-MI-02.1",
      "section": "内容要求",
      "text": "列举常用的不同形状的磁铁。",
      "pages": [
@@ -219,7 +291,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-PS-03.4",
+     "code": "SC-S1-MI-02.2",
      "section": "内容要求",
      "text": "知道磁铁可以直接或隔着一段距离对铁、镍等材料产生吸引作用。",
      "pages": [
@@ -239,7 +311,7 @@
    "examples": []
   },
   {
-   "code": "SC-S1-LS-01",
+   "code": "SC-S1-LO-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -248,10 +320,10 @@
     1,
     2
    ],
-   "level1": "生命科学",
-   "level2": "生命系统的构成层次",
-   "title": "生命系统的构成层次（1–2 年级）",
-   "statement": "举例说明动物和植物都是生物，说出常见动物和植物的名称及特征，识别人的感觉器官。",
+   "level1": "生命系统的构成层次",
+   "level2": "生物具有区别于非生物的特征",
+   "title": "生物具有区别于非生物的特征（1–2 年级）",
+   "statement": "举例说明动物和植物都是生物。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -259,7 +331,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-LS-01.1",
+     "code": "SC-S1-LO-01.1",
      "section": "内容要求",
      "text": "举例说明动物和植物都是生物。",
      "pages": [
@@ -273,9 +345,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-LO-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "地球上存在动物、植物、微生物等不同类型的生物",
+   "title": "地球上存在动物、植物、微生物等不同类型的生物（1–2 年级）",
+   "statement": "说出常见动物和植物的名称及特征。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-LS-01.2",
+     "code": "SC-S1-LO-02.1",
      "section": "内容要求",
      "text": "说出生活中常见动物的名称及特征，说出动物的某些共同特征（如都会运动）。",
      "pages": [
@@ -291,7 +387,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-LS-01.3",
+     "code": "SC-S1-LO-02.2",
      "section": "内容要求",
      "text": "说出周围常见植物的名称及特征。",
      "pages": [
@@ -305,9 +401,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-LO-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "人体由多个系统组成",
+   "title": "人体由多个系统组成（1–2 年级）",
+   "statement": "识别人的眼、耳、鼻、舌、皮肤等器官，知道它们的功能与保护方法。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-LS-01.4",
+     "code": "SC-S1-LO-05.1",
      "section": "内容要求",
      "text": "识别人的眼、耳、鼻、舌、皮肤等器官，列举这些器官的功能与保护方法。",
      "pages": [
@@ -327,7 +447,7 @@
    "examples": []
   },
   {
-   "code": "SC-S1-LS-02",
+   "code": "SC-S1-HO-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -336,10 +456,10 @@
     1,
     2
    ],
-   "level1": "生命科学",
-   "level2": "生物体的稳态与调节",
-   "title": "生物体的稳态与调节（1–2 年级）",
-   "statement": "说出植物的生存和生长需要水、阳光和空气，举例说出动物可以通过器官感知环境。",
+   "level1": "生物体的稳态与调节",
+   "level2": "植物能制造和获取养分来维持自身的生存",
+   "title": "植物能制造和获取养分来维持自身的生存（1–2 年级）",
+   "statement": "知道植物的生存和生长需要水、阳光和空气。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -347,7 +467,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-LS-02.1",
+     "code": "SC-S1-HO-01.1",
      "section": "内容要求",
      "text": "说出植物的生存和生长需要水、阳光和空气。",
      "pages": [
@@ -361,9 +481,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-HO-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "生物体的稳态与调节",
+   "level2": "人和动物通过获取其他生物的养分来维持生存",
+   "title": "人和动物通过获取其他生物的养分来维持生存（1–2 年级）",
+   "statement": "知道动物可以通过眼、耳、鼻等器官感知环境。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-LS-02.2",
+     "code": "SC-S1-HO-02.1",
      "section": "内容要求",
      "text": "举例说出动物可以通过眼、耳、鼻等器官感知环境。",
      "pages": [
@@ -389,7 +533,7 @@
    "examples": []
   },
   {
-   "code": "SC-S1-ES-01",
+   "code": "SC-S1-EU-02",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -398,10 +542,10 @@
     1,
     2
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "宇宙中的地球",
-   "title": "宇宙中的地球（1–2 年级）",
-   "statement": "观察并描述太阳东升西落的位置变化、一年中季节变化的现象和月亮形状的变化。",
+   "level1": "宇宙中的地球",
+   "level2": "地球绕地轴自转",
+   "title": "地球绕地轴自转（1–2 年级）",
+   "statement": "观察太阳在天空中东升西落的位置变化，根据太阳的位置辨认方向。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -409,7 +553,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-ES-01.1",
+     "code": "SC-S1-EU-02.1",
      "section": "内容要求",
      "text": "观察并描述太阳每天在天空中东升西落的位置变化，初步学会根据太阳的位置辨认方向。",
      "pages": [
@@ -423,9 +567,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-EU-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "地球围绕太阳公转",
+   "title": "地球围绕太阳公转（1–2 年级）",
+   "statement": "描述一年中季节变化的现象及其对动植物和人们生活的影响。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-ES-01.2",
+     "code": "SC-S1-EU-03.1",
      "section": "内容要求",
      "text": "描述一年中季节变化的现象，举例说出季节变化对动植物和人们生活的影响。",
      "pages": [
@@ -439,9 +607,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-EU-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "月球是地球的卫星",
+   "title": "月球是地球的卫星（1–2 年级）",
+   "statement": "观察并知道月亮的形状是变化的。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-ES-01.3",
+     "code": "SC-S1-EU-04.1",
      "section": "内容要求",
      "text": "知道每天观察到的月亮形状是变化的。",
      "pages": [
@@ -461,7 +653,7 @@
    "examples": []
   },
   {
-   "code": "SC-S1-ES-02",
+   "code": "SC-S1-GS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -470,10 +662,10 @@
     1,
     2
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "地球系统",
-   "title": "地球系统（1–2 年级）",
-   "statement": "知道常见的天气现象，描述天气变化对动植物和人类生活的影响，知道土壤为众多动植物提供了生存场所。",
+   "level1": "地球系统",
+   "level2": "天气和气候",
+   "title": "天气和气候（1–2 年级）",
+   "statement": "知道阴、晴、雨、雪、风等天气现象，描述天气变化对动植物和人类生活的影响。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -481,7 +673,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-ES-02.1",
+     "code": "SC-S1-GS-01.1",
      "section": "内容要求",
      "text": "知道阴、晴、雨、雪、风等天气现象。",
      "pages": [
@@ -497,7 +689,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-ES-02.2",
+     "code": "SC-S1-GS-01.2",
      "section": "内容要求",
      "text": "描述天气变化对动植物和人类生活的影响。",
      "pages": [
@@ -511,9 +703,44 @@
      },
      "legacy_codes": [],
      "examples": []
+    }
+   ],
+   "guidance": [],
+   "examples": [
+    {
+     "text": "能观察并描述太阳升落、季节更替、月相变化等与地球运动相关的自然现象。",
+     "from": "SC-D1-SC-005",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
     },
     {
-     "code": "SC-S1-ES-02.3",
+     "text": "能根据外部特征对常见事物进行比较和分类，并说明分类依据。",
+     "from": "SC-D1-TH-003",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    }
+   ]
+  },
+  {
+   "code": "SC-S1-GS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "地球系统",
+   "level2": "岩石和土壤",
+   "title": "岩石和土壤（1–2 年级）",
+   "statement": "知道土壤为动植物提供了生存场所。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S1-GS-03.1",
      "section": "内容要求",
      "text": "知道土壤为众多动植物提供了生存场所。",
      "pages": [
@@ -536,21 +763,10 @@
     }
    ],
    "guidance": [],
-   "examples": [
-    {
-     "text": "能观察并描述太阳升落、季节更替、月相变化等与地球运动相关的自然现象。",
-     "from": "SC-D1-SC-005",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "能根据外部特征对常见事物进行比较和分类，并说明分类依据。",
-     "from": "SC-D1-TH-003",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    }
-   ]
+   "examples": []
   },
   {
-   "code": "SC-S1-ES-03",
+   "code": "SC-S1-HE-03",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -559,10 +775,10 @@
     1,
     2
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "人类活动与环境",
-   "title": "人类活动与环境（1–2 年级）",
-   "statement": "举例说出人类的生活与自然环境有关，知道有些材料可以被回收利用。",
+   "level1": "人类活动与环境",
+   "level2": "人类活动对环境的影响",
+   "title": "人类活动对环境的影响（1–2 年级）",
+   "statement": "知道地球是人类与动植物共同的家园，有些材料可以被回收利用，树立节约资源、保护环境的意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -570,7 +786,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-ES-03.1",
+     "code": "SC-S1-HE-03.1",
      "section": "内容要求",
      "text": "举例说出人类的生活与自然环境有关，知道地球是人类与动植物共同的家园。",
      "pages": [
@@ -588,7 +804,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-ES-03.2",
+     "code": "SC-S1-HE-03.2",
      "section": "内容要求",
      "text": "知道有些材料可以被回收利用，树立节约资源、保护环境的意识。",
      "pages": [
@@ -621,7 +837,7 @@
    ]
   },
   {
-   "code": "SC-S1-TE-01",
+   "code": "SC-S1-TS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -630,10 +846,10 @@
     1,
     2
    ],
-   "level1": "技术与工程",
-   "level2": "技术、工程与社会",
-   "title": "技术、工程与社会（1–2 年级）",
-   "statement": "知道人造物是由人设计并制造出来的，学会使用简单工具，举例说出简单科技产品的结构和功能。",
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造",
+   "title": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造（1–2 年级）",
+   "statement": "观察和区别自然物和人造物，使用简单工具和身边的材料制作简单的手工作品。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -641,7 +857,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-TE-01.1",
+     "code": "SC-S1-TS-01.1",
      "section": "内容要求",
      "text": "知道我们周围的人造物是由人设计并制造出来的，观察和区别身边的自然物和人造物。",
      "pages": [
@@ -657,7 +873,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-TE-01.2",
+     "code": "SC-S1-TS-01.2",
      "section": "内容要求",
      "text": "学会使用锤子、安全剪刀、放大镜等简单工具；应用身边的材料和工具，制作简单的手工作品。",
      "pages": [
@@ -672,9 +888,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-TS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程改变了人们的生产和生活",
+   "title": "技术与工程改变了人们的生产和生活（1–2 年级）",
+   "statement": "说出简单科技产品的结构和功能，知道科技产品给人们生活带来的便利。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-TE-01.3",
+     "code": "SC-S1-TS-02.1",
      "section": "内容要求",
      "text": "举例说出周围简单科技产品的结构和功能，知道科技产品给人们生活带来的便利、快捷和舒适。",
      "pages": [
@@ -696,9 +936,33 @@
        "note": "意思合理，原文对不上；改写为对应内容要求的原句"
       }
      ]
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-TS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "技术、工程与社会",
+   "level2": "科学、技术、工程相互影响与促进",
+   "title": "科学、技术、工程相互影响与促进（1–2 年级）",
+   "statement": "体验利用工具可以更好地进行观察与测量。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-TE-01.4",
+     "code": "SC-S1-TS-03.1",
      "section": "内容要求",
      "text": "初步体验利用工具可以更好地进行观察与测量。",
      "pages": [
@@ -718,7 +982,7 @@
    "examples": []
   },
   {
-   "code": "SC-S1-TE-02",
+   "code": "SC-S1-ED-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "1-2",
@@ -727,10 +991,10 @@
     1,
     2
    ],
-   "level1": "技术与工程",
-   "level2": "工程设计与物化",
-   "title": "工程设计与物化（1–2 年级）",
-   "statement": "通过观察提出简单的制作问题，学会使用简单的草图和工具，制作简单的实物模型并展示。",
+   "level1": "工程设计与物化",
+   "level2": "工程需要定义和界定",
+   "title": "工程需要定义和界定（1–2 年级）",
+   "statement": "通过观察提出并描述简单的制作问题。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -738,7 +1002,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S1-TE-02.1",
+     "code": "SC-S1-ED-01.1",
      "section": "内容要求",
      "text": "通过观察，提出并描述简单的制作问题。",
      "pages": [
@@ -752,9 +1016,39 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": [
     {
-     "code": "SC-S1-TE-02.2",
+     "text": "具有质疑他人观点的意识，能从多个角度提出不同看法。",
+     "from": "SC-D1-TH-006",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    }
+   ]
+  },
+  {
+   "code": "SC-S1-ED-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程的关键是设计",
+   "title": "工程的关键是设计（1–2 年级）",
+   "statement": "使用简单的草图说出自己的思路。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S1-ED-02.1",
      "section": "内容要求",
      "text": "学会使用简单的草图，说出自己的思路。",
      "pages": [
@@ -768,9 +1062,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S1-ED-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "1-2",
+   "stage_code": "S1",
+   "grades": [
+    1,
+    2
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程是设计方案物化的结果",
+   "title": "工程是设计方案物化的结果（1–2 年级）",
+   "statement": "使用简单的工具加工常见的材料，制作简单的实物模型并展示，发现问题并提出改进方案。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S1-TE-02.3",
+     "code": "SC-S1-ED-03.1",
      "section": "内容要求",
      "text": "学会使用简单的工具，对生活中常见的材料进行简单的加工处理。",
      "pages": [
@@ -786,7 +1104,7 @@
      "examples": []
     },
     {
-     "code": "SC-S1-TE-02.4",
+     "code": "SC-S1-ED-03.2",
      "section": "内容要求",
      "text": "制作简单的实物模型并展示，尝试通过观察发现作品中存在的问题并提出改进方案。",
      "pages": [
@@ -810,16 +1128,11 @@
      "text": "能用简单语言描述生活中常见物体、材料、动植物的外部主要特征及组成要素。",
      "from": "SC-D1-SC-011",
      "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "具有质疑他人观点的意识，能从多个角度提出不同看法。",
-     "from": "SC-D1-TH-006",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
     }
    ]
   },
   {
-   "code": "SC-S2-PS-01",
+   "code": "SC-S2-MS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -828,10 +1141,10 @@
     3,
     4
    ],
-   "level1": "物质科学",
-   "level2": "物质的结构与性质",
-   "title": "物质的结构与性质（3–4 年级）",
-   "statement": "使用简单的仪器测量物体的常见特征，描述某些材料的特性和用途，认识空气和水的性质以及水的三态。",
+   "level1": "物质的结构与性质",
+   "level2": "物质具有一定的特性与功能",
+   "title": "物质具有一定的特性与功能（3–4 年级）",
+   "statement": "使用简单的仪器测量物体的常见特征，根据物体的特征或材料的性质分离混合在一起的物体，描述某些材料的透光性、导电性及其用途。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -839,7 +1152,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-PS-01.1",
+     "code": "SC-S2-MS-01.1",
      "section": "内容要求",
      "text": "能使用简单的仪器测量一些物体的长度、质量、体积、温度等常见特征，并使用恰当的计量单位进行记录。",
      "pages": [
@@ -855,7 +1168,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-01.2",
+     "code": "SC-S2-MS-01.2",
      "section": "内容要求",
      "text": "能根据物体的特征或材料的性质将两种混合在一起的物体分离开来，如分离沙和糖、铁屑和木屑等。",
      "pages": [
@@ -871,7 +1184,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-01.3",
+     "code": "SC-S2-MS-01.3",
      "section": "内容要求",
      "text": "描述某些材料的透光性、导电性，说出它们的主要用途。",
      "pages": [
@@ -885,9 +1198,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-MS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "空气与水是重要的物质",
+   "title": "空气与水是重要的物质（3–4 年级）",
+   "statement": "知道空气有质量、占有一定的空间、受热上升，流动形成风，说出冰、水、水蒸气的区别，描述水沸腾和结冰的现象。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-PS-01.4",
+     "code": "SC-S2-MS-02.1",
      "section": "内容要求",
      "text": "说明空气有质量并占有一定的空间，空气会充满各处。",
      "pages": [
@@ -903,7 +1240,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-01.5",
+     "code": "SC-S2-MS-02.2",
      "section": "内容要求",
      "text": "观察并描述空气受热上升的现象。",
      "pages": [
@@ -919,7 +1256,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-01.6",
+     "code": "SC-S2-MS-02.3",
      "section": "内容要求",
      "text": "知道风是一种空气流动的现象，列举生活中常见的形成风的一些方法。",
      "pages": [
@@ -944,7 +1281,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-01.7",
+     "code": "SC-S2-MS-02.4",
      "section": "内容要求",
      "text": "说出冰、水、水蒸气在状态和体积等方面的区别，知道三者虽然状态不同，但都是同一种物质。",
      "pages": [
@@ -960,7 +1297,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-01.8",
+     "code": "SC-S2-MS-02.5",
      "section": "内容要求",
      "text": "观察并描述水沸腾或结冰的现象；了解一般状况下，水沸腾和结冰时的温度，知道温度是影响水沸腾和结冰的重要因素。",
      "pages": [
@@ -981,7 +1318,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-PS-02",
+   "code": "SC-S2-MC-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -990,10 +1327,10 @@
     3,
     4
    ],
-   "level1": "物质科学",
-   "level2": "物质的变化与化学反应",
-   "title": "物质的变化与化学反应（3–4 年级）",
-   "statement": "知道固体、液体和气体的特征，描述物质的状态变化和物质在水中的溶解情况，知道有些物体的形状或大小发生了变化。",
+   "level1": "物质的变化与化学反应",
+   "level2": "物质的三态变化",
+   "title": "物质的三态变化（3–4 年级）",
+   "statement": "知道固体、液体、气体的特征，描述加热或冷却时常见物质发生的状态变化。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1001,7 +1338,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-PS-02.1",
+     "code": "SC-S2-MC-01.1",
      "section": "内容要求",
      "text": "知道固体有确定的形状、体积和质量；液体有确定的体积和质量，液体静止时其表面一般会保持水平；气体有确定的质量，但没有确定的体积和形状。",
      "pages": [
@@ -1019,7 +1356,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-02.2",
+     "code": "SC-S2-MC-01.2",
      "section": "内容要求",
      "text": "描述加热或冷却时常见物质发生的状态变化，如水结冰、冰熔化、水蒸发和水蒸气凝结。",
      "pages": [
@@ -1033,9 +1370,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-MC-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "物质的变化与化学反应",
+   "level2": "物质的溶解和溶液",
+   "title": "物质的溶解和溶液（3–4 年级）",
+   "statement": "描述不同物质在水中的溶解情况，知道搅拌和温度是影响溶解快慢的常见因素。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-PS-02.3",
+     "code": "SC-S2-MC-02.1",
      "section": "内容要求",
      "text": "描述一定量的不同物质在一定量水中的溶解情况。",
      "pages": [
@@ -1051,7 +1412,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-02.4",
+     "code": "SC-S2-MC-02.2",
      "section": "内容要求",
      "text": "知道是否搅拌和温度高低是影响物质在水中溶解快慢的常见因素。",
      "pages": [
@@ -1065,9 +1426,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-MC-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "物质的变化与化学反应",
+   "level2": "物质变化的特征",
+   "title": "物质变化的特征（3–4 年级）",
+   "statement": "知道物体的形状或大小发生了变化时，构成物体的物质没有改变。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-PS-02.5",
+     "code": "SC-S2-MC-03.1",
      "section": "内容要求",
      "text": "知道有些物体的形状或大小发生了变化，如被切成小块、被挤压、被拉伸等，构成物体的物质没有改变。",
      "pages": [
@@ -1087,7 +1472,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-PS-03",
+   "code": "SC-S2-MI-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1096,10 +1481,10 @@
     3,
     4
    ],
-   "level1": "物质科学",
-   "level2": "物质的运动与相互作用",
-   "title": "物质的运动与相互作用（3–4 年级）",
-   "statement": "描述物体的位置和运动，知道磁铁和简单电路，识别光源和影子的形成，知道声音的产生、传播和高低强弱。",
+   "level1": "物质的运动与相互作用",
+   "level2": "力是改变物体运动状态的原因",
+   "title": "力是改变物体运动状态的原因（3–4 年级）",
+   "statement": "描述运动物体的位置，知道测量距离和时间的常用方法，用速度描述物体运动的快慢，比较不同的运动。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1107,7 +1492,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-PS-03.1",
+     "code": "SC-S2-MI-01.1",
      "section": "内容要求",
      "text": "知道可以用相对于另一个物体的方向和距离来描述运动物体在某个时刻的位置。",
      "pages": [
@@ -1123,7 +1508,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.2",
+     "code": "SC-S2-MI-01.2",
      "section": "内容要求",
      "text": "知道测量距离和时间的常用方法。",
      "pages": [
@@ -1139,7 +1524,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.3",
+     "code": "SC-S2-MI-01.3",
      "section": "内容要求",
      "text": "知道用速度的大小来描述物体运动的快慢，知道自行车、火车、飞机等常用交通工具的大致速度。",
      "pages": [
@@ -1155,7 +1540,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.4",
+     "code": "SC-S2-MI-01.4",
      "section": "内容要求",
      "text": "描述生活中常见物体的直线运动、曲线运动等运动方式，比较不同的运动，举例说明各种运动的形式和特征。",
      "pages": [
@@ -1169,9 +1554,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-MI-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "物质的运动与相互作用",
+   "level2": "电磁相互作用",
+   "title": "电磁相互作用（3–4 年级）",
+   "statement": "知道磁铁的磁极和指南针的作用，说明形成电路的条件，知道导体和绝缘体，知道安全用电的常识。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-PS-03.5",
+     "code": "SC-S2-MI-02.1",
      "section": "内容要求",
      "text": "知道磁铁同时存在两个不同的磁极，相同的磁极互相排斥，不同的磁极互相吸引。",
      "pages": [
@@ -1187,7 +1596,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.6",
+     "code": "SC-S2-MI-02.2",
      "section": "内容要求",
      "text": "知道地球有磁场，指南针中的小磁针可以用来指示南北。",
      "pages": [
@@ -1203,7 +1612,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.7",
+     "code": "SC-S2-MI-02.3",
      "section": "内容要求",
      "text": "知道电源、导线、用电器和开关是构成电路的必要元件；说明形成电路的条件，切断闭合回路是控制电流的一种方法。",
      "pages": [
@@ -1220,7 +1629,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.8",
+     "code": "SC-S2-MI-02.4",
      "section": "内容要求",
      "text": "知道有些材料是导体，容易导电；有些材料是绝缘体，不容易导电。",
      "pages": [
@@ -1237,7 +1646,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.9",
+     "code": "SC-S2-MI-02.5",
      "section": "内容要求",
      "text": "列举电的重要用途，知道雷电、高压电、家庭电路中的交流电会对人体产生伤害，知道安全用电的常识。",
      "pages": [
@@ -1251,9 +1660,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-MI-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "物质的运动与相互作用",
+   "level2": "声音与光的传播",
+   "title": "声音与光的传播（3–4 年级）",
+   "statement": "识别来自光源的光和物体反射的光，描述影子的形成，说明声音的产生、传播和高低强弱的变化，知道噪声的危害和防治。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-PS-03.10",
+     "code": "SC-S2-MI-03.1",
      "section": "内容要求",
      "text": "识别来自光源的光（如太阳光、灯光）或来自物体反射的光（如月光）。",
      "pages": [
@@ -1279,7 +1712,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.11",
+     "code": "SC-S2-MI-03.2",
      "section": "内容要求",
      "text": "描述光被阻挡时形成阻挡物影子的现象。",
      "pages": [
@@ -1305,7 +1738,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.12",
+     "code": "SC-S2-MI-03.3",
      "section": "内容要求",
      "text": "举例说明声音因物体的振动而产生。",
      "pages": [
@@ -1321,7 +1754,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.13",
+     "code": "SC-S2-MI-03.4",
      "section": "内容要求",
      "text": "举例说明声音在不同物质中可以向各个方向传播。",
      "pages": [
@@ -1343,7 +1776,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.14",
+     "code": "SC-S2-MI-03.5",
      "section": "内容要求",
      "text": "知道声音有高低和强弱之分，声音高低和强弱的变化是由于振动的变化引起的；制作能产生不同高低、强弱声音的简易装置。",
      "pages": [
@@ -1360,7 +1793,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-03.15",
+     "code": "SC-S2-MI-03.6",
      "section": "内容要求",
      "text": "知道噪声的危害和防治，学会保护听力的常用方法。",
      "pages": [
@@ -1380,7 +1813,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-PS-04",
+   "code": "SC-S2-EN-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1389,9 +1822,9 @@
     3,
     4
    ],
-   "level1": "物质科学",
-   "level2": "能的转化与能量守恒",
-   "title": "能的转化与能量守恒（3–4 年级）",
+   "level1": "能的转化与能量守恒",
+   "level2": "能的形式、转移与转化",
+   "title": "能的形式、转移与转化（3–4 年级）",
    "statement": "了解生活中各种能的形式，描述测量物体温度的方法，知道物体一般具有热胀冷缩的性质。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
@@ -1400,7 +1833,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-PS-04.1",
+     "code": "SC-S2-EN-01.1",
      "section": "内容要求",
      "text": "了解生活中各种能的形式，知道运动的物体具有能量。",
      "pages": [
@@ -1418,7 +1851,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-04.2",
+     "code": "SC-S2-EN-01.2",
      "section": "内容要求",
      "text": "描述测量物体温度的方法，知道摄氏度是表示物体冷热程度的常用温度标准单位。",
      "pages": [
@@ -1434,7 +1867,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-PS-04.3",
+     "code": "SC-S2-EN-01.3",
      "section": "内容要求",
      "text": "知道物体一般具有热胀冷缩的性质，知道水结冰时体积会膨胀。",
      "pages": [
@@ -1454,7 +1887,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-LS-01",
+   "code": "SC-S2-LO-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1463,10 +1896,10 @@
     3,
     4
    ],
-   "level1": "生命科学",
-   "level2": "生命系统的构成层次",
-   "title": "生命系统的构成层次（3–4 年级）",
-   "statement": "说出生物与非生物的不同特点，识别常见的动物类别和植物的共同特征，描述人体用于呼吸和摄取养分的器官，举例说出环境对生物生存的影响。",
+   "level1": "生命系统的构成层次",
+   "level2": "生物具有区别于非生物的特征",
+   "title": "生物具有区别于非生物的特征（3–4 年级）",
+   "statement": "说出生物与非生物的不同特点。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1474,7 +1907,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-LS-01.1",
+     "code": "SC-S2-LO-01.1",
      "section": "内容要求",
      "text": "说出生物与非生物的不同特点，描述生物的特征。",
      "pages": [
@@ -1488,9 +1921,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-LO-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "地球上存在动物、植物、微生物等不同类型的生物",
+   "title": "地球上存在动物、植物、微生物等不同类型的生物（3–4 年级）",
+   "statement": "根据某些特征对动物进行分类，描述某一类动物和植物的共同特征，列举当地的植物资源。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-LS-01.2",
+     "code": "SC-S2-LO-02.1",
      "section": "内容要求",
      "text": "根据某些特征，对动物进行分类。",
      "pages": [
@@ -1508,7 +1965,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-01.3",
+     "code": "SC-S2-LO-02.2",
      "section": "内容要求",
      "text": "识别常见的动物类别，描述某一类动物（如昆虫、鱼类、鸟类、哺乳类）的共同特征；列举几种我国的珍稀动物。",
      "pages": [
@@ -1531,7 +1988,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-01.4",
+     "code": "SC-S2-LO-02.3",
      "section": "内容要求",
      "text": "说出植物的某些共同特征；列举当地的植物资源，尤其是与人类生活密切相关的植物。",
      "pages": [
@@ -1546,9 +2003,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-LO-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "生物体具有一定的结构层次",
+   "title": "生物体具有一定的结构层次（3–4 年级）",
+   "statement": "知道植物一般由根、茎、叶、花、果实和种子构成。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-LS-01.5",
+     "code": "SC-S2-LO-04.1",
      "section": "内容要求",
      "text": "描述植物一般由根、茎、叶、花、果实和种子构成。",
      "pages": [
@@ -1562,9 +2043,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-LO-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "人体由多个系统组成",
+   "title": "人体由多个系统组成（3–4 年级）",
+   "statement": "描述人体用于呼吸和摄取养分的器官，列举保护这些器官的方法。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-LS-01.6",
+     "code": "SC-S2-LO-05.1",
      "section": "内容要求",
      "text": "描述人体用于呼吸的器官，列举保护这些器官的方法。",
      "pages": [
@@ -1580,7 +2085,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-01.7",
+     "code": "SC-S2-LO-05.2",
      "section": "内容要求",
      "text": "描述人体用于摄取养分的器官，列举保护这些器官的方法。",
      "pages": [
@@ -1594,9 +2099,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-LO-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "生态系统由生物与非生物环境共同组成",
+   "title": "生态系统由生物与非生物环境共同组成（3–4 年级）",
+   "statement": "举例说出水、阳光、空气、温度的变化对生物生存的影响，列举动物依赖植物的实例。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-LS-01.8",
+     "code": "SC-S2-LO-06.1",
      "section": "内容要求",
      "text": "举例说出水、阳光、空气、温度的变化对生物生存的影响。",
      "pages": [
@@ -1612,7 +2141,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-01.9",
+     "code": "SC-S2-LO-06.2",
      "section": "内容要求",
      "text": "列举动物依赖植物筑巢或作为庇护所的实例。",
      "pages": [
@@ -1632,7 +2161,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-LS-02",
+   "code": "SC-S2-HO-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1641,10 +2170,10 @@
     3,
     4
    ],
-   "level1": "生命科学",
-   "level2": "生物体的稳态与调节",
-   "title": "生物体的稳态与调节（3–4 年级）",
-   "statement": "描述植物和动物维持生存和生长需要的条件，以及植物和动物的器官帮助它们维持自身生存的功能。",
+   "level1": "生物体的稳态与调节",
+   "level2": "植物能制造和获取养分来维持自身的生存",
+   "title": "植物能制造和获取养分来维持自身的生存（3–4 年级）",
+   "statement": "描述植物的生存和生长需要的条件，以及根、茎、叶、花、果实和种子帮助植物维持自身生存的功能。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1652,7 +2181,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-LS-02.1",
+     "code": "SC-S2-HO-01.1",
      "section": "内容要求",
      "text": "描述植物的生存和生长需要水、阳光、空气和适宜的温度。",
      "pages": [
@@ -1668,7 +2197,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-02.2",
+     "code": "SC-S2-HO-01.2",
      "section": "内容要求",
      "text": "描述植物的根、茎、叶、花、果实和种子具有帮助植物维持自身生存的相应功能。",
      "pages": [
@@ -1682,9 +2211,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-HO-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "生物体的稳态与调节",
+   "level2": "人和动物通过获取其他生物的养分来维持生存",
+   "title": "人和动物通过获取其他生物的养分来维持生存（3–4 年级）",
+   "statement": "说出动物接触和感知环境的方式，描述动物维持生命需要空气、水、食物和适宜的温度。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-LS-02.3",
+     "code": "SC-S2-HO-02.1",
      "section": "内容要求",
      "text": "举例说出动物通过皮肤、四肢、翼、鳍、鳃等接触和感知环境。",
      "pages": [
@@ -1700,7 +2253,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-02.4",
+     "code": "SC-S2-HO-02.2",
      "section": "内容要求",
      "text": "描述动物维持生命需要空气、水、食物和适宜的温度。",
      "pages": [
@@ -1720,7 +2273,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-LS-03",
+   "code": "SC-S2-OE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1729,10 +2282,10 @@
     3,
     4
    ],
-   "level1": "生命科学",
-   "level2": "生物与环境的相互关系",
-   "title": "生物与环境的相互关系（3–4 年级）",
-   "statement": "举例说出生活在不同环境中的植物的外部形态特点和动物适应季节变化的方式。",
+   "level1": "生物与环境的相互关系",
+   "level2": "生物能适应其生存环境",
+   "title": "生物能适应其生存环境（3–4 年级）",
+   "statement": "举例说出植物的外部形态特点和动物适应季节变化的方式对维持生存的作用。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1740,7 +2293,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-LS-03.1",
+     "code": "SC-S2-OE-01.1",
      "section": "内容要求",
      "text": "举例说出生活在不同环境中的植物的外部形态具有不同的特点，以及这些特点对维持植物生存的作用。",
      "pages": [
@@ -1756,7 +2309,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-03.2",
+     "code": "SC-S2-OE-01.2",
      "section": "内容要求",
      "text": "举例说出动物适应季节变化的方式，说出这些变化对维持动物生存的作用。",
      "pages": [
@@ -1776,7 +2329,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-LS-04",
+   "code": "SC-S2-RE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1785,10 +2338,10 @@
     3,
     4
    ],
-   "level1": "生命科学",
-   "level2": "生命的延续与进化",
-   "title": "生命的延续与进化（3–4 年级）",
-   "statement": "举例说出植物和动物从生到死的生命过程，描述植物和动物繁殖后代的方式。",
+   "level1": "生命的延续与进化",
+   "level2": "植物通过多种方式进行繁殖",
+   "title": "植物通过多种方式进行繁殖（3–4 年级）",
+   "statement": "举例说出植物的生命过程，描述植物繁殖后代的方式，列举动物帮助植物传粉或传播种子的实例。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1796,7 +2349,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-LS-04.1",
+     "code": "SC-S2-RE-01.1",
      "section": "内容要求",
      "text": "举例说出植物从生到死的生命过程；举例说出植物通常会经历由种子萌发成幼苗，再到开花、结出果实和种子的过程。",
      "pages": [
@@ -1813,7 +2366,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-04.2",
+     "code": "SC-S2-RE-01.2",
      "section": "内容要求",
      "text": "描述有的植物通过产生种子繁殖后代，有的植物通过根、茎、叶等繁殖后代。",
      "pages": [
@@ -1829,7 +2382,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-04.3",
+     "code": "SC-S2-RE-01.3",
      "section": "内容要求",
      "text": "列举动物帮助植物传粉或传播种子的实例。",
      "pages": [
@@ -1843,9 +2396,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-RE-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "不同种类动物具有不同的生殖方式和发育过程",
+   "title": "不同种类动物具有不同的生殖方式和发育过程（3–4 年级）",
+   "statement": "举例说出动物从生到死的生命过程，描述和比较胎生与卵生动物的繁殖方式。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-LS-04.4",
+     "code": "SC-S2-RE-02.1",
      "section": "内容要求",
      "text": "举例说出动物从生到死的生命过程。",
      "pages": [
@@ -1861,7 +2438,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-LS-04.5",
+     "code": "SC-S2-RE-02.2",
      "section": "内容要求",
      "text": "描述和比较胎生与卵生动物的繁殖方式。",
      "pages": [
@@ -1881,7 +2458,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-ES-01",
+   "code": "SC-S2-EU-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1890,10 +2467,10 @@
     3,
     4
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "宇宙中的地球",
-   "title": "宇宙中的地球（3–4 年级）",
-   "statement": "知道地球是一个球体，观察并描述太阳光照射下物体影长的变化，知道月球是地球的天然卫星。",
+   "level1": "宇宙中的地球",
+   "level2": "地球是一颗行星",
+   "title": "地球是一颗行星（3–4 年级）",
+   "statement": "知道地球是太阳系中的一颗行星，太阳系有八颗行星。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1901,7 +2478,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-ES-01.1",
+     "code": "SC-S2-EU-01.1",
      "section": "内容要求",
      "text": "知道地球是一个球体，是太阳系中的一颗行星，太阳系有八颗行星。",
      "pages": [
@@ -1915,9 +2492,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-EU-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "地球绕地轴自转",
+   "title": "地球绕地轴自转（3–4 年级）",
+   "statement": "描述太阳光照射下物体影长从早到晚的变化。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-ES-01.2",
+     "code": "SC-S2-EU-02.1",
      "section": "内容要求",
      "text": "观察并描述太阳光照射下物体影长从早到晚的变化情况。",
      "pages": [
@@ -1931,9 +2532,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-EU-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "月球是地球的卫星",
+   "title": "月球是地球的卫星（3–4 年级）",
+   "statement": "知道月球是地球的天然卫星，了解月球表面的概况。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-ES-01.3",
+     "code": "SC-S2-EU-04.1",
      "section": "内容要求",
      "text": "知道月球是地球的天然卫星；通过望远镜观察或利用图片资料，了解月球表面的概况。",
      "pages": [
@@ -1954,7 +2579,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-ES-02",
+   "code": "SC-S2-GS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -1963,10 +2588,10 @@
     3,
     4
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "地球系统",
-   "title": "地球系统（3–4 年级）",
-   "statement": "知道地球表面被大气包围着，学会测量和记录天气，知道地球表面的海陆分布情况和土壤的主要成分。",
+   "level1": "地球系统",
+   "level2": "天气和气候",
+   "title": "天气和气候（3–4 年级）",
+   "statement": "知道地球表面被大气包围着，使用仪器测量和记录气温、风力、风向、降水量等气象数据，描述天气状况。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1974,7 +2599,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-ES-02.1",
+     "code": "SC-S2-GS-01.1",
      "section": "内容要求",
      "text": "知道地球表面被大气包围着，大气是运动的；学会使用气温计测量气温，并描述一天中气温的变化。",
      "pages": [
@@ -1993,7 +2618,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-ES-02.2",
+     "code": "SC-S2-GS-01.2",
      "section": "内容要求",
      "text": "学会使用仪器测量和记录气温、风力、风向、降水量等气象数据，并运用测量结果描述天气状况；识别常用的天气符号，理解天气预报用语。",
      "pages": [
@@ -2008,9 +2633,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-GS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "地球系统",
+   "level2": "水循环",
+   "title": "水循环（3–4 年级）",
+   "statement": "知道地球表面的海陆分布情况和主要水体类型。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-ES-02.3",
+     "code": "SC-S2-GS-02.1",
      "section": "内容要求",
      "text": "知道地球表面的海陆分布情况，说出河流、湖泊、海洋、冰川、地下水等主要水体类型。",
      "pages": [
@@ -2026,9 +2675,33 @@
       "SC-D2-SC-001"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-GS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "地球系统",
+   "level2": "岩石和土壤",
+   "title": "岩石和土壤（3–4 年级）",
+   "statement": "知道土壤的主要成分，描述砂质土、黏质土、壤质土的特点及适宜生长的植物。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-ES-02.4",
+     "code": "SC-S2-GS-03.1",
      "section": "内容要求",
      "text": "知道土壤的主要成分，观察并描述砂质土、黏质土、壤质土的特点，举例说出它们适宜生长的植物。",
      "pages": [
@@ -2060,7 +2733,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-ES-03",
+   "code": "SC-S2-HE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -2069,10 +2742,10 @@
     3,
     4
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "人类活动与环境",
-   "title": "人类活动与环境（3–4 年级）",
-   "statement": "说出人类利用矿产资源和水的例子，知道土壤是农业生产的基础，知道有些废旧材料可以被分类和回收。",
+   "level1": "人类活动与环境",
+   "level2": "自然资源",
+   "title": "自然资源（3–4 年级）",
+   "statement": "说出人类利用矿产资源和水的例子，树立合理利用矿产资源、节约用水和保护土壤资源的意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2080,7 +2753,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-ES-03.1",
+     "code": "SC-S2-HE-01.1",
      "section": "内容要求",
      "text": "说出人类利用矿产资源进行工业生产的例子，树立合理利用矿产资源的意识。",
      "pages": [
@@ -2096,7 +2769,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-ES-03.2",
+     "code": "SC-S2-HE-01.2",
      "section": "内容要求",
      "text": "说出人类生活离不开水的例子，树立节约用水的意识。",
      "pages": [
@@ -2112,7 +2785,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-ES-03.3",
+     "code": "SC-S2-HE-01.3",
      "section": "内容要求",
      "text": "知道土壤是农业生产的基础，树立保护土壤资源的意识。",
      "pages": [
@@ -2134,9 +2807,33 @@
       "SC-D2-AR-001"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-HE-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "人类活动与环境",
+   "level2": "人类活动对环境的影响",
+   "title": "人类活动对环境的影响（3–4 年级）",
+   "statement": "知道废旧材料可以被分类和回收。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-ES-03.4",
+     "code": "SC-S2-HE-03.1",
      "section": "内容要求",
      "text": "知道有些废旧材料可以被分类和回收。",
      "pages": [
@@ -2173,7 +2870,7 @@
    "examples": []
   },
   {
-   "code": "SC-S2-TE-01",
+   "code": "SC-S2-TS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -2182,10 +2879,10 @@
     3,
     4
    ],
-   "level1": "技术与工程",
-   "level2": "技术、工程与社会",
-   "title": "技术、工程与社会（3–4 年级）",
-   "statement": "区别天然材料和人造材料，举例说出工具和典型技术在生产和生活中的应用，初步说明技术产品涉及的科学概念或原理。",
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造",
+   "title": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造（3–4 年级）",
+   "statement": "区别天然材料和人造材料，知道使用工具的便利，学会使用常见的工具制作简单作品，了解产品的构造和特点。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2193,7 +2890,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-TE-01.1",
+     "code": "SC-S2-TS-01.1",
      "section": "内容要求",
      "text": "区别生活中常见的天然材料和人造材料，说出中国古代技术与工程方面的典型案例。",
      "pages": [
@@ -2209,7 +2906,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-TE-01.2",
+     "code": "SC-S2-TS-01.2",
      "section": "内容要求",
      "text": "举例说出工具在生产和生活中的应用，知道使用工具可以更加便利、快捷和精确；学会使用常见的工具制作简单作品；拆装简单产品，了解产品的构造和特点。",
      "pages": [
@@ -2241,43 +2938,6 @@
        "note": "意思合理，原文对不上；改写为对应内容要求的原句"
       }
      ]
-    },
-    {
-     "code": "SC-S2-TE-01.3",
-     "section": "内容要求",
-     "text": "举例说出一些典型的技术（如交通技术、电力技术等）和工程（如高速铁路、发电站等）对人们生活的影响；尝试设计和制作某种产品的简化实物模型，并反映其中的部分科学原理。",
-     "pages": [
-      94
-     ],
-     "source_ids": [
-      "science:2025r:1454",
-      "science:2025r:1455"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "SC-D2-PR-003"
-     ],
-     "examples": []
-    },
-    {
-     "code": "SC-S2-TE-01.4",
-     "section": "内容要求",
-     "text": "初步说明一些技术产品涉及的科学概念或原理，尝试应用科学原理设计并制作简易装置（如传声器、听诊器等）。",
-     "pages": [
-      94
-     ],
-     "source_ids": [
-      "science:2025r:1456"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "SC-D2-PR-004"
-     ],
-     "examples": []
     }
    ],
    "guidance": [],
@@ -2306,16 +2966,11 @@
      "text": "能用图表整理与呈现结果，与同伴交流过程和结论。",
      "from": "SC-D2-PR-009",
      "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "能基于观察和资料提出可检验的问题，作出预测并说明理由。",
-     "from": "SC-D2-TH-001",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
     }
    ]
   },
   {
-   "code": "SC-S2-TE-02",
+   "code": "SC-S2-TS-02",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "3-4",
@@ -2324,10 +2979,10 @@
     3,
     4
    ],
-   "level1": "技术与工程",
-   "level2": "工程设计与物化",
-   "title": "工程设计与物化（3–4 年级）",
-   "statement": "描述简单的设计问题，根据需求和限制条件提出设计方案，利用常用工具按一定的顺序制作。",
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程改变了人们的生产和生活",
+   "title": "技术与工程改变了人们的生产和生活（3–4 年级）",
+   "statement": "举例说出典型的技术和工程对人们生活的影响，尝试设计和制作产品的简化实物模型。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2335,7 +2990,98 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S2-TE-02.1",
+     "code": "SC-S2-TS-02.1",
+     "section": "内容要求",
+     "text": "举例说出一些典型的技术（如交通技术、电力技术等）和工程（如高速铁路、发电站等）对人们生活的影响；尝试设计和制作某种产品的简化实物模型，并反映其中的部分科学原理。",
+     "pages": [
+      94
+     ],
+     "source_ids": [
+      "science:2025r:1454",
+      "science:2025r:1455"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "SC-D2-PR-003"
+     ],
+     "examples": []
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-TS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "技术、工程与社会",
+   "level2": "科学、技术、工程相互影响与促进",
+   "title": "科学、技术、工程相互影响与促进（3–4 年级）",
+   "statement": "说明技术产品涉及的科学原理，应用科学原理设计并制作简易装置。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S2-TS-03.1",
+     "section": "内容要求",
+     "text": "初步说明一些技术产品涉及的科学概念或原理，尝试应用科学原理设计并制作简易装置（如传声器、听诊器等）。",
+     "pages": [
+      94
+     ],
+     "source_ids": [
+      "science:2025r:1456"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "SC-D2-PR-004"
+     ],
+     "examples": []
+    }
+   ],
+   "guidance": [],
+   "examples": [
+    {
+     "text": "能基于观察和资料提出可检验的问题，作出预测并说明理由。",
+     "from": "SC-D2-TH-001",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    }
+   ]
+  },
+  {
+   "code": "SC-S2-ED-01",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程需要定义和界定",
+   "title": "工程需要定义和界定（3–4 年级）",
+   "statement": "描述简单的设计问题及其限制条件。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S2-ED-01.1",
      "section": "内容要求",
      "text": "描述简单的设计问题，包括材料、时间或成本等限制条件。",
      "pages": [
@@ -2351,9 +3097,33 @@
       "SC-D2-SC-003"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-ED-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程的关键是设计",
+   "title": "工程的关键是设计（3–4 年级）",
+   "statement": "借助表格、草图、实物模型等说明设计思路，比较多种可能的解决方案并初步判断其合理性。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-TE-02.2",
+     "code": "SC-S2-ED-02.1",
      "section": "内容要求",
      "text": "借助表格、草图、实物模型、戏剧或故事等方式说明自己的设计思路。",
      "pages": [
@@ -2378,7 +3148,7 @@
      ]
     },
     {
-     "code": "SC-S2-TE-02.3",
+     "code": "SC-S2-ED-02.2",
      "section": "内容要求",
      "text": "根据需求和限制条件，比较多种可能的解决方案，并初步判断其合理性。",
      "pages": [
@@ -2392,9 +3162,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S2-ED-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "3-4",
+   "stage_code": "S2",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程是设计方案物化的结果",
+   "title": "工程是设计方案物化的结果（3–4 年级）",
+   "statement": "利用常用工具对常见材料进行简单加工处理，制作简单的实物模型，改进并展示。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S2-TE-02.4",
+     "code": "SC-S2-ED-03.1",
      "section": "内容要求",
      "text": "利用常用工具，对常见材料进行简单加工处理。",
      "pages": [
@@ -2410,7 +3204,7 @@
      "examples": []
     },
     {
-     "code": "SC-S2-TE-02.5",
+     "code": "SC-S2-ED-03.2",
      "section": "内容要求",
      "text": "知道制作过程应遵循一定的顺序，制作简单的实物模型；尝试发现实物模型的不足，改进并展示。",
      "pages": [
@@ -2431,7 +3225,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-PS-01",
+   "code": "SC-S3-MS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -2440,10 +3234,10 @@
     5,
     6
    ],
-   "level1": "物质科学",
-   "level2": "物质的结构与性质",
-   "title": "物质的结构与性质（5–6 年级）",
-   "statement": "观察常见材料在水中的沉浮现象和导热性，知道空气是一种混合物，列举水的蒸发和水蒸气凝结成水的实例。",
+   "level1": "物质的结构与性质",
+   "level2": "物质具有一定的特性与功能",
+   "title": "物质具有一定的特性与功能（5–6 年级）",
+   "statement": "观察常见材料在水中的沉浮现象和导热性，说出它们的主要用途。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2451,7 +3245,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-PS-01.1",
+     "code": "SC-S3-MS-01.1",
      "section": "内容要求",
      "text": "观察常见材料在水中的沉浮现象、导热性等，说出它们的主要用途。",
      "pages": [
@@ -2467,9 +3261,33 @@
       "SC-D3-SC-011"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-MS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "空气与水是重要的物质",
+   "title": "空气与水是重要的物质（5–6 年级）",
+   "statement": "知道空气是含有氮气、氧气、二氧化碳等气体的混合物，列举水的蒸发和水蒸气凝结成水的实例。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-PS-01.2",
+     "code": "SC-S3-MS-02.1",
      "section": "内容要求",
      "text": "知道空气是一种混合物，含有氮气、氧气、二氧化碳等气体，空气中的氧气和二氧化碳对生命活动具有重要意义。",
      "pages": [
@@ -2487,7 +3305,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-01.3",
+     "code": "SC-S3-MS-02.2",
      "section": "内容要求",
      "text": "列举日常生活中水的蒸发和水蒸气凝结成水的实例，如晒衣服、雾、玻璃窗上的水珠等。",
      "pages": [
@@ -2507,7 +3325,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-PS-02",
+   "code": "SC-S3-MC-03",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -2516,10 +3334,10 @@
     5,
     6
    ],
-   "level1": "物质科学",
-   "level2": "物质的变化与化学反应",
-   "title": "物质的变化与化学反应（5–6 年级）",
-   "statement": "知道有些物体发生了变化。",
+   "level1": "物质的变化与化学反应",
+   "level2": "物质变化的特征",
+   "title": "物质变化的特征（5–6 年级）",
+   "statement": "知道有些物体发生了变化，构成物体的物质也发生了改变，如纸燃烧、铁生锈。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2527,7 +3345,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-PS-02.1",
+     "code": "SC-S3-MC-03.1",
      "section": "内容要求",
      "text": "知道有些物体发生了变化，如纸燃烧、铁生锈等，构成物体的物质也发生了改变。",
      "pages": [
@@ -2549,7 +3367,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-PS-03",
+   "code": "SC-S3-MI-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -2558,10 +3376,10 @@
     5,
     6
    ],
-   "level1": "物质科学",
-   "level2": "物质的运动与相互作用",
-   "title": "物质的运动与相互作用（5–6 年级）",
-   "statement": "知道常见的力，举例说明力可以改变物体的运动，知道光的直线传播、反射和太阳光中包含不同颜色的光。",
+   "level1": "物质的运动与相互作用",
+   "level2": "力是改变物体运动状态的原因",
+   "title": "力是改变物体运动状态的原因（5–6 年级）",
+   "statement": "知道摩擦力、弹力、浮力等直接施加在物体上的力和地球的吸引力，举例说明给物体施加力可以改变物体的运动，学会使用弹簧测力计。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2569,7 +3387,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-PS-03.1",
+     "code": "SC-S3-MI-01.1",
      "section": "内容要求",
      "text": "知道日常生活中常见的摩擦力、弹力、浮力等都是直接施加在物体上的力。",
      "pages": [
@@ -2587,7 +3405,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-03.2",
+     "code": "SC-S3-MI-01.2",
      "section": "内容要求",
      "text": "举例说明给物体施加力可以改变物体运动的快慢，也可以使物体开始或停止运动；学会使用弹簧测力计。",
      "pages": [
@@ -2604,7 +3422,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-03.3",
+     "code": "SC-S3-MI-01.3",
      "section": "内容要求",
      "text": "知道地球上一切物体都受到地球的吸引力，地球不需要接触物体就可以对其施加引力。",
      "pages": [
@@ -2618,9 +3436,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-MI-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "物质的运动与相互作用",
+   "level2": "声音与光的传播",
+   "title": "声音与光的传播（5–6 年级）",
+   "statement": "知道光进入眼睛使人们看到物体，光在空气中沿直线传播、遇到物体会发生反射，太阳光中包含不同颜色的光。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-PS-03.4",
+     "code": "SC-S3-MI-03.1",
      "section": "内容要求",
      "text": "知道来自光源的光或来自物体的反射光进入眼睛，能使人们看到光源或该物体。",
      "pages": [
@@ -2636,7 +3478,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-03.5",
+     "code": "SC-S3-MI-03.2",
      "section": "内容要求",
      "text": "知道光在空气中沿直线传播。",
      "pages": [
@@ -2652,7 +3494,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-03.6",
+     "code": "SC-S3-MI-03.3",
      "section": "内容要求",
      "text": "知道光遇到物体会发生反射现象，光的传播方向会发生改变。",
      "pages": [
@@ -2668,7 +3510,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-03.7",
+     "code": "SC-S3-MI-03.4",
      "section": "内容要求",
      "text": "描述太阳光穿过三棱镜后形成的彩色光带，知道太阳光中包含不同颜色的光。",
      "pages": [
@@ -2694,7 +3536,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-PS-04",
+   "code": "SC-S3-EN-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -2703,10 +3545,10 @@
     5,
     6
    ],
-   "level1": "物质科学",
-   "level2": "能的转化与能量守恒",
-   "title": "能的转化与能量守恒（5–6 年级）",
-   "statement": "知道能的多种形式，知道简单机械及其应用，举例说出热传递现象，了解常见的能源。",
+   "level1": "能的转化与能量守恒",
+   "level2": "能的形式、转移与转化",
+   "title": "能的形式、转移与转化（5–6 年级）",
+   "statement": "知道能的多种形式及其相互转化，知道简单机械及其应用，举例说出热传递现象及其影响因素。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2714,7 +3556,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-PS-04.1",
+     "code": "SC-S3-EN-01.1",
      "section": "内容要求",
      "text": "知道动能、声能、光能、热能、电能、磁能等都是能的形式，了解这些能的相互转化现象。",
      "pages": [
@@ -2732,7 +3574,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-04.2",
+     "code": "SC-S3-EN-01.2",
      "section": "内容要求",
      "text": "知道简单机械（杠杆、滑轮、轮轴、斜面）及其在生产生活中的应用。",
      "pages": [
@@ -2748,7 +3590,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-04.3",
+     "code": "SC-S3-EN-01.3",
      "section": "内容要求",
      "text": "举例说出生活中常见的热传递现象，知道热从温度高的物体传向温度低的物体，从物体温度高的部分传向温度低的部分。",
      "pages": [
@@ -2773,7 +3615,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-PS-04.4",
+     "code": "SC-S3-EN-01.4",
      "section": "内容要求",
      "text": "举例说明影响热传递的主要因素，列举它们在日常生产生活中的应用。",
      "pages": [
@@ -2787,9 +3629,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-EN-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "能的转化与能量守恒",
+   "level2": "能源与可持续发展",
+   "title": "能源与可持续发展（5–6 年级）",
+   "statement": "了解太阳能、水能、风能等能源。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-PS-04.5",
+     "code": "SC-S3-EN-02.1",
      "section": "内容要求",
      "text": "了解太阳能、水能、风能、地热能、化石能等能源。",
      "pages": [
@@ -2811,7 +3677,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-LS-01",
+   "code": "SC-S3-LO-02",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -2820,10 +3686,10 @@
     5,
     6
    ],
-   "level1": "生命科学",
-   "level2": "生命系统的构成层次",
-   "title": "生命系统的构成层次（5–6 年级）",
-   "statement": "列举常见的微生物，初步学会使用显微镜观察细胞，说出脑的作用，举例说出栖息地和生物之间吃与被吃的关系。",
+   "level1": "生命系统的构成层次",
+   "level2": "地球上存在动物、植物、微生物等不同类型的生物",
+   "title": "地球上存在动物、植物、微生物等不同类型的生物（5–6 年级）",
+   "statement": "列举生活中常见的微生物及其引起的疾病，根据某些特征对植物进行分类。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2831,7 +3697,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-LS-01.1",
+     "code": "SC-S3-LO-02.1",
      "section": "内容要求",
      "text": "列举生活中常见的微生物（如酵母菌、霉菌、病毒），举例说出感冒、痢疾等疾病是由微生物引起的。",
      "pages": [
@@ -2847,7 +3713,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-LS-01.2",
+     "code": "SC-S3-LO-02.2",
      "section": "内容要求",
      "text": "根据某些特征，对植物进行分类。",
      "pages": [
@@ -2861,9 +3727,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-LO-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "细胞是生物体结构与生命活动的基本单位",
+   "title": "细胞是生物体结构与生命活动的基本单位（5–6 年级）",
+   "statement": "使用显微镜观察细胞，知道细胞是生物体的基本结构单位。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-01.3",
+     "code": "SC-S3-LO-03.1",
      "section": "内容要求",
      "text": "初步学会使用显微镜观察细胞，知道细胞是生物体的基本结构单位。",
      "pages": [
@@ -2879,9 +3769,33 @@
       "SC-D3-SC-017"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-LO-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "人体由多个系统组成",
+   "title": "人体由多个系统组成（5–6 年级）",
+   "statement": "知道脑是认知、情感、意志和行为的生物学基础，说出保护脑健康的主要措施。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-01.4",
+     "code": "SC-S3-LO-05.1",
      "section": "内容要求",
      "text": "说出脑是认知、情感、意志和行为的生物学基础，举例说出保护脑健康的主要措施。",
      "pages": [
@@ -2897,9 +3811,33 @@
       "SC-D3-AR-003"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-LO-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "生态系统由生物与非生物环境共同组成",
+   "title": "生态系统由生物与非生物环境共同组成（5–6 年级）",
+   "statement": "知道栖息地为生物提供生存的基本条件，说出动物和植物之间吃与被吃的链状关系。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-01.5",
+     "code": "SC-S3-LO-06.1",
      "section": "内容要求",
      "text": "举例说出常见的栖息地为生物提供光、空气、水、适宜的温度和食物等基本条件。",
      "pages": [
@@ -2915,7 +3853,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-LS-01.6",
+     "code": "SC-S3-LO-06.2",
      "section": "内容要求",
      "text": "说出常见动物和植物之间吃与被吃的链状关系。",
      "pages": [
@@ -2935,7 +3873,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-LS-02",
+   "code": "SC-S3-HO-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -2944,10 +3882,10 @@
     5,
     6
    ],
-   "level1": "生命科学",
-   "level2": "生物体的稳态与调节",
-   "title": "生物体的稳态与调节（5–6 年级）",
-   "statement": "知道植物利用阳光、空气和水分制造养分，知道动物以其他生物为食，说出人体所需的主要营养物质和人体对环境刺激的反应。",
+   "level1": "生物体的稳态与调节",
+   "level2": "植物能制造和获取养分来维持自身的生存",
+   "title": "植物能制造和获取养分来维持自身的生存（5–6 年级）",
+   "statement": "知道植物可以利用阳光、空气和水分在绿色叶片中制造养分。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2955,7 +3893,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-LS-02.1",
+     "code": "SC-S3-HO-01.1",
      "section": "内容要求",
      "text": "知道植物可以利用阳光、空气和水分在绿色叶片中制造其生存所需的养分。",
      "pages": [
@@ -2971,9 +3909,33 @@
       "SC-D3-SC-021"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-HO-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生物体的稳态与调节",
+   "level2": "人和动物通过获取其他生物的养分来维持生存",
+   "title": "人和动物通过获取其他生物的养分来维持生存（5–6 年级）",
+   "statement": "知道动物以其他生物为食获得能量，说出人体所需的主要营养物质及其消化吸收过程。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-02.2",
+     "code": "SC-S3-HO-02.1",
      "section": "内容要求",
      "text": "知道动物以其他生物为食，动物维持生命需要消耗这些食物而获得能量。",
      "pages": [
@@ -2989,7 +3951,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-LS-02.3",
+     "code": "SC-S3-HO-02.2",
      "section": "内容要求",
      "text": "说出人体生长发育所需的主要营养物质及其消化吸收过程。",
      "pages": [
@@ -3003,9 +3965,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-HO-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生物体的稳态与调节",
+   "level2": "人体通过一定的调节机制保持稳态",
+   "title": "人体通过一定的调节机制保持稳态（5–6 年级）",
+   "statement": "举例说出人体对环境刺激的反应方式，列举保护相关器官的方法。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-02.4",
+     "code": "SC-S3-HO-03.1",
      "section": "内容要求",
      "text": "举例说出人体对某些环境刺激的反应方式和作用，列举保护相关器官的方法。",
      "pages": [
@@ -3027,7 +4013,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-LS-03",
+   "code": "SC-S3-OE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -3036,10 +4022,10 @@
     5,
     6
    ],
-   "level1": "生命科学",
-   "level2": "生物与环境的相互关系",
-   "title": "生物与环境的相互关系（5–6 年级）",
-   "statement": "举例说出动物对环境变化的适应，列举影响健康的因素，举例说出重大传染病和突发公共卫生事件对人类安全的影响。",
+   "level1": "生物与环境的相互关系",
+   "level2": "生物能适应其生存环境",
+   "title": "生物能适应其生存环境（5–6 年级）",
+   "statement": "举例说出动物在环境变化时的行为。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3047,7 +4033,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-LS-03.1",
+     "code": "SC-S3-OE-01.1",
      "section": "内容要求",
      "text": "举例说出动物在气候、食物、空气和水源等环境变化时的行为。",
      "pages": [
@@ -3063,9 +4049,33 @@
       "SC-D3-SC-019"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-OE-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生物与环境的相互关系",
+   "level2": "人的生活习惯影响机体健康",
+   "title": "人的生活习惯影响机体健康（5–6 年级）",
+   "statement": "列举影响健康的因素，养成良好的生活习惯。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-03.2",
+     "code": "SC-S3-OE-03.1",
      "section": "内容要求",
      "text": "列举睡眠、饮食、运动等影响健康的因素，养成良好的生活习惯。",
      "pages": [
@@ -3081,9 +4091,33 @@
       "SC-D3-SC-020"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-OE-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生物与环境的相互关系",
+   "level2": "人体生命安全与生存环境密切相关",
+   "title": "人体生命安全与生存环境密切相关（5–6 年级）",
+   "statement": "知道重大传染病和突发公共卫生事件对人类安全的威胁。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-03.3",
+     "code": "SC-S3-OE-04.1",
      "section": "内容要求",
      "text": "举例说出重大传染病和突发公共卫生事件对人类安全的威胁。",
      "pages": [
@@ -3105,7 +4139,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-LS-04",
+   "code": "SC-S3-RE-03",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -3114,10 +4148,10 @@
     5,
     6
    ],
-   "level1": "生命科学",
-   "level2": "生命的延续与进化",
-   "title": "生命的延续与进化（5–6 年级）",
-   "statement": "认识青春期及其特征，描述和比较动植物子代与亲代的异同，根据化石资料了解生物的进化。",
+   "level1": "生命的延续与进化",
+   "level2": "人的生命是从受精卵开始的",
+   "title": "人的生命是从受精卵开始的（5–6 年级）",
+   "statement": "认识青春期的特征，关注青春期保健。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3125,7 +4159,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-LS-04.1",
+     "code": "SC-S3-RE-03.1",
      "section": "内容要求",
      "text": "认识青春期及其特征，关注青春期保健。",
      "pages": [
@@ -3141,9 +4175,33 @@
       "SC-D3-SC-015"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-RE-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "生物体的遗传信息逐代传递，可发生改变",
+   "title": "生物体的遗传信息逐代传递，可发生改变（5–6 年级）",
+   "statement": "描述和比较动物、植物子代与亲代在形态特征方面的异同。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-04.2",
+     "code": "SC-S3-RE-05.1",
      "section": "内容要求",
      "text": "描述和比较植物子代与亲代在形态特征方面的异同。",
      "pages": [
@@ -3159,7 +4217,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-LS-04.3",
+     "code": "SC-S3-RE-05.2",
      "section": "内容要求",
      "text": "描述和比较动物子代与亲代在形态特征方面的异同。",
      "pages": [
@@ -3173,9 +4231,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-RE-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "生物的遗传变异和环境因素的共同作用导致了生物的进化",
+   "title": "生物的遗传变异和环境因素的共同作用导致了生物的进化（5–6 年级）",
+   "statement": "根据化石资料举例说出已灭绝的生物，比较灭绝生物与当今某些生物的相似之处。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-LS-04.4",
+     "code": "SC-S3-RE-06.1",
      "section": "内容要求",
      "text": "根据化石资料，举例说出已灭绝的生物；描述和比较灭绝生物与当今某些生物的相似之处。",
      "pages": [
@@ -3198,7 +4280,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-ES-01",
+   "code": "SC-S3-EU-02",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -3207,10 +4289,10 @@
     5,
     6
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "宇宙中的地球",
-   "title": "宇宙中的地球（5–6 年级）",
-   "statement": "知道地球的自转和公转，知道月相，比较太阳、地球、月球的相对大小，了解人造卫星、载人航天和探测宇宙的历史。",
+   "level1": "宇宙中的地球",
+   "level2": "地球绕地轴自转",
+   "title": "地球绕地轴自转（5–6 年级）",
+   "statement": "知道地球的自转，理解昼夜交替和天体东升西落等自然现象与地球的自转有关。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3218,7 +4300,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-ES-01.1",
+     "code": "SC-S3-EU-02.1",
      "section": "内容要求",
      "text": "知道地球的自转轴、自转周期和自转方向，理解昼夜交替和天体东升西落等自然现象与地球的自转有关。",
      "pages": [
@@ -3240,9 +4322,33 @@
       "SC-D3-SC-005"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-EU-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "地球围绕太阳公转",
+   "title": "地球围绕太阳公转（5–6 年级）",
+   "statement": "知道地球围绕太阳公转的周期和方向，理解四季的形成，说明不同季节正午影长的变化。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-01.2",
+     "code": "SC-S3-EU-03.1",
      "section": "内容要求",
      "text": "知道地球围绕太阳公转的周期和方向，理解四季的形成与地球的公转有关。",
      "pages": [
@@ -3258,7 +4364,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-ES-01.3",
+     "code": "SC-S3-EU-03.2",
      "section": "内容要求",
      "text": "测量正午时物体的影长，说明不同季节正午影长的变化情况。",
      "pages": [
@@ -3272,9 +4378,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-EU-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "月球是地球的卫星",
+   "title": "月球是地球的卫星（5–6 年级）",
+   "statement": "知道四种月相，说明月相的变化情况。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-01.4",
+     "code": "SC-S3-EU-04.1",
      "section": "内容要求",
      "text": "知道新月、上弦月、满月、下弦月四种月相，说明月相的变化情况。",
      "pages": [
@@ -3290,9 +4420,33 @@
       "SC-D3-SC-006"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-EU-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "地球所处的宇宙环境",
+   "title": "地球所处的宇宙环境（5–6 年级）",
+   "statement": "比较太阳、地球、月球的相对大小，描述太阳系八颗行星的相对位置，识别亮星和星座，学会利用北极星辨认方向。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-01.5",
+     "code": "SC-S3-EU-05.1",
      "section": "内容要求",
      "text": "比较太阳、地球、月球的相对大小，知道太阳是一颗恒星，是太阳系的中心天体，描述太阳系八颗行星在太阳系中的相对位置。",
      "pages": [
@@ -3310,7 +4464,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-ES-01.6",
+     "code": "SC-S3-EU-05.2",
      "section": "内容要求",
      "text": "知道宇宙中有很多恒星，通过观察或借助软件识别织女星、牛郎星等亮星，学会利用北极星辨认方向；知道大熊座、猎户座等星座，了解划分星座的意义。",
      "pages": [
@@ -3325,9 +4479,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-EU-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "太空探索拓展了人类对宇宙的认知",
+   "title": "太空探索拓展了人类对宇宙的认知（5–6 年级）",
+   "statement": "了解人造卫星、载人航天和探测宇宙的历史，关注我国航天事业和深空探测事业的进展。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-01.7",
+     "code": "SC-S3-EU-06.1",
      "section": "内容要求",
      "text": "了解人造卫星和载人航天的历史，知道太空环境对人体健康的影响，关注我国航天事业的进展。",
      "pages": [
@@ -3345,7 +4523,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-ES-01.8",
+     "code": "SC-S3-EU-06.2",
      "section": "内容要求",
      "text": "了解天文观测和利用航天器探测宇宙的历史，关注我国月球和深空探测事业的进展。",
      "pages": [
@@ -3365,7 +4543,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-ES-02",
+   "code": "SC-S3-GS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -3374,10 +4552,10 @@
     5,
     6
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "地球系统",
-   "title": "地球系统（5–6 年级）",
-   "statement": "知道雨、雪、雾等天气现象的成因，知道水在改变地表形态的过程中发挥着重要作用，知道地球内部的结构。",
+   "level1": "地球系统",
+   "level2": "天气和气候",
+   "title": "天气和气候（5–6 年级）",
+   "statement": "知道雨、雪、雾等天气现象的成因。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3385,7 +4563,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-ES-02.1",
+     "code": "SC-S3-GS-01.1",
      "section": "内容要求",
      "text": "知道雨、雪、雾等天气现象的成因。",
      "pages": [
@@ -3401,9 +4579,33 @@
       "SC-D3-SC-002"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-GS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "地球系统",
+   "level2": "水循环",
+   "title": "水循环（5–6 年级）",
+   "statement": "知道水在改变地表形态的过程中发挥着重要作用。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-02.2",
+     "code": "SC-S3-GS-02.1",
      "section": "内容要求",
      "text": "知道水在改变地表形态的过程中发挥着重要作用。",
      "pages": [
@@ -3419,9 +4621,33 @@
       "SC-D3-SC-003"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-GS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "地球系统",
+   "level2": "岩石和土壤",
+   "title": "岩石和土壤（5–6 年级）",
+   "statement": "知道岩石是由矿物组成的，比较不同岩石的颜色、坚硬程度、颗粒粗细等特征。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-02.3",
+     "code": "SC-S3-GS-03.1",
      "section": "内容要求",
      "text": "知道地球表面覆盖着岩石，岩石是由矿物组成的；学会通过观察和使用简单工具，比较不同岩石的颜色、坚硬程度、颗粒粗细等特征。",
      "pages": [
@@ -3438,9 +4664,33 @@
       "SC-D3-PR-001"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-GS-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "地球系统",
+   "level2": "地球内部圈层和地壳运动",
+   "title": "地球内部圈层和地壳运动（5–6 年级）",
+   "statement": "知道地球内部的圈层和地壳的构成，了解化石的形成，知道火山喷发和地震是地球内部能量集中释放产生的自然现象。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-02.4",
+     "code": "SC-S3-GS-04.1",
      "section": "内容要求",
      "text": "知道地球内部分为地壳、地幔和地核，地壳主要由岩浆岩、沉积岩和变质岩构成，了解化石的形成及科学价值；知道火山喷发和地震是地球内部能量集中释放产生的自然现象。",
      "pages": [
@@ -3469,7 +4719,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-ES-03",
+   "code": "SC-S3-HE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -3478,10 +4728,10 @@
     5,
     6
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "人类活动与环境",
-   "title": "人类活动与环境（5–6 年级）",
-   "statement": "知道海洋和其他资源对人类的作用，知道资源可分为可再生资源和不可再生资源，正确认识经济发展和生态环境保护的关系。",
+   "level1": "人类活动与环境",
+   "level2": "自然资源",
+   "title": "自然资源（5–6 年级）",
+   "statement": "知道海洋为人类生存提供的资源，知道可再生资源和不可再生资源，树立循环利用资源的意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3489,7 +4739,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-ES-03.1",
+     "code": "SC-S3-HE-01.1",
      "section": "内容要求",
      "text": "知道海洋为人类生存提供了能源、生物资源、矿产资源等，树立海洋国土意识。",
      "pages": [
@@ -3505,7 +4755,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-ES-03.2",
+     "code": "SC-S3-HE-01.2",
      "section": "内容要求",
      "text": "知道资源可分为可再生资源和不可再生资源；以垃圾分类为例，通过践行垃圾减量与分类回收，树立循环利用资源的意识。",
      "pages": [
@@ -3526,9 +4776,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-HE-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "人类活动与环境",
+   "level2": "自然灾害",
+   "title": "自然灾害（5–6 年级）",
+   "statement": "知道台风、洪涝、干旱等灾害及其影响，树立自我保护和防灾减灾的意识。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-03.3",
+     "code": "SC-S3-HE-02.1",
      "section": "内容要求",
      "text": "结合实例，知道台风、洪涝、干旱、沙尘暴、泥石流等灾害及其影响，树立自我保护和防灾减灾的意识。",
      "pages": [
@@ -3544,9 +4818,33 @@
       "SC-D3-AR-001"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-HE-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "人类活动与环境",
+   "level2": "人类活动对环境的影响",
+   "title": "人类活动对环境的影响（5–6 年级）",
+   "statement": "说明人类不合理的开发活动对环境的影响，参与保护环境的行动，认识到保护生物多样性的重要性。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-ES-03.4",
+     "code": "SC-S3-HE-03.1",
      "section": "内容要求",
      "text": "正确认识经济发展和生态环境保护的关系，结合实例，说明人类不合理的开发活动对环境的影响，提出保护环境的建议，参与保护环境的行动。",
      "pages": [
@@ -3564,7 +4862,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-ES-03.5",
+     "code": "SC-S3-HE-03.2",
      "section": "内容要求",
      "text": "关注野生动物和濒危植物的保护，拒绝濒危动植物及其产品贸易，认识到保护生物多样性的重要性。",
      "pages": [
@@ -3584,7 +4882,7 @@
    "examples": []
   },
   {
-   "code": "SC-S3-TE-01",
+   "code": "SC-S3-TS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -3593,10 +4891,10 @@
     5,
     6
    ],
-   "level1": "技术与工程",
-   "level2": "技术、工程与社会",
-   "title": "技术、工程与社会（5–6 年级）",
-   "statement": "知道技术包括方法、程序和产品等，知道工程以科学和技术为基础，知道技术对提高生产效率或工作效率的影响。",
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造",
+   "title": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造（5–6 年级）",
+   "statement": "知道技术包括方法、程序和产品，知道发明的常用方法，知道工程以科学和技术为基础，知道中国主要的大科学工程。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3604,7 +4902,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-TE-01.1",
+     "code": "SC-S3-TS-01.1",
      "section": "内容要求",
      "text": "知道技术包括方法、程序和产品等；知道发明的常用方法，举例说出一些典型的发明，知道发明会用到一定的科学原理，很多发明可以在自然界找到原型。",
      "pages": [
@@ -3640,7 +4938,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-TE-01.2",
+     "code": "SC-S3-TS-01.2",
      "section": "内容要求",
      "text": "知道工程以科学和技术为基础，知道工程通常由多个系统组成；知道中国主要的大科学工程。",
      "pages": [
@@ -3672,9 +4970,49 @@
      },
      "legacy_codes": [],
      "examples": []
+    }
+   ],
+   "guidance": [],
+   "examples": [
+    {
+     "text": "能合作制定探究计划，收集并分析数据，用图表或模型呈现结论。",
+     "from": "SC-D3-AR-006",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
     },
     {
-     "code": "SC-S3-TE-01.3",
+     "text": "能提出更具体的问题，识别变量并尝试用对照方法验证猜想。",
+     "from": "SC-D3-TH-004",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    },
+    {
+     "text": "能基于证据评价不同解释，面对有说服力的证据时修正观点。",
+     "from": "SC-D3-TH-005",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    }
+   ]
+  },
+  {
+   "code": "SC-S3-TS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程改变了人们的生产和生活",
+   "title": "技术与工程改变了人们的生产和生活（5–6 年级）",
+   "statement": "知道应用适当技术可以提高生产效率或工作效率，设计并制作可以提高效率的作品。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S3-TS-02.1",
      "section": "内容要求",
      "text": "知道技术对提高生产效率或工作效率的影响，举例说明应用适当技术可以提高生产效率或工作效率，应用所学科学原理设计并制作出可以提高效率的作品。",
      "pages": [
@@ -3690,11 +5028,41 @@
       "SC-D3-PR-005"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": [
     {
-     "code": "SC-S3-TE-01.4",
+     "text": "能制作并测试模型或工程作品，根据测试结果迭代改进。",
+     "from": "SC-D3-PR-007",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    }
+   ]
+  },
+  {
+   "code": "SC-S3-TS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "技术、工程与社会",
+   "level2": "科学、技术、工程相互影响与促进",
+   "title": "科学、技术、工程相互影响与促进（5–6 年级）",
+   "statement": "初步认识技术与工程对科学发展的促进作用，举例说明科学发现可以促进新技术发明。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S3-TS-03.1",
      "section": "内容要求",
-     "text": "用仪器设备进行观察并进行记录；举例说明科学发现可以促进新技术发明（如激光的发明）。",
+     "text": "初步认识技术与工程对科学发展的促进作用，应用仪器设备进行观察并进行记录；举例说明科学发现可以促进新技术发明（如激光的发明）。",
      "pages": [
       95
      ],
@@ -3727,11 +5095,6 @@
    "guidance": [],
    "examples": [
     {
-     "text": "能合作制定探究计划，收集并分析数据，用图表或模型呈现结论。",
-     "from": "SC-D3-AR-006",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
      "text": "关注科技与工程对社会和环境的影响，做出负责任的选择与行动。",
      "from": "SC-D3-AR-007",
      "note": "意思合理，原文对不上；改写为对应内容要求的原句"
@@ -3740,26 +5103,11 @@
      "text": "坚持诚实记录与尊重证据，乐于倾听不同观点并进行反思。",
      "from": "SC-D3-AR-008",
      "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "能制作并测试模型或工程作品，根据测试结果迭代改进。",
-     "from": "SC-D3-PR-007",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "能提出更具体的问题，识别变量并尝试用对照方法验证猜想。",
-     "from": "SC-D3-TH-004",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "能基于证据评价不同解释，面对有说服力的证据时修正观点。",
-     "from": "SC-D3-TH-005",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
     }
    ]
   },
   {
-   "code": "SC-S3-TE-02",
+   "code": "SC-S3-ED-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "5-6",
@@ -3768,10 +5116,10 @@
     5,
     6
    ],
-   "level1": "技术与工程",
-   "level2": "工程设计与物化",
-   "title": "工程设计与物化（5–6 年级）",
-   "statement": "定义简单工程问题，用多种方式表达设计方案，基于论证选择方案，利用工具制作简单的实物模型。",
+   "level1": "工程设计与物化",
+   "level2": "工程需要定义和界定",
+   "title": "工程需要定义和界定（5–6 年级）",
+   "statement": "定义简单工程问题及其限制条件，提出验收标准。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3779,7 +5127,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S3-TE-02.1",
+     "code": "SC-S3-ED-01.1",
      "section": "内容要求",
      "text": "定义简单工程问题，包括材料、时间或成本等限制条件，提出验收标准。",
      "pages": [
@@ -3795,9 +5143,33 @@
       "SC-D3-SC-008"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-ED-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程的关键是设计",
+   "title": "工程的关键是设计（5–6 年级）",
+   "statement": "用多种方式阐明自己的创意，基于论证认同或质疑某些设计方案，初步判断其可行性和合理性。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-TE-02.2",
+     "code": "SC-S3-ED-02.1",
      "section": "内容要求",
      "text": "利用示意图、影像、文字或实物等多种方式，阐明自己的创意，初步认识设计方案中各影响因素间的关系。",
      "pages": [
@@ -3815,7 +5187,7 @@
      "examples": []
     },
     {
-     "code": "SC-S3-TE-02.3",
+     "code": "SC-S3-ED-02.2",
      "section": "内容要求",
      "text": "基于有说服力的论证，认同或质疑某些设计方案，并初步判断其可行性和合理性。",
      "pages": [
@@ -3829,9 +5201,33 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S3-ED-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "5-6",
+   "stage_code": "S3",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程是设计方案物化的结果",
+   "title": "工程是设计方案物化的结果（5–6 年级）",
+   "statement": "利用工具制作简单的实物模型，根据实际反馈结果进行改进并展示。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S3-TE-02.4",
+     "code": "SC-S3-ED-03.1",
      "section": "内容要求",
      "text": "利用工具制作简单的实物模型，根据实际反馈结果进行改进并展示。",
      "pages": [
@@ -3853,7 +5249,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-PS-01",
+   "code": "SC-S4-MS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -3863,10 +5259,10 @@
     8,
     9
    ],
-   "level1": "物质科学",
-   "level2": "物质的结构与性质",
-   "title": "物质的结构与性质（7–9 年级）",
-   "statement": "知道物质的物理性质和化学性质，认识空气、水、金属、酸、碱、盐和有机物等常见物质，知道物质由元素组成、由分子、原子、离子等微观粒子构成。",
+   "level1": "物质的结构与性质",
+   "level2": "物质具有一定的特性与功能",
+   "title": "物质具有一定的特性与功能（7–9 年级）",
+   "statement": "知道物质的物理性质和化学性质及外界条件对物质性质的影响，会测量质量和密度。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3874,7 +5270,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-PS-01.1",
+     "code": "SC-S4-MS-01.1",
      "section": "内容要求",
      "text": "知道不同物质具有不同的物理性质和化学性质，如硬度、弹性、磁性、导热性、导电性、溶解性、酸碱性等。",
      "pages": [
@@ -3896,7 +5292,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.2",
+     "code": "SC-S4-MS-01.2",
      "section": "内容要求",
      "text": "知道质量的定义，学会用天平测量质量；理解密度所反映的物质属性，会测量固体和液体的密度。",
      "pages": [
@@ -3919,7 +5315,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.3",
+     "code": "SC-S4-MS-01.3",
      "section": "内容要求",
      "text": "知道外界条件（如温度、压力等）能影响物质的性质。",
      "pages": [
@@ -3939,9 +5335,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "空气与水是重要的物质",
+   "title": "空气与水是重要的物质（7–9 年级）",
+   "statement": "认识空气的主要成分及氧气、二氧化碳的主要性质和实验室制法，描述自然界中氧、碳及氮的循环，了解水的组成、主要性质和净化水的常用方法。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-01.4",
+     "code": "SC-S4-MS-02.1",
      "section": "内容要求",
      "text": "知道空气主要成分的体积分数，认识空气对人类的重要作用。",
      "pages": [
@@ -3963,7 +5384,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.5",
+     "code": "SC-S4-MS-02.2",
      "section": "内容要求",
      "text": "认识氧气、二氧化碳的主要性质，学会氧气和二氧化碳的实验室制法。",
      "pages": [
@@ -3985,7 +5406,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.6",
+     "code": "SC-S4-MS-02.3",
      "section": "内容要求",
      "text": "描述自然界中氧、碳及氮的循环，了解臭氧层破坏、温室效应加剧等环境问题及对人类的影响。",
      "pages": [
@@ -4007,7 +5428,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.7",
+     "code": "SC-S4-MS-02.4",
      "section": "内容要求",
      "text": "了解水的组成和主要性质，举例说明水对生命体和经济发展的影响。",
      "pages": [
@@ -4029,7 +5450,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.8",
+     "code": "SC-S4-MS-02.5",
      "section": "内容要求",
      "text": "了解净化水的常用方法（如吸附、沉淀、过滤和蒸馏等）。",
      "pages": [
@@ -4049,9 +5470,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "金属及合金是重要的材料",
+   "title": "金属及合金是重要的材料（7–9 年级）",
+   "statement": "了解金属的主要性质和用途，知道金属活动性顺序和防止金属锈蚀的方法，了解合金的性能及金属冶炼、金属回收再利用的意义。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-01.9",
+     "code": "SC-S4-MS-03.1",
      "section": "内容要求",
      "text": "了解金属的主要物理性质及用途，辨析金属和非金属。",
      "pages": [
@@ -4093,7 +5539,7 @@
      ]
     },
     {
-     "code": "SC-S4-PS-01.10",
+     "code": "SC-S4-MS-03.2",
      "section": "内容要求",
      "text": "认识常见金属的主要化学性质，知道金属活动性顺序。",
      "pages": [
@@ -4115,7 +5561,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.11",
+     "code": "SC-S4-MS-03.3",
      "section": "内容要求",
      "text": "列举金属锈蚀的条件和防止金属锈蚀的常用方法。",
      "pages": [
@@ -4147,7 +5593,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.12",
+     "code": "SC-S4-MS-03.4",
      "section": "内容要求",
      "text": "知道在一种金属中加入其他金属或非金属形成合金，可以改善金属材料的性能；了解新型金属材料的发展与应用。",
      "pages": [
@@ -4180,7 +5626,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.13",
+     "code": "SC-S4-MS-03.5",
      "section": "内容要求",
      "text": "举例说明金属冶炼技术的发展对社会进步的作用。",
      "pages": [
@@ -4202,7 +5648,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.14",
+     "code": "SC-S4-MS-03.6",
      "section": "内容要求",
      "text": "了解废弃金属对环境的影响，以及金属回收再利用的意义。",
      "pages": [
@@ -4222,9 +5668,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MS-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "常见的化合物",
+   "title": "常见的化合物（7–9 年级）",
+   "statement": "认识酸和碱的主要性质及用途，了解某些常见的盐和生活中一些重要的有机物，初步学会检验溶液的酸碱性。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-01.15",
+     "code": "SC-S4-MS-04.1",
      "section": "内容要求",
      "text": "认识酸和碱的主要性质，举例说明酸和碱在日常生活中的用途及其对人类的影响；知道酸、碱使用的注意事项。",
      "pages": [
@@ -4251,7 +5722,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.16",
+     "code": "SC-S4-MS-04.2",
      "section": "内容要求",
      "text": "了解某些常见的盐（如氯化钠、纯碱、小苏打、碳酸钙等）的性质及其在日常生活中的用途。",
      "pages": [
@@ -4273,7 +5744,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.17",
+     "code": "SC-S4-MS-04.3",
      "section": "内容要求",
      "text": "初步学会用酸碱指示剂和pH试纸检验溶液的酸碱性。",
      "pages": [
@@ -4315,7 +5786,7 @@
      ]
     },
     {
-     "code": "SC-S4-PS-01.18",
+     "code": "SC-S4-MS-04.4",
      "section": "内容要求",
      "text": "了解生活中一些重要的有机物（如淀粉、脂肪、蛋白质、天然气、石油、煤、塑料、橡胶、纤维等），知道它们对生命活动的意义，以及对经济生活和环境的影响。",
      "pages": [
@@ -4344,9 +5815,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MS-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "物质由元素组成",
+   "title": "物质由元素组成（7–9 年级）",
+   "statement": "知道元素的含义和简单分类，认识常见的元素和元素符号，了解元素周期表，能用化学式表示常见物质的组成。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-01.19",
+     "code": "SC-S4-MS-05.1",
      "section": "内容要求",
      "text": "知道元素的含义，理解已知的绝大多数物质由元素组成；认识常见的元素和元素符号（H、C、N、O、Na、Al、Si、P、S、Cl、K、Ca、Fe、Cu、Ag、I等）。",
      "pages": [
@@ -4387,7 +5883,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.20",
+     "code": "SC-S4-MS-05.2",
      "section": "内容要求",
      "text": "知道元素的简单分类，了解元素周期表的编制过程；了解金属元素和非金属元素在元素周期表中的分布特点。",
      "pages": [
@@ -4424,7 +5920,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.21",
+     "code": "SC-S4-MS-05.3",
      "section": "内容要求",
      "text": "知道一些常见元素的化合价，能用化学式表示常见物质的组成。",
      "pages": [
@@ -4444,9 +5940,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MS-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "物质由微观粒子构成",
+   "title": "物质由微观粒子构成（7–9 年级）",
+   "statement": "知道物质由分子、原子、离子等微观粒子构成，知道原子的构成和相对原子质量的含义，能根据化学式计算物质的相对分子质量。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-01.22",
+     "code": "SC-S4-MS-06.1",
      "section": "内容要求",
      "text": "知道已知的绝大多数物质是由分子、原子、离子等微观粒子构成的，认识这些微观粒子的基本特征。",
      "pages": [
@@ -4468,7 +5989,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.23",
+     "code": "SC-S4-MS-06.2",
      "section": "内容要求",
      "text": "知道原子由原子核和核外电子构成，原子可以结合成分子，同一元素的原子和离子可以相互转化。",
      "pages": [
@@ -4496,7 +6017,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.24",
+     "code": "SC-S4-MS-06.3",
      "section": "内容要求",
      "text": "了解核外电子对化学反应的作用。",
      "pages": [
@@ -4518,7 +6039,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.25",
+     "code": "SC-S4-MS-06.4",
      "section": "内容要求",
      "text": "知道相对原子质量与相对分子质量的含义，学会查阅相对原子质量，能根据化学式计算物质的相对分子质量和物质的组成。",
      "pages": [
@@ -4546,7 +6067,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.26",
+     "code": "SC-S4-MS-06.5",
      "section": "内容要求",
      "text": "了解科学家对原子结构的探索过程，关注人类探索微观世界的新进展。",
      "pages": [
@@ -4566,9 +6087,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MS-07",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的结构与性质",
+   "level2": "常见物质的分类",
+   "title": "常见物质的分类（7–9 年级）",
+   "statement": "区别纯净物和混合物、单质和化合物、有机化合物和无机化合物，能对常见物质进行分类，初步学会混合物的分离方法。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-01.27",
+     "code": "SC-S4-MS-07.1",
      "section": "内容要求",
      "text": "区别纯净物和混合物、单质和化合物、有机化合物和无机化合物，知道无机化合物可以分为氧化物、酸、碱、盐等。",
      "pages": [
@@ -4590,7 +6136,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.28",
+     "code": "SC-S4-MS-07.2",
      "section": "内容要求",
      "text": "初步学会混合物的分离方法（如过滤、蒸发、结晶等）。",
      "pages": [
@@ -4622,7 +6168,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.29",
+     "code": "SC-S4-MS-07.3",
      "section": "内容要求",
      "text": "能根据物质的组成和性质对常见物质进行分类，认识同类物质通常具有相似的性质。",
      "pages": [
@@ -4654,7 +6200,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-01.30",
+     "code": "SC-S4-MS-07.4",
      "section": "内容要求",
      "text": "知道金属、金属氧化物、碱之间的转化，知道非金属、非金属氧化物、酸之间的转化。",
      "pages": [
@@ -4686,7 +6232,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-PS-02",
+   "code": "SC-S4-MC-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -4696,10 +6242,10 @@
     8,
     9
    ],
-   "level1": "物质科学",
-   "level2": "物质的变化与化学反应",
-   "title": "物质的变化与化学反应（7–9 年级）",
-   "statement": "理解物质的三态变化和溶解现象，了解物理变化和化学变化，理解化学变化的本质，认识质量守恒定律，知道化学反应可以用化学方程式表示。",
+   "level1": "物质的变化与化学反应",
+   "level2": "物质的三态变化",
+   "title": "物质的三态变化（7–9 年级）",
+   "statement": "理解物质的三态及其变化的特点，知道物态变化伴随着吸热和放热，用物质粒子模型解释物质的三态变化。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -4707,7 +6253,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-PS-02.1",
+     "code": "SC-S4-MC-01.1",
      "section": "内容要求",
      "text": "理解物质的三态及其变化的特点，并能用图像描述这些特点，如水的沸腾、晶体的熔化和凝固；知道物态变化伴随着吸热和放热，并能将其应用于解释生活中常见的现象。",
      "pages": [
@@ -4730,7 +6276,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.2",
+     "code": "SC-S4-MC-01.2",
      "section": "内容要求",
      "text": "用物质粒子模型简要解释物质的三态变化，了解建立模型的思想方法。",
      "pages": [
@@ -4750,9 +6296,50 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
+    }
+   ],
+   "guidance": [],
+   "examples": [
+    {
+     "text": "能用物质粒子模型简要解释三态变化和生活中的相关现象；理解物质固态、液态、气态及其变化特点；能知道物态变化伴随吸热和放热。",
+     "from": "SC-H4G7-SC-002",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
     },
     {
-     "code": "SC-S4-PS-02.3",
+     "text": "能用物质粒子模型简要解释三态变化和生活中的相关现象；理解物质固态、液态、气态及其变化特点；能用图像描述水的沸腾、晶体熔化和凝固等变化。",
+     "from": "SC-H4G8-SC-001",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    },
+    {
+     "text": "能用物质粒子模型简要解释三态变化和生活中的相关现象；能用图像描述水的沸腾、晶体熔化和凝固等变化；理解物质固态、液态、气态及其变化特点。",
+     "from": "SC-H4G9-SC-001",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    }
+   ]
+  },
+  {
+   "code": "SC-S4-MC-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的变化与化学反应",
+   "level2": "物质的溶解和溶液",
+   "title": "物质的溶解和溶液（7–9 年级）",
+   "statement": "了解物质溶解与结晶现象和溶液的组成及特征，知道溶解度和溶质质量分数的含义，初步学会配制一定溶质质量分数的溶液。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S4-MC-02.1",
      "section": "内容要求",
      "text": "了解物质溶解与结晶现象，知道溶液的组成及特征，了解溶液在生产生活中的应用。",
      "pages": [
@@ -4774,7 +6361,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.4",
+     "code": "SC-S4-MC-02.2",
      "section": "内容要求",
      "text": "区别饱和溶液和不饱和溶液，知道溶解度的含义。",
      "pages": [
@@ -4796,7 +6383,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.5",
+     "code": "SC-S4-MC-02.3",
      "section": "内容要求",
      "text": "区别悬浊液、溶液和乳浊液，了解水及其他常见的溶剂。",
      "pages": [
@@ -4824,7 +6411,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.6",
+     "code": "SC-S4-MC-02.4",
      "section": "内容要求",
      "text": "知道溶质质量分数的含义，能进行简单计算，初步学会配制一定溶质质量分数的溶液。",
      "pages": [
@@ -4844,9 +6431,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MC-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的变化与化学反应",
+   "level2": "物质变化的特征",
+   "title": "物质变化的特征（7–9 年级）",
+   "statement": "了解物理变化和化学变化，认识化学反应需要一定的条件，理解化学变化的本质，了解氧化反应及燃烧，知道化合、分解、置换和复分解反应的特点。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-02.7",
+     "code": "SC-S4-MC-03.1",
      "section": "内容要求",
      "text": "了解物质变化存在物理变化和化学变化，描述化学变化是产生新物质的过程，并存在能的转化；化学变化还会伴随沉淀、产生气体、颜色变化、发光、吸热或放热等现象。",
      "pages": [
@@ -4869,7 +6481,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.8",
+     "code": "SC-S4-MC-03.2",
      "section": "内容要求",
      "text": "认识化学反应需要一定的条件，如燃烧的条件、催化剂的重要作用等。",
      "pages": [
@@ -4891,7 +6503,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.9",
+     "code": "SC-S4-MC-03.3",
      "section": "内容要求",
      "text": "理解化学变化的本质是原子的重新组合，原子的种类和数量不变；化学变化前后，分子的种类发生改变。",
      "pages": [
@@ -4914,7 +6526,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.10",
+     "code": "SC-S4-MC-03.4",
      "section": "内容要求",
      "text": "了解氧化反应及燃烧，知道剧烈氧化和缓慢氧化的过程；具有安全意识，了解火灾自救的一般方法。",
      "pages": [
@@ -4955,7 +6567,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.11",
+     "code": "SC-S4-MC-03.5",
      "section": "内容要求",
      "text": "知道常见的化合反应、分解反应、置换反应和复分解反应的特点。",
      "pages": [
@@ -4993,9 +6605,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MC-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的变化与化学反应",
+   "level2": "化学反应遵守质量守恒定律",
+   "title": "化学反应遵守质量守恒定律（7–9 年级）",
+   "statement": "认识质量守恒定律及其微观本质，知道化学反应可以用化学方程式表示，能根据化学方程式进行简单的计算。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-02.12",
+     "code": "SC-S4-MC-04.1",
      "section": "内容要求",
      "text": "认识质量守恒定律，并用它解释常见的现象；了解质量守恒定律的微观本质。",
      "pages": [
@@ -5036,7 +6673,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-02.13",
+     "code": "SC-S4-MC-04.2",
      "section": "内容要求",
      "text": "知道化学反应可以用化学方程式表示，了解化学方程式表示的意义及书写规则，能根据化学方程式进行简单的计算。",
      "pages": [
@@ -5054,31 +6691,17 @@
       9
      ],
      "grade_basis": null,
-     "legacy_codes": [],
+     "legacy_codes": [
+      "SC-H4G9-SC-012"
+     ],
      "examples": []
     }
    ],
    "guidance": [],
-   "examples": [
-    {
-     "text": "能用物质粒子模型简要解释三态变化和生活中的相关现象；理解物质固态、液态、气态及其变化特点；能知道物态变化伴随吸热和放热。",
-     "from": "SC-H4G7-SC-002",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "能用物质粒子模型简要解释三态变化和生活中的相关现象；理解物质固态、液态、气态及其变化特点；能用图像描述水的沸腾、晶体熔化和凝固等变化。",
-     "from": "SC-H4G8-SC-001",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "能用物质粒子模型简要解释三态变化和生活中的相关现象；能用图像描述水的沸腾、晶体熔化和凝固等变化；理解物质固态、液态、气态及其变化特点。",
-     "from": "SC-H4G9-SC-001",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    }
-   ]
+   "examples": []
   },
   {
-   "code": "SC-S4-PS-03",
+   "code": "SC-S4-MI-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -5088,10 +6711,10 @@
     8,
     9
    ],
-   "level1": "物质科学",
-   "level2": "物质的运动与相互作用",
-   "title": "物质的运动与相互作用（7–9 年级）",
-   "statement": "了解运动和力、压强和浮力，知道电路的基本组成，探究电流与电压、电阻的关系，认识电磁现象，了解光和声的传播规律及电磁波。",
+   "level1": "物质的运动与相互作用",
+   "level2": "力是改变物体运动状态的原因",
+   "title": "力是改变物体运动状态的原因（7–9 年级）",
+   "statement": "能用速度描述物体的运动，认识常见的力、牛顿第一定律和二力平衡的条件，理解压强的含义，认识大气压强、液体压强、阿基米德原理和浮沉条件。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -5099,7 +6722,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-PS-03.1",
+     "code": "SC-S4-MI-01.1",
      "section": "内容要求",
      "text": "知道对物体运动的描述与所选的参照物有关。",
      "pages": [
@@ -5121,7 +6744,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.2",
+     "code": "SC-S4-MI-01.2",
      "section": "内容要求",
      "text": "了解速度的定义和单位，能用速度描述物体的运动，能用速度公式进行简单计算。",
      "pages": [
@@ -5143,7 +6766,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.3",
+     "code": "SC-S4-MI-01.3",
      "section": "内容要求",
      "text": "列举生活中常见的力（如重力、摩擦力、弹力），并能说明其意义。",
      "pages": [
@@ -5165,7 +6788,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.4",
+     "code": "SC-S4-MI-01.4",
      "section": "内容要求",
      "text": "会测量力的大小，并用力的图示来表示力的三要素。",
      "pages": [
@@ -5187,7 +6810,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.5",
+     "code": "SC-S4-MI-01.5",
      "section": "内容要求",
      "text": "描述牛顿第一定律，能用惯性解释有关的常见现象。",
      "pages": [
@@ -5209,7 +6832,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.6",
+     "code": "SC-S4-MI-01.6",
      "section": "内容要求",
      "text": "举例说明二力平衡的条件，以及力是物体运动状态变化的原因。",
      "pages": [
@@ -5231,7 +6854,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.7",
+     "code": "SC-S4-MI-01.7",
      "section": "内容要求",
      "text": "理解压强的含义，能说出日常生活中增大和减小压强的方法。",
      "pages": [
@@ -5253,7 +6876,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.8",
+     "code": "SC-S4-MI-01.8",
      "section": "内容要求",
      "text": "通过实验认识大气压强，知道大气压强的变化及其对生活的影响。",
      "pages": [
@@ -5275,7 +6898,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.9",
+     "code": "SC-S4-MI-01.9",
      "section": "内容要求",
      "text": "知道液体内部存在压强，了解影响液体压强大小的因素。",
      "pages": [
@@ -5297,7 +6920,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.10",
+     "code": "SC-S4-MI-01.10",
      "section": "内容要求",
      "text": "通过实验认识阿基米德原理和浮沉条件，并解释生产生活中的有关现象。",
      "pages": [
@@ -5319,7 +6942,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.11",
+     "code": "SC-S4-MI-01.11",
      "section": "内容要求",
      "text": "了解流体压强与流速的定性关系，并简单解释有关的现象。",
      "pages": [
@@ -5339,9 +6962,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MI-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的运动与相互作用",
+   "level2": "电磁相互作用",
+   "title": "电磁相互作用（7–9 年级）",
+   "statement": "了解电荷之间的相互作用，会连接简单的串联和并联电路并测量电流和电压，理解欧姆定律，认识通电导线周围的磁场、通电导体在磁场中的受力和产生感应电流的条件。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-03.12",
+     "code": "SC-S4-MI-02.1",
      "section": "内容要求",
      "text": "知道摩擦起电现象，了解电荷之间的相互作用。",
      "pages": [
@@ -5383,7 +7031,7 @@
      ]
     },
     {
-     "code": "SC-S4-PS-03.13",
+     "code": "SC-S4-MI-02.2",
      "section": "内容要求",
      "text": "知道电路的基本组成，会画电路图。",
      "pages": [
@@ -5405,7 +7053,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.14",
+     "code": "SC-S4-MI-02.3",
      "section": "内容要求",
      "text": "会连接简单的串联和并联电路，会使用电流表、电压表测量电流和电压，知道串、并联电路的电流和电压特点。",
      "pages": [
@@ -5429,7 +7077,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.15",
+     "code": "SC-S4-MI-02.4",
      "section": "内容要求",
      "text": "通过实验了解决定电阻大小的因素，会用滑动变阻器改变电阻。",
      "pages": [
@@ -5451,7 +7099,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.16",
+     "code": "SC-S4-MI-02.5",
      "section": "内容要求",
      "text": "通过实验探究电流与电压、电阻的关系，理解欧姆定律，并解决简单的电学问题。",
      "pages": [
@@ -5479,7 +7127,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.17",
+     "code": "SC-S4-MI-02.6",
      "section": "内容要求",
      "text": "知道磁体周围存在磁场并能说出证据。",
      "pages": [
@@ -5501,7 +7149,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.18",
+     "code": "SC-S4-MI-02.7",
      "section": "内容要求",
      "text": "通过实验认识通电导线周围存在磁场，探究通电螺线管周围磁场强弱的影响因素。",
      "pages": [
@@ -5523,7 +7171,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.19",
+     "code": "SC-S4-MI-02.8",
      "section": "内容要求",
      "text": "通过实验认识通电导体在磁场中的受力方向与磁场方向、电流方向有关。",
      "pages": [
@@ -5545,7 +7193,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.20",
+     "code": "SC-S4-MI-02.9",
      "section": "内容要求",
      "text": "通过实验了解导体在磁场中运动时产生感应电流的条件。",
      "pages": [
@@ -5576,7 +7224,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.21",
+     "code": "SC-S4-MI-02.10",
      "section": "内容要求",
      "text": "了解半导体和超导体及其应用对科学、技术发展的作用。",
      "pages": [
@@ -5596,9 +7244,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-MI-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "物质的运动与相互作用",
+   "level2": "声音与光的传播",
+   "title": "声音与光的传播（7–9 年级）",
+   "statement": "了解波在信息传播中的作用，了解光的直线传播、反射、折射、凸透镜成像和白光的组成，知道电磁波，知道声音产生和传播的条件及响度、音调与声源振动的关系。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-PS-03.22",
+     "code": "SC-S4-MI-03.1",
      "section": "内容要求",
      "text": "了解波的简单知识及其在信息传播中的作用。",
      "pages": [
@@ -5620,7 +7293,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.23",
+     "code": "SC-S4-MI-03.2",
      "section": "内容要求",
      "text": "知道光的直线传播，了解相关现象（如针孔成像等）。",
      "pages": [
@@ -5648,7 +7321,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.24",
+     "code": "SC-S4-MI-03.3",
      "section": "内容要求",
      "text": "通过实验了解光的反射定律、折射现象及其特点，知道平面镜成像的特点。",
      "pages": [
@@ -5670,7 +7343,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.25",
+     "code": "SC-S4-MI-03.4",
      "section": "内容要求",
      "text": "通过实验了解凸透镜成像特点，能解释相关问题，如近视眼、远视眼的成因，形成保护视力和用眼卫生的意识。",
      "pages": [
@@ -5700,7 +7373,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.26",
+     "code": "SC-S4-MI-03.5",
      "section": "内容要求",
      "text": "通过实验了解白光的组成和不同色光混合的现象。",
      "pages": [
@@ -5722,7 +7395,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.27",
+     "code": "SC-S4-MI-03.6",
      "section": "内容要求",
      "text": "知道无线电波、微波、红外线、可见光、紫外线、X射线都是电磁波。",
      "pages": [
@@ -5754,7 +7427,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.28",
+     "code": "SC-S4-MI-03.7",
      "section": "内容要求",
      "text": "知道声音产生和传播的条件，了解人耳是怎样听到声音的。",
      "pages": [
@@ -5786,7 +7459,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-03.29",
+     "code": "SC-S4-MI-03.8",
      "section": "内容要求",
      "text": "知道响度、音调与声源振动的关系，知道防治噪声的方法。",
      "pages": [
@@ -5818,7 +7491,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-PS-04",
+   "code": "SC-S4-EN-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -5828,10 +7501,10 @@
     8,
     9
    ],
-   "level1": "物质科学",
-   "level2": "能的转化与能量守恒",
-   "title": "能的转化与能量守恒（7–9 年级）",
-   "statement": "了解能的多种形式，理解功、功率、简单机械、内能和电能，认识能的转化的普遍性和方向性，了解能源状况和新能源的开发利用。",
+   "level1": "能的转化与能量守恒",
+   "level2": "能的形式、转移与转化",
+   "title": "能的形式、转移与转化（7–9 年级）",
+   "statement": "了解能的多种形式，认识机械能、内能和电能的转化与利用，知道核能及其应用，知道能的转化与转移有一定的方向性，知道能量守恒定律。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -5839,7 +7512,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-PS-04.1",
+     "code": "SC-S4-EN-01.1",
      "section": "内容要求",
      "text": "结合实例了解能的多种形式（机械能、内能、电磁能、化学能、核能等）。",
      "pages": [
@@ -5861,7 +7534,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.2",
+     "code": "SC-S4-EN-01.2",
      "section": "内容要求",
      "text": "了解动能和势能的影响因素；知道动能和势能可以相互转化，以及机械能守恒的含义。",
      "pages": [
@@ -5884,7 +7557,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.3",
+     "code": "SC-S4-EN-01.3",
      "section": "内容要求",
      "text": "用实例说明功和功率的概念与意义，能区别机械功率和机械效率。",
      "pages": [
@@ -5912,7 +7585,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.4",
+     "code": "SC-S4-EN-01.4",
      "section": "内容要求",
      "text": "知道常见的简单机械（杠杆、滑轮、轮轴、斜面等）的特点，并用它们解释一些生活实例。",
      "pages": [
@@ -5934,7 +7607,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.5",
+     "code": "SC-S4-EN-01.5",
      "section": "内容要求",
      "text": "描述克服摩擦做功与物体内能改变的关系，知道改变内能的途径，知道可用热量来量度热传递过程中的内能变化。",
      "pages": [
@@ -5956,7 +7629,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.6",
+     "code": "SC-S4-EN-01.6",
      "section": "内容要求",
      "text": "通过实验了解比热容，尝试用比热容解释有关自然现象。",
      "pages": [
@@ -5978,7 +7651,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.7",
+     "code": "SC-S4-EN-01.7",
      "section": "内容要求",
      "text": "能举例说明化学能与内能的转化，认识燃料的热值，说明生物体能量的来源和转化。",
      "pages": [
@@ -6000,7 +7673,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.8",
+     "code": "SC-S4-EN-01.8",
      "section": "内容要求",
      "text": "以汽油机为例，了解热机的工作原理，知道内能的利用在人类社会发展史上的重要意义。",
      "pages": [
@@ -6028,7 +7701,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.9",
+     "code": "SC-S4-EN-01.9",
      "section": "内容要求",
      "text": "通过实验探究，知道影响电流热效应的因素。",
      "pages": [
@@ -6052,7 +7725,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.10",
+     "code": "SC-S4-EN-01.10",
      "section": "内容要求",
      "text": "知道用电器消耗的电能可以用电功来量度，会计算用电器消耗的电能，了解家用电器的额定功率，知道电能表及熔断器（保险丝、空气断路器）的作用。",
      "pages": [
@@ -6074,7 +7747,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.11",
+     "code": "SC-S4-EN-01.11",
      "section": "内容要求",
      "text": "了解家用电器的使用以及安全用电的常识。",
      "pages": [
@@ -6096,7 +7769,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.12",
+     "code": "SC-S4-EN-01.12",
      "section": "内容要求",
      "text": "知道核能及其应用，知道放射性的应用与防护。",
      "pages": [
@@ -6118,7 +7791,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.13",
+     "code": "SC-S4-EN-01.13",
      "section": "内容要求",
      "text": "能举出能的转化与转移有一定的方向性的实例。",
      "pages": [
@@ -6146,7 +7819,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.14",
+     "code": "SC-S4-EN-01.14",
      "section": "内容要求",
      "text": "通过实例认识能的转化的普遍性。知道能量守恒定律，初步了解“永动机”是不可能实现的。",
      "pages": [
@@ -6170,9 +7843,50 @@
       "SC-H4G9-SC-039"
      ],
      "examples": []
+    }
+   ],
+   "guidance": [],
+   "examples": [
+    {
+     "text": "理解功、功率、机械效率、简单机械、内能改变、比热容、燃料热值、热机、电流热效应、电功、安全用电、核能、放射性防护、能量转化方向性和能量守恒定律；了解机械能、内能、电磁能、化学能、核能等能的形式；能知道动能、势能及机械能守恒。",
+     "from": "SC-H4G7-SC-006",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
     },
     {
-     "code": "SC-S4-PS-04.15",
+     "text": "理解功、功率、机械效率、简单机械、内能改变、比热容、燃料热值、热机、电流热效应、电功、安全用电、核能、放射性防护、能量转化方向性和能量守恒定律；了解机械能、内能、电磁能、化学能、核能等能的形式；能知道动能、势能及机械能守恒。",
+     "from": "SC-H4G8-SC-006",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    },
+    {
+     "text": "理解功、功率、机械效率、简单机械、内能改变、比热容、燃料热值、热机、电流热效应、电功、安全用电、核能、放射性防护、能量转化方向性和能量守恒定律；了解机械能、内能、电磁能、化学能、核能等能的形式；知道动能、势能及机械能守恒。",
+     "from": "SC-H4G9-SC-005",
+     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
+    }
+   ]
+  },
+  {
+   "code": "SC-S4-EN-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "能的转化与能量守恒",
+   "level2": "能源与可持续发展",
+   "title": "能源与可持续发展（7–9 年级）",
+   "statement": "认识能源的分类和特点及能源的利用对社会、环境与生态的影响，了解我国和全球的能源状况，认识新能源的开发和利用的重要意义。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
+    {
+     "code": "SC-S4-EN-02.1",
      "section": "内容要求",
      "text": "认识太阳是地球上各种能量的最主要来源；了解能源的分类及各类能源的特点（如水能、化石能、风能、潮汐能、太阳能、核能和生物质能等），能区别主要的不可再生能源（如化石能和核能）与可再生能源（如水能、风能、太阳能和生物质能）；了解能源的利用对社会、环境与生态的影响。",
      "pages": [
@@ -6204,7 +7918,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.16",
+     "code": "SC-S4-EN-02.2",
      "section": "内容要求",
      "text": "了解我国和全球的能源状况，认识能源合理利用和开发与可持续发展战略的关系。",
      "pages": [
@@ -6226,7 +7940,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-PS-04.17",
+     "code": "SC-S4-EN-02.3",
      "section": "内容要求",
      "text": "认识新能源的开发和利用的重要意义，树立节能和提高能源效率的意识。",
      "pages": [
@@ -6255,26 +7969,10 @@
     }
    ],
    "guidance": [],
-   "examples": [
-    {
-     "text": "理解功、功率、机械效率、简单机械、内能改变、比热容、燃料热值、热机、电流热效应、电功、安全用电、核能、放射性防护、能量转化方向性和能量守恒定律；了解机械能、内能、电磁能、化学能、核能等能的形式；能知道动能、势能及机械能守恒。",
-     "from": "SC-H4G7-SC-006",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "理解功、功率、机械效率、简单机械、内能改变、比热容、燃料热值、热机、电流热效应、电功、安全用电、核能、放射性防护、能量转化方向性和能量守恒定律；了解机械能、内能、电磁能、化学能、核能等能的形式；能知道动能、势能及机械能守恒。",
-     "from": "SC-H4G8-SC-006",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    },
-    {
-     "text": "理解功、功率、机械效率、简单机械、内能改变、比热容、燃料热值、热机、电流热效应、电功、安全用电、核能、放射性防护、能量转化方向性和能量守恒定律；了解机械能、内能、电磁能、化学能、核能等能的形式；知道动能、势能及机械能守恒。",
-     "from": "SC-H4G9-SC-005",
-     "note": "意思合理，原文对不上；改写为对应内容要求的原句"
-    }
-   ]
+   "examples": []
   },
   {
-   "code": "SC-S4-LS-01",
+   "code": "SC-S4-LO-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -6284,10 +7982,10 @@
     8,
     9
    ],
-   "level1": "生命科学",
-   "level2": "生命系统的构成层次",
-   "title": "生命系统的构成层次（7–9 年级）",
-   "statement": "观察和描述各类生物，认识细胞是生物体结构与生命活动的基本单位，描述生物体的结构层次和人体各系统的结构，描述生态系统的组成及功能。",
+   "level1": "生命系统的构成层次",
+   "level2": "生物具有区别于非生物的特征",
+   "title": "生物具有区别于非生物的特征（7–9 年级）",
+   "statement": "学会使用放大镜、显微镜等工具观察各类生物。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -6295,7 +7993,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-LS-01.1",
+     "code": "SC-S4-LO-01.1",
      "section": "内容要求",
      "text": "学会使用放大镜、显微镜等工具观察各类生物，感受观察工具的使用及发展对提高人类认识自然的能力的作用。",
      "pages": [
@@ -6315,9 +8013,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-LO-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "地球上存在动物、植物、微生物等不同类型的生物",
+   "title": "地球上存在动物、植物、微生物等不同类型的生物（7–9 年级）",
+   "statement": "对常见生物进行分类并使用简单的检索表，说出病毒、细菌、真菌、各类植物和动物的主要特点。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-01.2",
+     "code": "SC-S4-LO-02.1",
      "section": "内容要求",
      "text": "对常见植物进行简单的二歧分类；说出生物分类的方法和分类等级；学会使用简单的检索表，并练习编制简单的检索表。",
      "pages": [
@@ -6341,7 +8064,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.3",
+     "code": "SC-S4-LO-02.2",
      "section": "内容要求",
      "text": "列举病毒、细菌和真菌的主要特点，举例说明它们与人类生活的关系。",
      "pages": [
@@ -6363,7 +8086,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.4",
+     "code": "SC-S4-LO-02.3",
      "section": "内容要求",
      "text": "说出藻类、苔藓、蕨类、种子植物的主要特点。",
      "pages": [
@@ -6385,7 +8108,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.5",
+     "code": "SC-S4-LO-02.4",
      "section": "内容要求",
      "text": "观察有代表性的无脊椎动物和脊椎动物，说出这些动物的主要特点，描述其形态和生活习性。",
      "pages": [
@@ -6407,7 +8130,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.6",
+     "code": "SC-S4-LO-02.5",
      "section": "内容要求",
      "text": "观察和描述常见生物的生活环境，感知生物对环境的适应。",
      "pages": [
@@ -6427,9 +8150,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-LO-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "细胞是生物体结构与生命活动的基本单位",
+   "title": "细胞是生物体结构与生命活动的基本单位（7–9 年级）",
+   "statement": "制作简单的临时装片，识别细菌、动物细胞和植物细胞，描述细胞的基本结构及其功能，说明细胞是生物体结构与生命活动的基本单位。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-01.7",
+     "code": "SC-S4-LO-03.1",
      "section": "内容要求",
      "text": "制作简单的临时装片，绘制简单的生物图。",
      "pages": [
@@ -6451,7 +8199,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.8",
+     "code": "SC-S4-LO-03.2",
      "section": "内容要求",
      "text": "识别细菌、动物细胞、植物细胞。",
      "pages": [
@@ -6473,7 +8221,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.9",
+     "code": "SC-S4-LO-03.3",
      "section": "内容要求",
      "text": "举例说明细胞是生物体结构与生命活动的基本单位；描述细胞的基本结构及其功能，运用细胞结构及其功能的知识解释某些生命现象。",
      "pages": [
@@ -6512,7 +8260,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.10",
+     "code": "SC-S4-LO-03.4",
      "section": "内容要求",
      "text": "举例说明生物可以分为单细胞生物和多细胞生物，举例说明单细胞生物可以独立完成生命活动。",
      "pages": [
@@ -6532,9 +8280,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-LO-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "生物体具有一定的结构层次",
+   "title": "生物体具有一定的结构层次（7–9 年级）",
+   "statement": "描述植物和动物体的结构层次，描述细胞的分裂、生长和分化。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-01.11",
+     "code": "SC-S4-LO-04.1",
      "section": "内容要求",
      "text": "描述植物的细胞、组织、器官、个体的结构特征及其相应的功能；辨认和观察绿色开花植物根、茎、叶的结构，说出其功能。",
      "pages": [
@@ -6563,7 +8336,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.12",
+     "code": "SC-S4-LO-04.2",
      "section": "内容要求",
      "text": "举例说出动物体的结构层次包括细胞、组织、器官、系统和个体。",
      "pages": [
@@ -6610,7 +8383,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.13",
+     "code": "SC-S4-LO-04.3",
      "section": "内容要求",
      "text": "描述细胞的分裂及其意义。",
      "pages": [
@@ -6657,7 +8430,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.14",
+     "code": "SC-S4-LO-04.4",
      "section": "内容要求",
      "text": "举例说明细胞的生长和分化；描述细胞分化后形成不同的组织，进一步形成器官和系统。",
      "pages": [
@@ -6703,9 +8476,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-LO-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "人体由多个系统组成",
+   "title": "人体由多个系统组成（7–9 年级）",
+   "statement": "描述人体主要感觉器官和呼吸、血液循环、泌尿、运动等系统的结构与功能。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-01.15",
+     "code": "SC-S4-LO-05.1",
      "section": "内容要求",
      "text": "列举人体主要感觉器官的结构与功能。",
      "pages": [
@@ -6737,7 +8535,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.16",
+     "code": "SC-S4-LO-05.2",
      "section": "内容要求",
      "text": "描述人体呼吸系统的结构和气体交换过程，知道呼吸作用为人体内能量的利用提供了必要的条件。",
      "pages": [
@@ -6769,7 +8567,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.17",
+     "code": "SC-S4-LO-05.3",
      "section": "内容要求",
      "text": "描述人体血液循环系统的结构和血液循环过程；说出血液的主要成分及其功能，描述骨髓的造血功能；知道血型，说出输血应注意的事项，认同无偿献血是公民应尽的义务。",
      "pages": [
@@ -6806,7 +8604,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.18",
+     "code": "SC-S4-LO-05.4",
      "section": "内容要求",
      "text": "描述人体泌尿系统的结构及尿的形成和排出过程。",
      "pages": [
@@ -6834,7 +8632,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.19",
+     "code": "SC-S4-LO-05.5",
      "section": "内容要求",
      "text": "说出人体运动系统的结构、功能和保健。",
      "pages": [
@@ -6854,9 +8652,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-LO-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命系统的构成层次",
+   "level2": "生态系统由生物与非生物环境共同组成",
+   "title": "生态系统由生物与非生物环境共同组成（7–9 年级）",
+   "statement": "知道种群和生物群落，说明食物链和食物网的形成，描述生态系统的组成及功能和生物圈，感知生命系统的层次性。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-01.20",
+     "code": "SC-S4-LO-06.1",
      "section": "内容要求",
      "text": "知道种群是由一定区域内同种生物的所有个体组成的。",
      "pages": [
@@ -6878,7 +8701,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.21",
+     "code": "SC-S4-LO-06.2",
      "section": "内容要求",
      "text": "举例说明不同生物之间通过捕食关系形成食物链和食物网。",
      "pages": [
@@ -6910,7 +8733,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.22",
+     "code": "SC-S4-LO-06.3",
      "section": "内容要求",
      "text": "列举不同生物群落，描述生物群落的生物学意义。",
      "pages": [
@@ -6942,7 +8765,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.23",
+     "code": "SC-S4-LO-06.4",
      "section": "内容要求",
      "text": "描述生态系统的组成及功能，列举不同类型的生态系统，运用生态系统的概念分析生产生活中的一些简单问题。",
      "pages": [
@@ -6974,7 +8797,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.24",
+     "code": "SC-S4-LO-06.5",
      "section": "内容要求",
      "text": "描述生物圈，关注生物圈的保护。",
      "pages": [
@@ -7009,7 +8832,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-01.25",
+     "code": "SC-S4-LO-06.6",
      "section": "内容要求",
      "text": "感知各种生命系统都是复杂的开放系统，体验生命系统与其他物质系统一样，也具有层次性。",
      "pages": [
@@ -7041,7 +8864,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-LS-02",
+   "code": "SC-S4-HO-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -7051,10 +8874,10 @@
     8,
     9
    ],
-   "level1": "生命科学",
-   "level2": "生物体的稳态与调节",
-   "title": "生物体的稳态与调节（7–9 年级）",
-   "statement": "知道光合作用和呼吸作用，描述人体消化系统、神经系统、内分泌系统的作用，以体温调节为例说明人体是一个统一的整体，识别免疫现象。",
+   "level1": "生物体的稳态与调节",
+   "level2": "植物能制造和获取养分来维持自身的生存",
+   "title": "植物能制造和获取养分来维持自身的生存（7–9 年级）",
+   "statement": "说出植物体对无机盐和水的吸收、运输和散失过程，知道光合作用和呼吸作用及其对农业生产的影响。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -7062,7 +8885,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-LS-02.1",
+     "code": "SC-S4-HO-01.1",
      "section": "内容要求",
      "text": "描述无机盐和水对生命活动的作用，说出植物体对无机盐的吸收、运输过程，说出植物体对水分的吸收利用和散失过程。",
      "pages": [
@@ -7084,7 +8907,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-02.2",
+     "code": "SC-S4-HO-01.2",
      "section": "内容要求",
      "text": "知道光合作用的原料、条件、产物及简要过程，认识光合作用过程中物质和能量的转化及其重要意义。",
      "pages": [
@@ -7106,7 +8929,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-02.3",
+     "code": "SC-S4-HO-01.3",
      "section": "内容要求",
      "text": "知道植物的呼吸作用。",
      "pages": [
@@ -7128,7 +8951,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-02.4",
+     "code": "SC-S4-HO-01.4",
      "section": "内容要求",
      "text": "知道植物体内的物质和能量的转换原理对农业生产的影响。",
      "pages": [
@@ -7148,9 +8971,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-HO-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生物体的稳态与调节",
+   "level2": "人和动物通过获取其他生物的养分来维持生存",
+   "title": "人和动物通过获取其他生物的养分来维持生存（7–9 年级）",
+   "statement": "描述人体消化系统的结构及食物的消化与吸收过程，体验酶在生命活动中的重要作用。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-02.5",
+     "code": "SC-S4-HO-02.1",
      "section": "内容要求",
      "text": "描述人体消化系统的结构及食物的消化与吸收过程；列举人体消化酶在消化过程中的作用，通过酶的催化作用实验，体验酶在生命活动中的重要作用。",
      "pages": [
@@ -7169,11 +9017,40 @@
       9
      ],
      "grade_basis": null,
-     "legacy_codes": [],
+     "legacy_codes": [
+      "SC-H4G7-SC-021",
+      "SC-H4G8-SC-021",
+      "SC-H4G9-SC-020"
+     ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-HO-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生物体的稳态与调节",
+   "level2": "人体通过一定的调节机制保持稳态",
+   "title": "人体通过一定的调节机制保持稳态（7–9 年级）",
+   "statement": "说出人体神经系统的组成，列举人体的主要内分泌腺及其功能，以体温调节为例说明人体是一个统一的整体，识别免疫现象，知道疫苗的作用。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-02.6",
+     "code": "SC-S4-HO-03.1",
      "section": "内容要求",
      "text": "说出人体神经系统的组成，概述神经调节的基本方式。",
      "pages": [
@@ -7195,7 +9072,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-02.7",
+     "code": "SC-S4-HO-03.2",
      "section": "内容要求",
      "text": "列举人体的主要内分泌腺及其功能，列举激素对生命活动的调节作用。",
      "pages": [
@@ -7217,7 +9094,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-02.8",
+     "code": "SC-S4-HO-03.3",
      "section": "内容要求",
      "text": "以体温调节为例，说明人体是一个统一的整体。",
      "pages": [
@@ -7239,7 +9116,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-02.9",
+     "code": "SC-S4-HO-03.4",
      "section": "内容要求",
      "text": "识别免疫现象、类型，知道疫苗的作用和疫苗接种，列举计划免疫和人工免疫的实例。",
      "pages": [
@@ -7261,7 +9138,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-02.10",
+     "code": "SC-S4-HO-03.5",
      "section": "内容要求",
      "text": "概述生命活动中物质与能量的变化。",
      "pages": [
@@ -7296,7 +9173,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-LS-03",
+   "code": "SC-S4-OE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -7306,10 +9183,10 @@
     8,
     9
    ],
-   "level1": "生命科学",
-   "level2": "生物与环境的相互关系",
-   "title": "生物与环境的相互关系（7–9 年级）",
-   "statement": "描述植物的感应性现象和动物行为，说明生态系统中的物质和能量流动和生物多样性的意义，阐明人体健康的概念和影响健康的因素，概述安全用药常识。",
+   "level1": "生物与环境的相互关系",
+   "level2": "生物能适应其生存环境",
+   "title": "生物能适应其生存环境（7–9 年级）",
+   "statement": "描述植物的感应性现象，列举动物行为的基本类型。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -7317,7 +9194,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-LS-03.1",
+     "code": "SC-S4-OE-01.1",
      "section": "内容要求",
      "text": "描述植物的感应性现象。",
      "pages": [
@@ -7342,7 +9219,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.2",
+     "code": "SC-S4-OE-01.2",
      "section": "内容要求",
      "text": "列举动物行为的基本类型。",
      "pages": [
@@ -7362,9 +9239,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-OE-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生物与环境的相互关系",
+   "level2": "生物与环境相互作用、相互协调，实现生态平衡",
+   "title": "生物与环境相互作用、相互协调，实现生态平衡（7–9 年级）",
+   "statement": "说明生态系统中物质和能量的流动和生态平衡的意义，举例说明生物多样性及其保护的意义。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-03.3",
+     "code": "SC-S4-OE-02.1",
      "section": "内容要求",
      "text": "说明生态系统中物质和能量是沿着食物链与食物网流动的，说出生态平衡的现象和意义。",
      "pages": [
@@ -7386,7 +9288,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.4",
+     "code": "SC-S4-OE-02.2",
      "section": "内容要求",
      "text": "举例说明生物多样性及其意义；说出我国生物资源保护与生态环境保护的意义和措施，养成保护生物多样性的自觉性；举例说明生态安全的重要性。",
      "pages": [
@@ -7408,9 +9310,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-OE-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生物与环境的相互关系",
+   "level2": "人的生活习惯影响机体健康",
+   "title": "人的生活习惯影响机体健康（7–9 年级）",
+   "statement": "阐明人体健康的概念，形成健康的生活方式和均衡膳食的观念，列举常见疾病的预防措施。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-03.5",
+     "code": "SC-S4-OE-03.1",
      "section": "内容要求",
      "text": "阐明人体健康的概念；举例说明良好的生活习惯是健康的保障；说出一些卫生保健知识，形成健康的生活方式；说出烧烤食品、碳酸饮料对人体的影响，以及烟草、酒精、毒品对人体的危害；阐明青春期卫生保健知识。",
      "pages": [
@@ -7438,7 +9365,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.6",
+     "code": "SC-S4-OE-03.2",
      "section": "内容要求",
      "text": "举例说明营养素的作用，形成均衡膳食的观念。",
      "pages": [
@@ -7460,7 +9387,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.7",
+     "code": "SC-S4-OE-03.3",
      "section": "内容要求",
      "text": "列举冠心病、恶性肿瘤及糖尿病等疾病的预防措施。",
      "pages": [
@@ -7480,9 +9407,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-OE-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生物与环境的相互关系",
+   "level2": "人体生命安全与生存环境密切相关",
+   "title": "人体生命安全与生存环境密切相关（7–9 年级）",
+   "statement": "举例说明影响人体健康的重要环境因素，阐明传染病的预防措施，举例说明有毒物质的防御措施和急救的基本方法，概述安全用药常识。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-03.8",
+     "code": "SC-S4-OE-04.1",
      "section": "内容要求",
      "text": "举例说明影响人体健康的重要环境因素。",
      "pages": [
@@ -7504,7 +9456,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.9",
+     "code": "SC-S4-OE-04.2",
      "section": "内容要求",
      "text": "阐明传染病的特点，以及病毒、细菌等病原体及其传播环节和预防措施；列举常见的传染病及其预防措施。",
      "pages": [
@@ -7527,7 +9479,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.10",
+     "code": "SC-S4-OE-04.3",
      "section": "内容要求",
      "text": "举例说明生活中可能遇到的有毒物质和防御措施。",
      "pages": [
@@ -7566,7 +9518,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.11",
+     "code": "SC-S4-OE-04.4",
      "section": "内容要求",
      "text": "举例说明触电、猝死、溺水、异物堵塞气管、蛇虫咬伤等急救的基本方法。",
      "pages": [
@@ -7605,7 +9557,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-03.12",
+     "code": "SC-S4-OE-04.5",
      "section": "内容要求",
      "text": "概述安全用药常识。",
      "pages": [
@@ -7648,7 +9600,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-LS-04",
+   "code": "SC-S4-RE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -7658,10 +9610,10 @@
     8,
     9
    ],
-   "level1": "生命科学",
-   "level2": "生命的延续与进化",
-   "title": "生命的延续与进化（7–9 年级）",
-   "statement": "列举植物的生殖方式，说出动物和人的生殖发育过程，认识青春期的变化，识别遗传和变异现象，了解生命的起源和生物的进化。",
+   "level1": "生命的延续与进化",
+   "level2": "植物通过多种方式进行繁殖",
+   "title": "植物通过多种方式进行繁殖（7–9 年级）",
+   "statement": "列举绿色开花植物的生殖方式，认识花的结构和传粉，描述果实、种子的形成过程和种子萌发的条件。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -7669,7 +9621,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-LS-04.1",
+     "code": "SC-S4-RE-01.1",
      "section": "内容要求",
      "text": "列举绿色开花植物的生殖方式及其在生产生活中的应用。",
      "pages": [
@@ -7691,7 +9643,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.2",
+     "code": "SC-S4-RE-01.2",
      "section": "内容要求",
      "text": "知道枝条和叶都是由叶芽发育而来的。",
      "pages": [
@@ -7713,7 +9665,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.3",
+     "code": "SC-S4-RE-01.3",
      "section": "内容要求",
      "text": "认识花的结构，说出自花传粉植物和异花传粉植物传粉的不同类型与途径。",
      "pages": [
@@ -7735,7 +9687,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.4",
+     "code": "SC-S4-RE-01.4",
      "section": "内容要求",
      "text": "描述果实、种子的形成过程。",
      "pages": [
@@ -7757,7 +9709,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.5",
+     "code": "SC-S4-RE-01.5",
      "section": "内容要求",
      "text": "说出种子萌发的过程和必要条件。",
      "pages": [
@@ -7777,9 +9729,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-RE-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "不同种类动物具有不同的生殖方式和发育过程",
+   "title": "不同种类动物具有不同的生殖方式和发育过程（7–9 年级）",
+   "statement": "说出昆虫、两栖动物、鸟的生殖方式和发育过程，关注动物克隆技术的进展。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-04.6",
+     "code": "SC-S4-RE-02.1",
      "section": "内容要求",
      "text": "说出昆虫、两栖动物、鸟的生殖方式和发育过程。",
      "pages": [
@@ -7807,7 +9784,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.7",
+     "code": "SC-S4-RE-02.2",
      "section": "内容要求",
      "text": "关注动物克隆技术的进展，感知从事科学工作应有的社会责任。",
      "pages": [
@@ -7827,9 +9804,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-RE-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "人的生命是从受精卵开始的",
+   "title": "人的生命是从受精卵开始的（7–9 年级）",
+   "statement": "说出人体生殖系统的结构和功能，描述人的受精、胚胎发育和人体的发育过程，认识青春期的生理和心理变化。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-04.8",
+     "code": "SC-S4-RE-03.1",
      "section": "内容要求",
      "text": "说出人体生殖系统的结构和功能。",
      "pages": [
@@ -7851,7 +9853,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.9",
+     "code": "SC-S4-RE-03.2",
      "section": "内容要求",
      "text": "描述人的受精、胚胎发育、分娩和哺乳的过程。",
      "pages": [
@@ -7873,7 +9875,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.10",
+     "code": "SC-S4-RE-03.3",
      "section": "内容要求",
      "text": "说出人体的发育过程和各发育阶段的生理特点。",
      "pages": [
@@ -7905,7 +9907,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.11",
+     "code": "SC-S4-RE-03.4",
      "section": "内容要求",
      "text": "认识青春期的生理和心理变化，树立正确的性道德观。",
      "pages": [
@@ -7935,9 +9937,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-RE-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "细菌、真菌、病毒具有不同的繁殖方式",
+   "title": "细菌、真菌、病毒具有不同的繁殖方式（7–9 年级）",
+   "statement": "说出细菌、真菌的繁殖方式及其在生产生活中的应用，描述病毒的增殖。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-04.12",
+     "code": "SC-S4-RE-04.1",
      "section": "内容要求",
      "text": "说出细菌、真菌的繁殖方式，描述细菌、真菌的繁殖在生产生活中的应用。",
      "pages": [
@@ -7968,7 +9995,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.13",
+     "code": "SC-S4-RE-04.2",
      "section": "内容要求",
      "text": "描述病毒的增殖。",
      "pages": [
@@ -7988,9 +10015,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-RE-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "生物体的遗传信息逐代传递，可发生改变",
+   "title": "生物体的遗传信息逐代传递，可发生改变（7–9 年级）",
+   "statement": "识别遗传和变异现象，知道DNA、基因和染色体的关系，说明生物的性状是由基因控制的，认同优生优育，关注基因工程技术应用的进展。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-04.14",
+     "code": "SC-S4-RE-05.1",
      "section": "内容要求",
      "text": "识别遗传和变异现象，列举遗传和变异在育种方面的应用。",
      "pages": [
@@ -8012,7 +10064,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.15",
+     "code": "SC-S4-RE-05.2",
      "section": "内容要求",
      "text": "说出遗传物质的作用，知道DNA、基因和染色体的关系，知道决定人性别的因素；举例说明生物的性状是由基因控制的。",
      "pages": [
@@ -8037,7 +10089,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.16",
+     "code": "SC-S4-RE-05.3",
      "section": "内容要求",
      "text": "从遗传学角度说出近亲结婚的危害，认同优生优育。",
      "pages": [
@@ -8059,7 +10111,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.17",
+     "code": "SC-S4-RE-05.4",
      "section": "内容要求",
      "text": "列举常见的遗传性疾病。",
      "pages": [
@@ -8091,7 +10143,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.18",
+     "code": "SC-S4-RE-05.5",
      "section": "内容要求",
      "text": "关注基因工程技术应用的进展。",
      "pages": [
@@ -8121,9 +10173,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-RE-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "生命的延续与进化",
+   "level2": "生物的遗传变异和环境因素的共同作用导致了生物的进化",
+   "title": "生物的遗传变异和环境因素的共同作用导致了生物的进化（7–9 年级）",
+   "statement": "说出生命起源于非生命物质和达尔文自然选择学说的主要观点，认同生物进化的观点。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-LS-04.19",
+     "code": "SC-S4-RE-06.1",
      "section": "内容要求",
      "text": "说出生命起源于非生命物质，列举生物进化现象。",
      "pages": [
@@ -8145,7 +10222,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-LS-04.20",
+     "code": "SC-S4-RE-06.2",
      "section": "内容要求",
      "text": "说出达尔文自然选择学说的主要观点，认同生物进化的观点。",
      "pages": [
@@ -8184,7 +10261,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-ES-01",
+   "code": "SC-S4-EU-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -8194,10 +10271,10 @@
     8,
     9
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "宇宙中的地球",
-   "title": "宇宙中的地球（7–9 年级）",
-   "statement": "认识地球的形状和大小，知道时差和主要节气，知道太阳系的组成和结构，了解银河系，关注天文学的新发现和人造地球卫星的应用。",
+   "level1": "宇宙中的地球",
+   "level2": "地球是一颗行星",
+   "title": "地球是一颗行星（7–9 年级）",
+   "statement": "知道地球与月球、太阳之间的距离和地球的形状、大小，了解从地心说到日心说的发展历程。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -8205,7 +10282,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-ES-01.1",
+     "code": "SC-S4-EU-01.1",
      "section": "内容要求",
      "text": "知道地球与月球、地球与太阳之间的距离。",
      "pages": [
@@ -8227,7 +10304,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-01.2",
+     "code": "SC-S4-EU-01.2",
      "section": "内容要求",
      "text": "认识地球的形状和大小，了解人类认识地球形状和大小的历程。",
      "pages": [
@@ -8249,7 +10326,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-01.3",
+     "code": "SC-S4-EU-01.3",
      "section": "内容要求",
      "text": "知道从地心说到日心说的发展历程，领悟科学家敢于质疑、追求真理的科学精神。",
      "pages": [
@@ -8269,9 +10346,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-EU-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "地球绕地轴自转",
+   "title": "地球绕地轴自转（7–9 年级）",
+   "statement": "利用经纬度确定某一地点的位置，知道时差和北京时间的由来。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-01.4",
+     "code": "SC-S4-EU-02.1",
      "section": "内容要求",
      "text": "学会在地球仪和地图上，利用经纬度确定某一地点的位置。",
      "pages": [
@@ -8293,7 +10395,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-01.5",
+     "code": "SC-S4-EU-02.2",
      "section": "内容要求",
      "text": "知道经度不同的两地之间存在时差，认识北京时间的由来。",
      "pages": [
@@ -8313,9 +10415,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-EU-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "地球围绕太阳公转",
+   "title": "地球围绕太阳公转（7–9 年级）",
+   "statement": "知道主要节气，理解节气与地球公转的关系。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-01.6",
+     "code": "SC-S4-EU-03.1",
      "section": "内容要求",
      "text": "知道春分、夏至、秋分、冬至等主要节气，理解节气与地球公转的关系。",
      "pages": [
@@ -8339,9 +10466,34 @@
       "SC-H4G9-SC-043"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-EU-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "月球是地球的卫星",
+   "title": "月球是地球的卫星（7–9 年级）",
+   "statement": "模拟地球、月球和太阳的相对运动，知道日食和月食产生的原因。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-01.7",
+     "code": "SC-S4-EU-04.1",
      "section": "内容要求",
      "text": "学会运用三球仪模拟地球、月球和太阳的相对运动，知道日食和月食产生的原因，了解日食和月食是可以预报的。",
      "pages": [
@@ -8359,15 +10511,36 @@
       9
      ],
      "grade_basis": null,
-     "legacy_codes": [
-      "SC-H4G7-SC-044",
-      "SC-H4G8-SC-044",
-      "SC-H4G9-SC-044"
-     ],
+     "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-EU-05",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "地球所处的宇宙环境",
+   "title": "地球所处的宇宙环境（7–9 年级）",
+   "statement": "知道光年和天文单位，知道太阳系的组成和结构、太阳的演化及其在银河系中的位置，了解银河系和宇宙的起源和演化。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-01.8",
+     "code": "SC-S4-EU-05.1",
      "section": "内容要求",
      "text": "知道光年和天文单位及其科学意义。",
      "pages": [
@@ -8389,7 +10562,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-01.9",
+     "code": "SC-S4-EU-05.2",
      "section": "内容要求",
      "text": "知道太阳系的组成和结构，了解彗星与流星雨、小行星与陨石之间的关系。",
      "pages": [
@@ -8411,7 +10584,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-01.10",
+     "code": "SC-S4-EU-05.3",
      "section": "内容要求",
      "text": "知道太阳有形成、演化和衰老的过程，是银河系中一颗普通的恒星；说出太阳在银河系中的位置。",
      "pages": [
@@ -8440,7 +10613,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-01.11",
+     "code": "SC-S4-EU-05.4",
      "section": "内容要求",
      "text": "了解银河系的大小和结构，知道银河系是宇宙中的一个普通星系，认识宇宙的起源和演化历史。",
      "pages": [
@@ -8460,9 +10633,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-EU-06",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "宇宙中的地球",
+   "level2": "太空探索拓展了人类对宇宙的认知",
+   "title": "太空探索拓展了人类对宇宙的认知（7–9 年级）",
+   "statement": "关注天文学的新发现，了解人造地球卫星和开发太空资源，关注我国天文事业、空间站建设和深空探测事业的进展。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-01.12",
+     "code": "SC-S4-EU-06.1",
      "section": "内容要求",
      "text": "关注天文学的新发现，了解我国天文事业的进展。",
      "pages": [
@@ -8484,7 +10682,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-01.13",
+     "code": "SC-S4-EU-06.2",
      "section": "内容要求",
      "text": "了解人造地球卫星的主要类型和应用；了解开发太空资源和外层空间面临的挑战，关注我国空间站建设和深空探测事业的进展。",
      "pages": [
@@ -8521,7 +10719,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-ES-02",
+   "code": "SC-S4-GS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -8531,10 +10729,10 @@
     8,
     9
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "地球系统",
-   "title": "地球系统（7–9 年级）",
-   "statement": "区别天气和气候的含义，知道世界的主要气候类型及其分布、海陆面积比例和土壤的质地，了解板块构造学说。",
+   "level1": "地球系统",
+   "level2": "天气和气候",
+   "title": "天气和气候（7–9 年级）",
+   "statement": "区别天气和气候，绘制气温曲线图和降水量柱状图，知道世界的主要气候类型和我国气候的主要特点。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -8542,7 +10740,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-ES-02.1",
+     "code": "SC-S4-GS-01.1",
      "section": "内容要求",
      "text": "区别天气和气候的含义。",
      "pages": [
@@ -8564,7 +10762,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-02.2",
+     "code": "SC-S4-GS-01.2",
      "section": "内容要求",
      "text": "运用气温和降水资料，绘制气温曲线图和降水量柱状图，概述气温和降水量随时间变化的特点。",
      "pages": [
@@ -8586,7 +10784,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-02.3",
+     "code": "SC-S4-GS-01.3",
      "section": "内容要求",
      "text": "知道世界的主要气候类型及其分布，认识我国气候的主要特点，举例说明气候对生产和生活的影响。",
      "pages": [
@@ -8606,9 +10804,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-GS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "地球系统",
+   "level2": "水循环",
+   "title": "水循环（7–9 年级）",
+   "statement": "知道地球表面海陆面积所占比例，描述地球上的水在陆地、海洋和大气之间的循环过程。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-02.4",
+     "code": "SC-S4-GS-02.1",
      "section": "内容要求",
      "text": "知道地球表面海陆面积所占比例；结合示意图，描述地球上的水在陆地、海洋和大气之间的循环过程。",
      "pages": [
@@ -8633,9 +10856,34 @@
       "SC-H4G9-SC-008"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-GS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "地球系统",
+   "level2": "岩石和土壤",
+   "title": "岩石和土壤（7–9 年级）",
+   "statement": "知道土壤有不同的质地和结构，不同的土壤适合不同的植物生长，植被对土壤有保护作用。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-02.5",
+     "code": "SC-S4-GS-03.1",
      "section": "内容要求",
      "text": "知道土壤有不同的质地和结构，不同的土壤适合不同的植物生长，植被对土壤有保护作用。",
      "pages": [
@@ -8665,9 +10913,34 @@
       "SC-H4G9-SC-010"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-GS-04",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "地球系统",
+   "level2": "地球内部圈层和地壳运动",
+   "title": "地球内部圈层和地壳运动（7–9 年级）",
+   "statement": "了解板块构造学说和火山、地震带的分布特点，识别主要地形。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-02.6",
+     "code": "SC-S4-GS-04.1",
      "section": "内容要求",
      "text": "了解板块构造学说，知道地壳运动是形成火山和地震的主要原因，说明世界上火山和地震带的分布特点。",
      "pages": [
@@ -8695,7 +10968,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-02.7",
+     "code": "SC-S4-GS-04.2",
      "section": "内容要求",
      "text": "举例说明地球表面的海洋和陆地处于不断的运动变化中，识别高原、山地、盆地、丘陵和平原等主要地形。",
      "pages": [
@@ -8721,7 +10994,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-ES-03",
+   "code": "SC-S4-HE-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -8731,10 +11004,10 @@
     8,
     9
    ],
-   "level1": "地球与宇宙科学",
-   "level2": "人类活动与环境",
-   "title": "人类活动与环境（7–9 年级）",
-   "statement": "知道水资源和空气质量对人类健康的影响，知道化石能源的利用对全球气候变化的影响，知道防治土壤污染和水土流失的主要措施。",
+   "level1": "人类活动与环境",
+   "level2": "自然资源",
+   "title": "自然资源（7–9 年级）",
+   "statement": "认识淡水资源的有限性，理解合理利用水资源的重要性。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -8742,7 +11015,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-ES-03.1",
+     "code": "SC-S4-HE-01.1",
      "section": "内容要求",
      "text": "知道地球上不同类型水体所占的比重，认识淡水资源的有限性，理解合理利用水资源的重要性。",
      "pages": [
@@ -8766,9 +11039,34 @@
       "SC-H4G9-AR-001"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-HE-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "人类活动与环境",
+   "level2": "自然灾害",
+   "title": "自然灾害（7–9 年级）",
+   "statement": "说明自然灾害发生的原因和危害，知道防灾减灾的措施和应急救灾的基本常识。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-03.2",
+     "code": "SC-S4-HE-02.1",
      "section": "内容要求",
      "text": "结合实例，说明自然灾害发生的原因和危害，知道防灾减灾的措施和应急救灾的基本常识。",
      "pages": [
@@ -8798,9 +11096,34 @@
       "SC-H4G9-AR-002"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-HE-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "人类活动与环境",
+   "level2": "人类活动对环境的影响",
+   "title": "人类活动对环境的影响（7–9 年级）",
+   "statement": "举例说明空气污染、水污染的主要原因和防治措施，知道化石能源对全球气候变化的影响和防治土壤污染的主要措施，践行绿色低碳生活方式。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-ES-03.3",
+     "code": "SC-S4-HE-03.1",
      "section": "内容要求",
      "text": "知道空气质量对人类健康的影响，举例说明空气污染的主要原因和防治措施。",
      "pages": [
@@ -8822,7 +11145,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-03.4",
+     "code": "SC-S4-HE-03.2",
      "section": "内容要求",
      "text": "关注水环境问题，举例说明水污染的主要原因和防治措施。",
      "pages": [
@@ -8844,7 +11167,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-03.5",
+     "code": "SC-S4-HE-03.3",
      "section": "内容要求",
      "text": "知道化石能源的开发和利用对全球气候变化的影响；理解碳达峰和碳中和的科学内涵，践行绿色低碳生活方式。",
      "pages": [
@@ -8867,7 +11190,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-03.6",
+     "code": "SC-S4-HE-03.4",
      "section": "内容要求",
      "text": "知道防治土壤污染、土地荒漠化和水土流失的主要措施。",
      "pages": [
@@ -8899,7 +11222,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-ES-03.7",
+     "code": "SC-S4-HE-03.5",
      "section": "内容要求",
      "text": "知道自然环境的人口承载量。",
      "pages": [
@@ -8925,7 +11248,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-TE-01",
+   "code": "SC-S4-TS-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -8935,10 +11258,10 @@
     8,
     9
    ],
-   "level1": "技术与工程",
-   "level2": "技术、工程与社会",
-   "title": "技术、工程与社会（7–9 年级）",
-   "statement": "认识现代技术与工程的系统性和复杂性，知道跨学科解决实际问题的方法，举例说明技术发明对人类社会发展的影响，知道科学对技术与工程具有指导意义。",
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造",
+   "title": "技术与工程创造了人造物，技术的核心是发明，工程的核心是建造（7–9 年级）",
+   "statement": "认识现代技术与工程的系统性和复杂性，尝试分析发明方案，用跨学科的方法解决实际问题。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -8946,7 +11269,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-TE-01.1",
+     "code": "SC-S4-TS-01.1",
      "section": "内容要求",
      "text": "认识现代技术与工程的系统性和复杂性。",
      "pages": [
@@ -8972,7 +11295,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-TE-01.2",
+     "code": "SC-S4-TS-01.2",
      "section": "内容要求",
      "text": "根据特定问题或需求，尝试分析并阐明发明方案。",
      "pages": [
@@ -8994,7 +11317,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-TE-01.3",
+     "code": "SC-S4-TS-01.3",
      "section": "内容要求",
      "text": "知道跨学科（科学、技术、工程、数学等）解决实际问题的方法，并尝试解决实际问题。",
      "pages": [
@@ -9016,9 +11339,34 @@
       "SC-H4G7-SC-040"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-TS-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "技术、工程与社会",
+   "level2": "技术与工程改变了人们的生产和生活",
+   "title": "技术与工程改变了人们的生产和生活（7–9 年级）",
+   "statement": "举例说明重大的技术发明对人类社会的影响，关注技术与工程的伦理问题，尝试制作把科学原理转化为技术的简单展示模型。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-TE-01.4",
+     "code": "SC-S4-TS-02.1",
      "section": "内容要求",
      "text": "举例说明重大的技术发明会给人类社会发展带来深远影响（如工业革命、信息技术革命）；知道技术的开发和应用需要考虑伦理问题，关注并讨论一些有伦理争议的技术与工程问题。",
      "pages": [
@@ -9045,7 +11393,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-TE-01.5",
+     "code": "SC-S4-TS-02.2",
      "section": "内容要求",
      "text": "列举科学原理转换为实用技术的案例，尝试制作把科学原理转化为技术的简单展示模型。",
      "pages": [
@@ -9074,9 +11422,34 @@
       "SC-H4G9-PR-003"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-TS-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "技术、工程与社会",
+   "level2": "科学、技术、工程相互影响与促进",
+   "title": "科学、技术、工程相互影响与促进（7–9 年级）",
+   "statement": "知道科学对技术与工程具有指导意义，认识现代科学、技术与工程的高度融合。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-TE-01.6",
+     "code": "SC-S4-TS-03.1",
      "section": "内容要求",
      "text": "知道科学对技术与工程具有指导意义；初步认识现代科学、技术与工程越来越密不可分，高度融合。",
      "pages": [
@@ -9095,7 +11468,10 @@
       9
      ],
      "grade_basis": null,
-     "legacy_codes": [],
+     "legacy_codes": [
+      "SC-H4G8-PR-009",
+      "SC-H4G9-PR-008"
+     ],
      "examples": []
     }
    ],
@@ -9103,7 +11479,7 @@
    "examples": []
   },
   {
-   "code": "SC-S4-TE-02",
+   "code": "SC-S4-ED-01",
    "subject": "科学",
    "subject_slug": "science",
    "stage": "7-9",
@@ -9113,10 +11489,10 @@
     8,
     9
    ],
-   "level1": "技术与工程",
-   "level2": "工程设计与物化",
-   "title": "工程设计与物化（7–9 年级）",
-   "statement": "定义简单的实际工程问题，依据证据和限制条件选择设计方案，知道工程需要经历明确问题、设计方案、实施计划、检验作品等过程。",
+   "level1": "工程设计与物化",
+   "level2": "工程需要定义和界定",
+   "title": "工程需要定义和界定（7–9 年级）",
+   "statement": "定义实际工程问题，分析限制条件并提出验收标准。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -9124,7 +11500,7 @@
    "statement_check": null,
    "indicators": [
     {
-     "code": "SC-S4-TE-02.1",
+     "code": "SC-S4-ED-01.1",
      "section": "内容要求",
      "text": "定义简单的实际工程问题，分析限制条件，提出验收标准。",
      "pages": [
@@ -9148,9 +11524,34 @@
       "SC-H4G9-PR-001"
      ],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-ED-02",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程的关键是设计",
+   "title": "工程的关键是设计（7–9 年级）",
+   "statement": "对设计方案进行模拟分析和预测，依据证据和限制条件优化设计方案。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-TE-02.2",
+     "code": "SC-S4-ED-02.1",
      "section": "内容要求",
      "text": "尝试使用合适的方法，对选定的设计方案进行模拟分析和预测。",
      "pages": [
@@ -9172,7 +11573,7 @@
      "examples": []
     },
     {
-     "code": "SC-S4-TE-02.3",
+     "code": "SC-S4-ED-02.2",
      "section": "内容要求",
      "text": "依据不同来源的证据、限制条件等因素，从需求层面优化设计方案。",
      "pages": [
@@ -9192,9 +11593,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "SC-S4-ED-03",
+   "subject": "科学",
+   "subject_slug": "science",
+   "stage": "7-9",
+   "stage_code": "S4",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "工程设计与物化",
+   "level2": "工程是设计方案物化的结果",
+   "title": "工程是设计方案物化的结果（7–9 年级）",
+   "statement": "知道工程需要经历的过程，利用工具制作实物模型，根据实际反馈结果进行有科学依据的迭代改进并展示。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "SC-S4-TE-02.4",
+     "code": "SC-S4-ED-03.1",
      "section": "内容要求",
      "text": "知道工程需要经历明确问题、设计方案、实施计划、检验作品、改进完善、发布成果等过程；利用工具制作实物模型，尝试应用科学原理指导制作过程，根据实际反馈结果，对模型进行有科学依据的迭代改进，最终进行展示。",
      "pages": [

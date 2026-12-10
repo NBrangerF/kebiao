@@ -56,7 +56,7 @@ const stars = []
 const constellations = []
 const subjects = SUBJECTS.map(([slug, name, colorName, color], s) => {
     const data = JSON.parse(readFileSync(join(root, 'public/data/v2/by_subject', `${slug}.json`), 'utf8'))
-    const domains = []
+    const domains = [...(data.level1_order || [])]
     const subs = []
     const first = stars.length
     for (const std of data.standards) {

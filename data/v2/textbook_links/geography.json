@@ -45,9 +45,7 @@
     "indicator": "GE-S4-GL-05.3",
     "method": "toc_title",
     "score": 1
-   }
-  ],
-  "GE-S4-GL-06": [
+   },
    {
     "edition_id": "ed_92369ed68f9321363e22",
     "textbook_title": "人教版地理7年级上册",
@@ -57,7 +55,7 @@
     "level": 1,
     "printed_page": 45,
     "pdf_page": 56,
-    "indicator": "GE-S4-GL-06.6",
+    "indicator": "GE-S4-GL-05.11",
     "method": "toc_title",
     "score": 1
    },
@@ -70,12 +68,12 @@
     "level": 2,
     "printed_page": 30,
     "pdf_page": 35,
-    "indicator": "GE-S4-GL-06.5",
+    "indicator": "GE-S4-GL-05.10",
     "method": "toc_title",
     "score": 1
    }
   ],
-  "GE-S4-GL-08": [
+  "GE-S4-GL-07": [
    {
     "edition_id": "ed_92369ed68f9321363e22",
     "textbook_title": "人教版地理7年级上册",
@@ -98,7 +96,7 @@
     "level": 2,
     "printed_page": 84,
     "pdf_page": 89,
-    "indicator": "GE-S4-GL-08.2",
+    "indicator": "GE-S4-GL-07.5",
     "method": "toc_title",
     "score": 1
    }
@@ -224,7 +222,7 @@
     "score": 0.83
    }
   ],
-  "GE-S4-TP-02": [
+  "GE-S4-TP-01": [
    {
     "edition_id": "ed_92369ed68f9321363e22",
     "textbook_title": "人教版地理7年级上册",

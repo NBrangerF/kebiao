@@ -95,6 +95,19 @@ function fromCatalogue(slug) {
         }
     }
     for (const g of groups) for (const it of g.items) it.check = checkOf(revision, it.source_ids)
+    // A note outside 课程目标 (艺术's paragraph on which 学段 offers which 学科, in 课程内容): the lines of one
+    // paragraph make one note.
+    const inGoals = new Set(entries.map(e => e.id))
+    let last = null
+    for (const e of loadCatalog('2025r', slug)) {
+        if (!s.note.has(e.id.split(':').pop()) || inGoals.has(e.id)) continue
+        const text = applyFixes(tidy(e.text), fixes)
+        if (last?.para === e.para) {
+            last.note.text += text
+            last.note.source_ids.push(e.id)
+            if (!last.note.pages.includes(e.page)) last.note.pages.push(e.page)
+        } else { last = { para: e.para, note: { text, pages: [e.page], source_ids: [e.id] } }; notes.push(last.note) }
+    }
     return { groups, notes: [...notes, ...fourFiveNotes(slug, fixes)] }
 }
 

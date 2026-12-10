@@ -194,6 +194,7 @@
     9
    ],
    "level1": "科学探究与化学实验",
+   "theme": "实验探究",
    "level2": "科学探究的能力",
    "title": "科学探究的能力（7–9 年级）",
    "statement": "知道科学探究是获取科学知识、认识客观世界的重要途径，了解科学探究过程的要素，经历科学探究的一般过程。",
@@ -279,6 +280,7 @@
     9
    ],
    "level1": "科学探究与化学实验",
+   "theme": "实验探究",
    "level2": "基本的化学实验技能",
    "title": "基本的化学实验技能（7–9 年级）",
    "statement": "具备基本的化学实验技能，学会实验基本操作，初步学会配制一定溶质质量分数的溶液、检验和区分一些常见的物质、对混合物进行分离、制取某些气体和撰写实验报告。",
@@ -1036,6 +1038,7 @@
     9
    ],
    "level1": "物质的性质与应用",
+   "theme": "常见的物质",
    "level2": "空气、氧气、二氧化碳",
    "title": "空气、氧气、二氧化碳（7–9 年级）",
    "statement": "了解空气的主要成分，认识氧气、二氧化碳的主要性质和实验室制法，认识物质在自然界中可以相互转化。",
@@ -1151,6 +1154,7 @@
     9
    ],
    "level1": "物质的性质与应用",
+   "theme": "常见的物质",
    "level2": "水和溶液",
    "title": "水和溶液（7–9 年级）",
    "statement": "认识水的组成和净化水的常用方法，认识溶解和结晶现象，了解饱和溶液和溶解度，学习计算溶质质量分数和配制溶液的基本方法。",
@@ -1298,6 +1302,7 @@
     9
    ],
    "level1": "物质的性质与应用",
+   "theme": "常见的物质",
    "level2": "金属与金属矿物",
    "title": "金属与金属矿物（7–9 年级）",
    "statement": "认识常见金属的主要化学性质及金属活动性顺序，了解合金、金属材料的作用、防止金属腐蚀的方法和金属回收再利用的价值。",
@@ -1449,6 +1454,7 @@
     9
    ],
    "level1": "物质的性质与应用",
+   "theme": "常见的物质",
    "level2": "常见的酸、碱、盐",
    "title": "常见的酸、碱、盐（7–9 年级）",
    "statement": "认识酸、碱的主要性质和用途，了解检验溶液酸碱性的基本方法和常见盐在日常生活中的应用，知道一些常用化肥的作用。",
@@ -1936,9 +1942,9 @@
     9
    ],
    "level1": "物质的组成与结构",
-   "level2": "元素",
-   "title": "元素（7–9 年级）",
-   "statement": "认识物质是由元素组成的，知道质子数相同的一类原子属于同种元素，初步认识元素周期表。",
+   "level2": "元素、分子、原子与物质",
+   "title": "元素、分子、原子与物质（7–9 年级）",
+   "statement": "认识物质是由元素组成的，初步认识元素周期表，知道物质是由分子、原子等微观粒子构成的，知道原子可以结合成分子，也可以转变为离子，知道常见元素的化合价，学习用化学式表示常见物质组成的方法。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1958,40 +1964,16 @@
      "check": {
       "status": "verified"
      },
+     "label": "元素",
      "grades": [
       9
      ],
      "grade_basis": "九年级上册、下册（化学在九年级开设）",
      "legacy_codes": [],
      "examples": []
-    }
-   ],
-   "guidance": [],
-   "examples": []
-  },
-  {
-   "code": "CH-S4-CO-03",
-   "subject": "化学",
-   "subject_slug": "chemistry",
-   "stage": "7-9",
-   "stage_code": "S4",
-   "grades": [
-    7,
-    8,
-    9
-   ],
-   "level1": "物质的组成与结构",
-   "level2": "分子、原子",
-   "title": "分子、原子（7–9 年级）",
-   "statement": "知道物质是由分子、原子等微观粒子构成的，认识原子的构成，知道原子可以结合成分子，也可以转变为离子。",
-   "statement_source": "kebiao_summary",
-   "statement_section": null,
-   "statement_pages": [],
-   "statement_source_ids": [],
-   "statement_check": null,
-   "indicators": [
+    },
     {
-     "code": "CH-S4-CO-03.1",
+     "code": "CH-S4-CO-02.2",
      "section": "内容要求",
      "text": "知道物质是由分子、原子等微观粒子构成的；",
      "pages": [
@@ -2003,6 +1985,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "分子、原子",
      "grades": [
       9
      ],
@@ -2011,7 +1994,7 @@
      "examples": []
     },
     {
-     "code": "CH-S4-CO-03.2",
+     "code": "CH-S4-CO-02.3",
      "section": "内容要求",
      "text": "认识原子是由原子核和核外电子构成的；",
      "pages": [
@@ -2023,6 +2006,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "分子、原子",
      "grades": [
       9
      ],
@@ -2031,7 +2015,7 @@
      "examples": []
     },
     {
-     "code": "CH-S4-CO-03.3",
+     "code": "CH-S4-CO-02.4",
      "section": "内容要求",
      "text": "知道原子可以结合成分子，也可以转变为离子。",
      "pages": [
@@ -2049,40 +2033,16 @@
        }
       ]
      },
+     "label": "分子、原子",
      "grades": [
       9
      ],
      "grade_basis": "九年级上册、下册（化学在九年级开设）",
      "legacy_codes": [],
      "examples": []
-    }
-   ],
-   "guidance": [],
-   "examples": []
-  },
-  {
-   "code": "CH-S4-CO-04",
-   "subject": "化学",
-   "subject_slug": "chemistry",
-   "stage": "7-9",
-   "stage_code": "S4",
-   "grades": [
-    7,
-    8,
-    9
-   ],
-   "level1": "物质的组成与结构",
-   "level2": "物质组成的表示",
-   "title": "物质组成的表示（7–9 年级）",
-   "statement": "知道可以用符号表示物质的组成，知道常见元素的化合价，学习用化学式表示常见物质的组成。",
-   "statement_source": "kebiao_summary",
-   "statement_section": null,
-   "statement_pages": [],
-   "statement_source_ids": [],
-   "statement_check": null,
-   "indicators": [
+    },
     {
-     "code": "CH-S4-CO-04.1",
+     "code": "CH-S4-CO-02.5",
      "section": "内容要求",
      "text": "知道可以用符号表示物质的组成，认识表示分子、原子、离子的符号，知道常见元素的化合价，学习用化学式表示常见物质组成的方法，认识相对原子质量、相对分子质量的含义及应用。",
      "pages": [
@@ -2094,6 +2054,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "物质组成的表示",
      "grades": [
       9
      ],
@@ -2370,9 +2331,9 @@
     9
    ],
    "level1": "物质的化学变化",
-   "level2": "化学变化的特征及化学反应的基本类型",
-   "title": "化学变化的特征及化学反应的基本类型（7–9 年级）",
-   "statement": "认识化学变化的特征和化学反应的本质，认识常见的化学反应基本类型，理解燃烧和灭火的原理。",
+   "level2": "化学反应及质量守恒定律",
+   "title": "化学反应及质量守恒定律（7–9 年级）",
+   "statement": "认识化学变化的特征和化学反应的本质，认识常见的化学反应基本类型，理解燃烧和灭火的原理，认识化学反应遵守质量守恒定律，理解质量守恒定律的微观本质，了解化学方程式的含义和书写规则。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2392,6 +2353,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "化学变化的特征及化学反应的基本类型",
      "grades": [
       9
      ],
@@ -2412,6 +2374,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "化学变化的特征及化学反应的基本类型",
      "grades": [
       9
      ],
@@ -2432,6 +2395,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "化学变化的特征及化学反应的基本类型",
      "grades": [
       9
      ],
@@ -2452,6 +2416,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "化学变化的特征及化学反应的基本类型",
      "grades": [
       9
      ],
@@ -2472,40 +2437,16 @@
      "check": {
       "status": "verified"
      },
+     "label": "化学变化的特征及化学反应的基本类型",
      "grades": [
       9
      ],
      "grade_basis": "九年级上册、下册（化学在九年级开设）",
      "legacy_codes": [],
      "examples": []
-    }
-   ],
-   "guidance": [],
-   "examples": []
-  },
-  {
-   "code": "CH-S4-RE-03",
-   "subject": "化学",
-   "subject_slug": "chemistry",
-   "stage": "7-9",
-   "stage_code": "S4",
-   "grades": [
-    7,
-    8,
-    9
-   ],
-   "level1": "物质的化学变化",
-   "level2": "化学反应的定量关系与质量守恒定律",
-   "title": "化学反应的定量关系与质量守恒定律（7–9 年级）",
-   "statement": "认识化学反应遵守质量守恒定律，理解质量守恒定律的微观本质，了解化学方程式的含义和书写规则。",
-   "statement_source": "kebiao_summary",
-   "statement_section": null,
-   "statement_pages": [],
-   "statement_source_ids": [],
-   "statement_check": null,
-   "indicators": [
+    },
     {
-     "code": "CH-S4-RE-03.1",
+     "code": "CH-S4-RE-02.6",
      "section": "内容要求",
      "text": "认识化学反应中的各物质间存在定量关系，化学反应遵守质量守恒定律；",
      "pages": [
@@ -2517,6 +2458,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "化学反应的定量关系与质量守恒定律",
      "grades": [
       9
      ],
@@ -2525,7 +2467,7 @@
      "examples": []
     },
     {
-     "code": "CH-S4-RE-03.2",
+     "code": "CH-S4-RE-02.7",
      "section": "内容要求",
      "text": "理解质量守恒定律的微观本质；",
      "pages": [
@@ -2537,6 +2479,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "化学反应的定量关系与质量守恒定律",
      "grades": [
       9
      ],
@@ -2545,7 +2488,7 @@
      "examples": []
     },
     {
-     "code": "CH-S4-RE-03.3",
+     "code": "CH-S4-RE-02.8",
      "section": "内容要求",
      "text": "知道化学方程式可以表示化学反应，了解化学方程式的含义和书写规则。",
      "pages": [
@@ -2566,6 +2509,7 @@
        }
       ]
      },
+     "label": "化学反应的定量关系与质量守恒定律",
      "grades": [
       9
      ],
@@ -3101,9 +3045,9 @@
     9
    ],
    "level1": "化学与社会•跨学科实践",
-   "level2": "科学伦理及法律规范",
-   "title": "科学伦理及法律规范（7–9 年级）",
-   "statement": "认识到应用科学知识解决问题时应恪守科学伦理，知道相关法律法规，增强遵纪守法、自我保护及维护社会安全的意识。",
+   "level2": "应对未来不确定性挑战",
+   "title": "应对未来不确定性挑战（7–9 年级）",
+   "statement": "认识到应用科学知识解决问题时应恪守科学伦理，增强遵纪守法、自我保护及维护社会安全的意识，知道人类生存与发展会面临不确定性挑战，体会以理性、积极的态度应对挑战的重要性。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3132,6 +3076,7 @@
        }
       ]
      },
+     "label": "科学伦理及法律规范",
      "grades": [
       9
      ],
@@ -3152,40 +3097,16 @@
      "check": {
       "status": "verified"
      },
+     "label": "科学伦理及法律规范",
      "grades": [
       9
      ],
      "grade_basis": "九年级上册、下册（化学在九年级开设）",
      "legacy_codes": [],
      "examples": []
-    }
-   ],
-   "guidance": [],
-   "examples": []
-  },
-  {
-   "code": "CH-S4-SO-05",
-   "subject": "化学",
-   "subject_slug": "chemistry",
-   "stage": "7-9",
-   "stage_code": "S4",
-   "grades": [
-    7,
-    8,
-    9
-   ],
-   "level1": "化学与社会•跨学科实践",
-   "level2": "社会性科学议题的合理应对",
-   "title": "社会性科学议题的合理应对（7–9 年级）",
-   "statement": "知道现代科学技术的开发和应用可能会引起的问题和人类面临的不确定性挑战，体会以理性、积极的态度应对挑战的重要性。",
-   "statement_source": "kebiao_summary",
-   "statement_section": null,
-   "statement_pages": [],
-   "statement_source_ids": [],
-   "statement_check": null,
-   "indicators": [
+    },
     {
-     "code": "CH-S4-SO-05.1",
+     "code": "CH-S4-SO-04.3",
      "section": "内容要求",
      "text": "知道现代科学技术的开发和应用可能会引起与生态环境、伦理道德、经济发展等相关的问题；",
      "pages": [
@@ -3197,6 +3118,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "社会性科学议题的合理应对",
      "grades": [
       9
      ],
@@ -3205,7 +3127,7 @@
      "examples": []
     },
     {
-     "code": "CH-S4-SO-05.2",
+     "code": "CH-S4-SO-04.4",
      "section": "内容要求",
      "text": "知道人类生存与发展会面临来自环境、能源、资源、健康和公共卫生等方面的危机与不确定性挑战；",
      "pages": [
@@ -3217,6 +3139,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "社会性科学议题的合理应对",
      "grades": [
       9
      ],
@@ -3225,7 +3148,7 @@
      "examples": []
     },
     {
-     "code": "CH-S4-SO-05.3",
+     "code": "CH-S4-SO-04.5",
      "section": "内容要求",
      "text": "通过参与社会性科学议题的探讨活动，体会以理性、积极的态度和系统、创新的思维应对挑战的重要性。",
      "pages": [
@@ -3237,6 +3160,7 @@
      "check": {
       "status": "verified"
      },
+     "label": "社会性科学议题的合理应对",
      "grades": [
       9
      ],

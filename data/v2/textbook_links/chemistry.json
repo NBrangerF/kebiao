@@ -539,53 +539,10 @@
     "indicator": "CH-S4-CO-02.1",
     "method": "toc_title",
     "score": 1
-   }
-  ],
-  "CH-S4-CO-03": [
+   },
    {
     "edition_id": "ed_ba25683b949d491afb3c",
     "textbook_title": "人教版化学9年级上册",
-    "entry_id": null,
-    "unit_id": null,
-    "title": null,
-    "level": 0,
-    "printed_page": null,
-    "pdf_page": null,
-    "indicator": null,
-    "method": "grade_basis_volume",
-    "score": 1
-   },
-   {
-    "edition_id": "ed_2b4eaf7fd74d5608c966",
-    "textbook_title": "人教版化学9年级下册",
-    "entry_id": null,
-    "unit_id": null,
-    "title": null,
-    "level": 0,
-    "printed_page": null,
-    "pdf_page": null,
-    "indicator": null,
-    "method": "grade_basis_volume",
-    "score": 1
-   }
-  ],
-  "CH-S4-CO-04": [
-   {
-    "edition_id": "ed_ba25683b949d491afb3c",
-    "textbook_title": "人教版化学9年级上册",
-    "entry_id": null,
-    "unit_id": null,
-    "title": null,
-    "level": 0,
-    "printed_page": null,
-    "pdf_page": null,
-    "indicator": null,
-    "method": "grade_basis_volume",
-    "score": 1
-   },
-   {
-    "edition_id": "ed_2b4eaf7fd74d5608c966",
-    "textbook_title": "人教版化学9年级下册",
     "entry_id": null,
     "unit_id": null,
     "title": null,
@@ -722,9 +679,7 @@
     "indicator": "CH-S4-RE-02.5",
     "method": "toc_title",
     "score": 1
-   }
-  ],
-  "CH-S4-RE-03": [
+   },
    {
     "edition_id": "ed_ba25683b949d491afb3c",
     "textbook_title": "人教版化学9年级上册",
@@ -734,7 +689,7 @@
     "level": 1,
     "printed_page": 91,
     "pdf_page": 96,
-    "indicator": "CH-S4-RE-03.3",
+    "indicator": "CH-S4-RE-02.8",
     "method": "toc_title",
     "score": 0.8
    },
@@ -747,7 +702,7 @@
     "level": 2,
     "printed_page": 92,
     "pdf_page": 97,
-    "indicator": "CH-S4-RE-03.1",
+    "indicator": "CH-S4-RE-02.6",
     "method": "toc_title",
     "score": 1
    }
@@ -908,34 +863,6 @@
    }
   ],
   "CH-S4-SO-04": [
-   {
-    "edition_id": "ed_ba25683b949d491afb3c",
-    "textbook_title": "人教版化学9年级上册",
-    "entry_id": null,
-    "unit_id": null,
-    "title": null,
-    "level": 0,
-    "printed_page": null,
-    "pdf_page": null,
-    "indicator": null,
-    "method": "grade_basis_volume",
-    "score": 1
-   },
-   {
-    "edition_id": "ed_2b4eaf7fd74d5608c966",
-    "textbook_title": "人教版化学9年级下册",
-    "entry_id": null,
-    "unit_id": null,
-    "title": null,
-    "level": 0,
-    "printed_page": null,
-    "pdf_page": null,
-    "indicator": null,
-    "method": "grade_basis_volume",
-    "score": 1
-   }
-  ],
-  "CH-S4-SO-05": [
    {
     "edition_id": "ed_ba25683b949d491afb3c",
     "textbook_title": "人教版化学9年级上册",

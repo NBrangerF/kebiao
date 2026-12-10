@@ -95,8 +95,9 @@ export interface CurriculumAppOptions {
 // How many retrieved candidates the model reads for a search, chosen from the best JUDGE_FETCH.
 const JUDGE_POOL = 36
 const JUDGE_FETCH = 120
-// A scope this small is read whole: 「3–4 年级、语文和英语以外」 is 54 standards, 7 calls of 8.
-const SCOPE_ALL = 72
+// A scope this small is read whole. Since 科学 has one standard per 学习内容 (2026-12), 「3–4 年级、语文和英语以外」 is
+// 78 standards (10 calls of 8) and the same for 5–6 年级 96 (12 calls); they were 54 and 70 when this was 72.
+const SCOPE_ALL = 96
 // Checks that can only start once the model has read the question get what is left of this, so a search ends near 20 s.
 const SEARCH_BUDGET_MS = 22000
 const SCOPE_GRADE_LABELS: Record<string, string> = { H1: '1–2 年级', H2: '3–4 年级', H3: '5–6 年级', H4: '7–9 年级' }

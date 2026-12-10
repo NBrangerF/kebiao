@@ -26,8 +26,11 @@ const LABOR_CATEGORY = {
 export const CONFIG = {
     labor: {
         unit: e => (e.part === '课程内容' && e.stage && e.topic?.length && /任务群/u.test(e.topic[e.topic.length - 1]) ? taskName(e.topic[e.topic.length - 1]) : null),
+        // 要点 are the 内容要求 sentences only, like the other subjects; the task group's 素养表现 opens the standard
+        // (first sentence as its statement) and the rest is attached under it, as 学业要求 are elsewhere (2026-12).
         statementSection: '素养表现',
-        indicatorSections: ['内容要求', '素养表现'],
+        indicatorSections: ['内容要求'],
+        requirementSections: ['素养表现'],
         guidanceSections: ['活动建议'],
         level1: unit => LABOR_CATEGORY[unit],
         level2: unit => unit,
@@ -51,7 +54,10 @@ const worse = (a, b) => (RANK[b.status] > RANK[a.status] ? b : a)
 
 function buildLabor() {
 const cfg = CONFIG.labor
-const entries = loadCatalog('2025r', slug)
+const catalog = loadCatalog('2025r', slug)
+// The catalogue files the opening of 「五、劳动素养要求」 and 表1 (p37) under the last 任务群's 活动建议; 课程内容 ends there.
+const end = catalog.findIndex(e => e.section === '活动建议' && /^五、劳动素养要求/u.test(e.text))
+const entries = catalog.slice(0, end < 0 ? catalog.length : end)
     .map(e => ({ ...e, topicKey: cfg.unit(e) }))
     .filter(e => e.topicKey && [...cfg.indicatorSections, cfg.statementSection, ...cfg.guidanceSections].includes(e.section))
 
@@ -71,6 +77,8 @@ for (const u of units.values()) {
     let inExample = false
     for (const s of raw) {
         const prev = sentences[sentences.length - 1]
+        // a ！ inside a quotation is not a sentence end: 「……求实奉献我最根本！」的铁人精神。」 (p27)
+        if (/^[”’」』]/u.test(s.text) && prev && prev.section === s.section) { prev.text += s.text; continue }
         if (/^(例如|比如|如)[：:]/u.test(s.text) && prev && prev.section === s.section) inExample = true
         if (inExample && prev && prev.section === s.section) {
             prev.official_examples = (prev.official_examples || '') + s.text
@@ -91,13 +99,18 @@ for (const u of units.values()) {
     const indicators = sentences
         .filter((s, i) => i !== statementIndex && cfg.indicatorSections.includes(s.section))
         .map((s, i) => ({ code: `${code}.${i + 1}`, text: s.text, section: s.section, pages: s.pages, source_ids: s.ids, check: s.check, ...(s.official_examples ? { official_examples: s.official_examples, official_example_ids: s.example_ids } : {}) }))
+    const requirements = sentences
+        .filter((s, i) => i !== statementIndex && cfg.requirementSections.includes(s.section))
+        .map(s => ({ text: s.official_examples ? s.text + s.official_examples : s.text, pages: s.pages, source_ids: [...s.ids, ...(s.example_ids || [])], check: s.check, section: s.section }))
     standards.push({
         code, subject: SUBJECT_NAMES[slug], subject_slug: slug, stage: u.stage, stage_code: sc, grades: gradesOf(u.stage),
         level1: l1, level2: cfg.level2(u.unit), title: `${cfg.level2(u.unit)}（${u.stage.replace('-', '–')} 年级）`,
         statement: statement?.text || '', statement_source: statement ? 'official' : 'missing', statement_section: statement?.section || null,
         statement_pages: statement?.pages || [], statement_source_ids: statement?.ids || [], statement_check: statement?.check || null,
         indicators,
-        guidance: sentences.filter(s => cfg.guidanceSections.includes(s.section)).map(s => ({ text: s.text, section: s.section, pages: s.pages, check: s.check }))
+        ...(requirements.length ? { requirements } : {}),
+        // 活动建议 keep their 「例如：……」 runs, as 素养表现 do
+        guidance: sentences.filter(s => cfg.guidanceSections.includes(s.section)).map(s => ({ text: s.official_examples ? s.text + s.official_examples : s.text, section: s.section, pages: s.pages, check: s.check }))
     })
 }
 return { standards }
@@ -393,8 +406,11 @@ function buildGeneric() {
         const role = r => u.lines.filter(e => e.role === r)
         const itemParas = paragraphs(role('item'), e => `${paraKey(e)}|${e.grade ?? ''}`)
         let indicators = (cfg.split === 'sentences' ? sentenceUnits(itemParas) : cfg.split === 'clauses' ? sentenceUnits(itemParas, /[。；！？]$/u) : itemParas).map(p => {
-            const grade = byId.get(p.ids[0]) && u.lines.find(e => e.id === p.ids[0])?.grade
-            return make(p, grade ? { grades: [grade], grade_basis: '课标原文按年级列出' } : u.grades ? { grades: u.grades, grade_basis: '课标原文：7 年级学习任务' } : {})
+            const first = byId.get(p.ids[0]) && u.lines.find(e => e.id === p.ids[0])
+            const grade = first?.grade
+            // a sub-heading inside the unit (地理「（1）陆地和海洋」) labels its 要点
+            const label = cfg.groupLabel && first?.group ? { label: first.group } : {}
+            return make(p, { ...label, ...(grade ? { grades: [grade], grade_basis: '课标原文按年级列出' } : u.grades ? { grades: u.grades, grade_basis: '课标原文：7 年级学习任务' } : {}) })
         })
         // Activities: one 要点 per named topic (its name is the label).
         const acts = new Map()
@@ -446,7 +462,6 @@ function buildGeneric() {
         if (!statement) {
             const summary = summaries.get(`${u.stage}|${u.unit}`) || summaries.get(`${u.stage}|${u.area}·${u.unit}`)
             statement = summary ? { text: summary, source: 'kebiao_summary' } : { text: '', source: 'missing' }
-            if (!summary) problems.push(`no statement: ${u.stage} ${u.unit}`)
         }
         if (u.stage === '7-9' && cfg.junior !== 'none') indicators = indicators.map(i => ({ ...i, ...(i.grades ? {} : gradesFor(u, i.text)), ...(i.text.startsWith('*') ? { optional: true } : {}) }))
         built.push({ ...u, statement, indicators, requirements })
@@ -454,6 +469,8 @@ function buildGeneric() {
     // A subject may split a built unit further (信息科技: a module into the parts the 课标 names).
     if (cfg.splitUnits) built.splice(0, built.length, ...cfg.splitUnits(built, { readTsv, summaries, problems }))
     for (const u of built) if (!u.indicators.length) problems.push(`no 要点: ${u.stage} ${u.unit}`)
+    // checked after the split, since a split unit takes the statement of each part instead of its own
+    for (const u of built) if (u.statement.source === 'missing') problems.push(`no statement: ${u.stage} ${u.unit}`)
     const areaOrder = Object.keys(cfg.areas)
     const stageOrder = Object.keys(STAGES[slug] || STAGES.default)
     built.sort((a, b) => stageOrder.indexOf(a.stage) - stageOrder.indexOf(b.stage) || areaOrder.indexOf(a.area) - areaOrder.indexOf(b.area))
@@ -463,10 +480,12 @@ function buildGeneric() {
         if (!cfg.areas[u.area]) problems.push(`no code for area ${u.area}`)
         const ck = `${sc}|${u.area}`
         counters.set(ck, (counters.get(ck) || 0) + 1)
-        const code = `${SUBJECT_PREFIX[slug]}-${sc}-${cfg.areas[u.area]}-${String(counters.get(ck)).padStart(2, '0')}`
+        // a unit may carry the 课标's own number (科学 学习内容 1.6 → -06), so one row has one number in every 学段
+        const code = `${SUBJECT_PREFIX[slug]}-${sc}-${cfg.areas[u.area]}-${String(u.num ?? counters.get(ck)).padStart(2, '0')}`
         const st = u.statement
         return {
-            code, subject: SUBJECT_NAMES[slug], subject_slug: slug, stage: u.stage, stage_code: sc, grades: gradesOf(u.stage),
+            // a unit taught in one grade of its 学段 carries it (艺术's 7 年级 tasks)
+            code, subject: SUBJECT_NAMES[slug], subject_slug: slug, stage: u.stage, stage_code: sc, grades: u.grades || gradesOf(u.stage),
             level1: u.area, ...(u.theme && u.theme !== u.unit ? { theme: u.theme } : {}), level2: u.unit,
             title: cfg.title ? cfg.title(u) : `${u.unit}（${u.stage.replace('-', '–')} 年级）`,
             statement: st.text, statement_source: st.source, statement_section: st.section || null,
@@ -580,15 +599,18 @@ function buildChinese() {
     return { standards, skipped_source_ids: skipped }
 }
 
-// 英语（沿用现有结构，docs/STANDARDS_METHOD_V2.md §4）：一级是核心素养。两类标准都用课标原文。
-//   学段目标：核心素养 × 分项 × 级别（一级 3–4、二级 5–6、三级 7–9）是一条标准，标准句是表格里的原句，各分句是要点；
-//   这张表在扫描件里各栏交错，按行框位置重建（scripts/v2/english_goals.mjs），页面提示以 PDF 为准。
-//   内容要求：级别 × 内容要素是一条标准，要点是编号条目；要素归到核心素养是 kebiao 的判断（EN_ELEMENT_LITERACY）。
+// 英语（沿用现有结构，docs/STANDARDS_METHOD_V2.md §4）：两类标准都用课标原文。
+//   学段目标：一级是核心素养，核心素养 × 分项 × 级别（一级 3–4、二级 5–6、三级 7–9）是一条标准，标准句是表格里的原句，
+//   各分句是要点；这张表在扫描件里各栏交错，按行框位置重建（scripts/v2/english_goals.mjs），页面提示以 PDF 为准。
+//   内容要求：一级是内容要素，课标在每个级别里自己编号的一张清单是一条标准（编号从 1 重新开始处分开）：主题按范畴，
+//   语言知识按知识类型，语言技能按理解性、表达性技能（三级再按七、八、九年级三张表），学习策略按策略类型；语篇、
+//   文化知识各是一张清单。要点是编号条目。2026-12 前一个要素一条标准，三级语言技能多达 75 条要点。
 //   级别取自各表按级别重新编号的条目；语用知识表第一组、学习策略表、语言技能三级各年级表按扫描件结构单独处理。
-const EN_ELEMENT_LITERACY = { 主题: '文化意识', 语篇: '语言能力', 语言知识: '语言能力', 文化知识: '文化意识', 语言技能: '语言能力', 学习策略: '学习能力' }
 const EN_ELEMENT_CODE = { 主题: 'TH', 语篇: 'TX', 语言知识: 'LK', 文化知识: 'CK', 语言技能: 'LS', 学习策略: 'ST' }
 const EN_GOAL_CODE = { 语言能力: 'LC', 文化意识: 'CA', 思维品质: 'TQ', 学习能力: 'LA' }
 const EN_LEVEL = { '3-4': '一级', '5-6': '二级', '7-9': '三级' }
+// the numbered lists of a 要素 in each 级, in the 课标's order (语言知识's come from its table titles)
+const EN_LISTS = { 主题: ['人与自我', '人与社会', '人与自然'], 语言技能: ['理解性技能', '表达性技能'], 学习策略: ['元认知策略', '认知策略', '交际策略', '情感管理策略'] }
 // 学习策略表的级别（每级四类策略，扫描件没有逐条标级别）：按段落号划分。语用知识表第一组没有识别出「一级」。
 const EN_PARA_STAGE = [[283, 284, '3-4'], [436, 458, '3-4'], [459, 480, '5-6'], [481, 520, '7-9']]
 function buildEnglish(goalsFn) {
@@ -624,7 +646,7 @@ function buildEnglish(goalsFn) {
         }
     })
     // 内容要求.
-    const lines = all.filter(e => e.part === '课程内容' && e.section === '内容要求' && EN_ELEMENT_LITERACY[(e.topic || [])[0]])
+    const lines = all.filter(e => e.part === '课程内容' && e.section === '内容要求' && EN_ELEMENT_CODE[(e.topic || [])[0]])
     // 「级别+」 items: numbered "+1." "+2." in the text, or the single unnumbered item of a "+" row (english-lines.tsv).
     // Each is an item of its own.
     const plusItem = e => /^\+/u.test(e.text) || e.marker === '+'
@@ -659,25 +681,38 @@ function buildEnglish(goalsFn) {
         }
         units.get(key).paras.push({ ...p, sub: first.sub, plus: first.plus, grades })
     }
-    const elementOrder = Object.keys(EN_ELEMENT_LITERACY)
+    const elementOrder = Object.keys(EN_ELEMENT_CODE)
     const contentUnits = [...units.values()].sort((a, b) => order.indexOf(a.stage) - order.indexOf(b.stage) || elementOrder.indexOf(a.element) - elementOrder.indexOf(b.element))
     const summaries = new Map(readTsv('docs/data/v2/summaries/english.tsv').map(([stage, unit, text]) => [`${stage}|${unit}`, text]))
-    const contentStandards = contentUnits.map(u => {
+    // Split each 要素 × 级 at the items numbered 1 (级别+ items stay with the list they follow).
+    const restart = p => /^1\s*[.．]$/u.test(items.find(x => x.id === p.ids[0]).marker || '')
+    const contentStandards = contentUnits.flatMap(u => {
         const sc = stageCode('english', u.stage)
-        const code = nextCode(sc, EN_ELEMENT_CODE[u.element])
-        const summary = summaries.get(`${u.stage}|${u.element}`)
-        if (!summary) problems.push(`no statement: ${u.stage} ${u.element}`)
-        return {
-            code, subject: '英语', subject_slug: 'english', stage: u.stage, stage_code: sc, grades: gradesOf(u.stage), level1: EN_ELEMENT_LITERACY[u.element], level2: u.element,
-            title: `${u.element}（${EN_LEVEL[u.stage]} · ${u.stage.replace('-', '–')} 年级）`,
-            statement: summary || '', statement_source: summary ? 'kebiao_summary' : 'missing', statement_section: null, statement_pages: [], statement_source_ids: [], statement_check: null,
-            indicators: u.paras.map((p, i) => ({
-                code: `${code}.${i + 1}`, ...make(p), section: '内容要求',
-                ...(p.sub ? { label: p.sub } : {}), ...(p.plus ? { optional: true, label: `${p.sub ? p.sub + ' · ' : ''}${EN_LEVEL[u.stage]}+（学有余力）` } : {}),
-                ...(u.stage === '7-9' ? (p.grades ? { grades: p.grades, grade_basis: '课标原文：语言技能三级按年级列表' } : { grades: [7, 8, 9], grade_basis: null }) : {})
-            })),
-            guidance: []
-        }
+        const runs = []
+        for (const p of u.paras) if (!runs.length || restart(p)) runs.push([p]); else runs[runs.length - 1].push(p)
+        const names = runs.map((run, r) => u.element === '语言知识' ? run[0].sub
+            : !EN_LISTS[u.element] ? u.element
+            : u.element === '语言技能' && u.stage === '7-9' ? `${EN_LISTS.语言技能[r % 2]} · ${run[0].grades[0]} 年级` : EN_LISTS[u.element][r])
+        const expected = u.element === '语言知识' ? 5 : u.element === '语言技能' && u.stage === '7-9' ? 6 : (EN_LISTS[u.element] || [u.element]).length
+        if (runs.length !== expected || names.some(n => !n)) problems.push(`english lists: ${u.stage} ${u.element} has ${runs.length} numbered lists (${names.join('、')}), expected ${expected}`)
+        return runs.map((run, r) => {
+            const code = nextCode(sc, EN_ELEMENT_CODE[u.element])
+            const level2 = names[r]
+            const summary = summaries.get(`${u.stage}|${level2}`)
+            if (!summary) problems.push(`no statement: ${u.stage} ${level2}`)
+            const where = u.element === '语言技能' && u.stage === '7-9' ? `${EN_LEVEL[u.stage]} · ${run[0].grades[0]} 年级` : `${EN_LEVEL[u.stage]} · ${u.stage.replace('-', '–')} 年级`
+            return {
+                code, subject: '英语', subject_slug: 'english', stage: u.stage, stage_code: sc, grades: gradesOf(u.stage), level1: u.element, level2,
+                title: `${level2 === u.element ? u.element : `${u.element} · ${level2.replace(/ · \d 年级$/u, '')}`}（${where}）`,
+                statement: summary || '', statement_source: summary ? 'kebiao_summary' : 'missing', statement_section: null, statement_pages: [], statement_source_ids: [], statement_check: null,
+                indicators: run.map((p, i) => ({
+                    code: `${code}.${i + 1}`, ...make(p), section: '内容要求',
+                    ...(p.plus ? { optional: true, label: `${EN_LEVEL[u.stage]}+（学有余力）` } : {}),
+                    ...(u.stage === '7-9' ? (p.grades ? { grades: p.grades, grade_basis: '课标原文：语言技能三级按年级列表' } : { grades: [7, 8, 9], grade_basis: null }) : {})
+                })),
+                guidance: []
+            }
+        })
     })
     standards.push(...goalStandards, ...contentStandards)
     standards.sort((a, b) => order.indexOf(a.stage) - order.indexOf(b.stage))

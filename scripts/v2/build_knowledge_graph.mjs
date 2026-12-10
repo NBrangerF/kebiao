@@ -241,8 +241,8 @@ function lanesOf(slug) {
         const keyOf = standard => (byLevel1 ? standard.level1 : `${standard.level1}|${standard.level2}`)
         const order = []
         for (const standard of subject.standards) if (!order.includes(keyOf(standard))) order.push(keyOf(standard))
-        // keep a 领域's themes together, and put 跨学科 rows last
-        const groups = []
+        // keep a 领域's themes together, in 课标 order, and put 跨学科 rows last
+        const groups = [...(subject.level1_order || [])]
         for (const key of order) { const group = key.split('|')[0]; if (!groups.includes(group)) groups.push(group) }
         const cross = key => (/跨学科/u.test(key) ? 1 : 0)
         order.sort((a, b) => cross(a.split('|')[0]) - cross(b.split('|')[0]) || groups.indexOf(a.split('|')[0]) - groups.indexOf(b.split('|')[0]) || cross(a) - cross(b) || order.indexOf(a) - order.indexOf(b))
@@ -270,11 +270,11 @@ function lanesOf(slug) {
         lane.requirements = requirements
             .filter(item => (lane.theme ? item.theme === lane.theme : rule.lanes === 'level1' && item.level1 === lane.name))
             .map(item => ({ text: item.text, pages: item.pages || [] }))
-        // 小学科学's core concepts in front of a junior 领域
+        // 小学科学's core concepts in front of a junior 领域 (科学's level1 since its standards are 学习内容, 2026-12)
         const roots = rule.roots?.[lane.name] || []
         if (roots.length) {
             lane.roots = {}
-            for (const standard of subjects.science.standards.filter(s => PRIMARY.includes(s.stage) && roots.includes(s.level2))) {
+            for (const standard of subjects.science.standards.filter(s => PRIMARY.includes(s.stage) && roots.includes(s.level1))) {
                 ;(lane.roots[standard.stage] ||= []).push(standard.code)
             }
         }

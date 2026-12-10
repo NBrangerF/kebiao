@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { loadV2Standard, loadV2Subject, statusLabel, gradesLabel, standardCodeOf, subjectOfCode, resolveLegacyCode } from '../data/v2Data.js'
 import { loadLearningResourceCatalog, SUBJECT_COLORS } from '../data/dataLoader'
@@ -57,16 +57,18 @@ function withAdditions(text, added = []) {
 }
 
 // One 要点: the official sentence, its place in the 课标 and, folded away, the kebiao 表现示例.
-function Indicator({ item, dimmed, targeted, checks = 0 }) {
+function Indicator({ item, dimmed, targeted, checks = 0, gradeHeaded = false, labelHeaded = false }) {
     const revised = item.check?.status === 'revised'
+    const gradeTag = item.grades?.length && !gradeHeaded
+    const labelTag = item.label && !labelHeaded
     return (
         <li id={item.code} className={`${styles.indicator} ${dimmed ? styles.dimmed : ''} ${targeted ? styles.targeted : ''}`}>
             <a className={styles.indicatorCode} href={`#${item.code}`} aria-label={`要点 ${item.code} 的链接`}>.{item.code.split('.').pop()}</a>
             <div className={styles.indicatorBody}>
-            {item.label || item.grades?.length || item.optional || revised ? (
+            {labelTag || gradeTag || item.optional || revised ? (
                 <div className={styles.indicatorTags}>
-                    {item.label ? <span className={styles.tag}>{item.label}</span> : null}
-                    {item.grades?.length ? <span className={styles.gradeTag} title={item.grade_basis || ''}>{gradesLabel(item.grades)}</span> : null}
+                    {labelTag ? <span className={styles.tag}>{item.label}</span> : null}
+                    {gradeTag ? <span className={styles.gradeTag} title={item.grade_basis || ''}>{gradesLabel(item.grades)}</span> : null}
                     {item.optional ? <span className={styles.tag}>选学</span> : null}
                     {revised ? <span className={styles.revTag} title={item.check.summary}>2025 修订</span> : null}
                 </div>
@@ -358,7 +360,7 @@ export default function StandardV2Page() {
         loadV2Standard(standardCode)
             .then(result => {
                 if (cancelled) return
-                setState(result?.subject ? { status: 'ready', ...result } : result ? { status: 'loading' } : { status: 'missing' })
+                setState(result?.subject ? { status: 'ready', ...result } : result ? { status: 'loading' } : { status: 'retired' })
                 // Prerendered pages carry only this standard; fetch the subject for the neighbours.
                 if (result && !result.subject?.standards) {
                     loadV2Subject(subjectOfCode(result.standard.code))
@@ -407,6 +409,21 @@ export default function StandardV2Page() {
         return () => { cancelled = true }
     }, [state.status, standard, target, navigate])
 
+    // A standard code retired when the standard was split (科学 2026-12): go to the first of its parts; or merged into
+    // another (地理, 化学 2026-12): go to its first 要点 there, keeping the anchor so the page says 「已并入」.
+    useEffect(() => {
+        if (state.status !== 'retired') return undefined
+        let cancelled = false
+        resolveLegacyCode(standardCode)
+            .then(to => {
+                if (cancelled) return
+                if (to?.startsWith('/standards/')) navigate(`${to.replace(/#.*/u, '')}?from=${encodeURIComponent(standardCode)}${to.match(/#.*/u)?.[0] || ''}`, { replace: true })
+                else setState({ status: 'missing' })
+            })
+            .catch(() => { if (!cancelled) setState({ status: 'missing' }) })
+        return () => { cancelled = true }
+    }, [state.status, standardCode, navigate])
+
     // Open at the 要点 named in the hash (old links land here too).
     useEffect(() => {
         if (state.status !== 'ready' || pending || !target) return undefined
@@ -424,7 +441,7 @@ export default function StandardV2Page() {
         return k < 0 ? {} : { prev: list[k - 1], next: list[k + 1], index: k + 1, total: list.length }
     }, [subject, standard])
 
-    if (state.status === 'loading' || pending) return <PageLoading className="page-content container" message={`加载标准 ${standardCode}…`} />
+    if (state.status === 'loading' || state.status === 'retired' || pending) return <PageLoading className="page-content container" message={`加载标准 ${standardCode}…`} />
     if (state.status !== 'ready') {
         return (
             <div className="page-content container">
@@ -436,8 +453,22 @@ export default function StandardV2Page() {
 
     const slug = subject.subject_slug
     const gradeOptions = [...new Set(standard.indicators.flatMap(i => i.grades || []))].sort((a, b) => a - b)
+    // 课标 lists this 学段's 要点 grade by grade (艺术 6–7): show them under its own 「6 年级」「7 年级」 subheads
+    const gradeLists = gradeOptions.length > 1 && standard.indicators.every(i => i.grades?.length === 1 && i.grade_basis === '课标原文按年级列出') ? gradeOptions : null
+    // 要点 under the 课标's own sub-headings (地理「（1）陆地和海洋」, 化学「3.2.1 元素」): each heading once, above its 要点.
+    // Labels that name every 要点 on its own (体育 的六个方面, 跨学科主题) stay tags.
+    const labelRuns = standard.indicators.every(i => i.label) ? standard.indicators.reduce((runs, i) => { if (runs.at(-1)?.label === i.label) runs.at(-1).items.push(i); else runs.push({ label: i.label, items: [i] }); return runs }, []) : []
+    const labelLists = labelRuns.length > 1 && labelRuns.length < standard.indicators.length && new Set(labelRuns.map(r => r.label)).size === labelRuns.length ? labelRuns : null
+    const indicatorGroups = gradeLists ? gradeLists.map(g => ({ key: g, head: `${g} 年级`, items: standard.indicators.filter(i => i.grades[0] === g) }))
+        : labelLists ? labelLists.map(r => ({ key: r.label, head: r.label, items: r.items }))
+        : [{ key: '', head: null, items: standard.indicators }]
+    const gradesFromBooks = standard.indicators.some(i => i.grades?.length && i.grade_basis && !i.grade_basis.startsWith('课标原文'))
     const hasRevised = standard.indicators.some(i => i.check?.status === 'revised')
     const fromIndicator = from && (standard.indicators.find(i => i.legacy_codes.includes(from)) || standard.indicators.find(i => i.code === target))
+    // a whole 2025 standard code in ?from= that lands on a whole standard was split (科学 2026-12) and this is its first
+    // part; one that lands on a 要点 was merged into this standard from that 要点 on (地理 2026-12)
+    const fromStandard = from && /^[A-Z]{2}-S\d-[A-Z]{2,3}-\d{2}$/u.test(from)
+    const fromSplit = fromStandard && !/\.\d+$/u.test(target)
     const official = standard.statement_source === 'official'
     const shareURL = `${window.location.origin}/standards/${standard.code}`
     const checkTotal = standard.indicators.reduce((n, item) => n + (checkCounts[item.code]?.length || 0), 0)
@@ -449,7 +480,12 @@ export default function StandardV2Page() {
             <div className="container">
                 {from ? (
                     <p className={styles.moved} role="note">
-                        旧编码 <code>{from}</code> 已并入这条标准{fromIndicator ? <>的要点 <a href={`#${fromIndicator.code}`}>{fromIndicator.code}</a></> : null}。kebiao 已按《义务教育课程标准（2022年版2025年修订）》重新整理：一条标准对应一个学段的一个内容单元，下列要点是课标原文。
+                        {fromSplit
+                            ? <>旧编码 <code>{from}</code> 的标准已按课标更细一级的内容拆成几条，这是其中第一条，其余几条紧接在后面（页末「下一条」）。</>
+                            : fromStandard && fromIndicator
+                                ? <>旧编码 <code>{from}</code> 的标准已并入这条标准，从要点 <a href={`#${fromIndicator.code}`}>{fromIndicator.code}</a> 起。</>
+                                : <>旧编码 <code>{from}</code> 已并入这条标准{fromIndicator ? <>的要点 <a href={`#${fromIndicator.code}`}>{fromIndicator.code}</a></> : null}。</>}
+                        kebiao 已按《义务教育课程标准（2022年版2025年修订）》重新整理：一条标准对应一个学段的一个内容单元，下列要点是课标原文。
                     </p>
                 ) : null}
 
@@ -502,7 +538,7 @@ export default function StandardV2Page() {
                         <>
                             <h2 id="indicators-title">要点 · {standard.indicators.length} 条</h2>
                             <p className={styles.labNote}>
-                                要点逐字取自课标原文{standard.stage === '7-9' && gradeOptions.length ? '；年级标签依据教材章节，没有标签的是 7–9 年级共同要求' : ''}。
+                                要点逐字取自课标原文{gradeLists ? '；课标把这个学段的要点按年级分开列出' : standard.stage === '7-9' && gradesFromBooks ? '；年级标签依据教材章节，没有标签的是 7–9 年级共同要求' : ''}。
                                 {hasRevised ? '标「2025 修订」的要点在修订版中有改动，高亮处是修订版新写入的文字。' : ''}
                             </p>
                             {gradeOptions.length > 1 ? (
@@ -527,22 +563,29 @@ export default function StandardV2Page() {
                         </>
                     }
                 >
-                    <ol className={styles.indicators}>
-                        {standard.indicators.map(item => (
-                            <Indicator
-                                key={item.code}
-                                item={item}
-                                dimmed={grade > 0 && item.grades?.length > 0 && !item.grades.includes(grade)}
-                                targeted={item.code === target}
-                                checks={checkCounts[item.code]?.length || 0}
-                            />
-                        ))}
-                    </ol>
+                    {indicatorGroups.map(group => (
+                        <Fragment key={group.key}>
+                            {group.head ? <h3 className={styles.listHead}>{group.head}</h3> : null}
+                            <ol className={styles.indicators}>
+                                {group.items.map(item => (
+                                    <Indicator
+                                        key={item.code}
+                                        item={item}
+                                        dimmed={grade > 0 && item.grades?.length > 0 && !item.grades.includes(grade)}
+                                        targeted={item.code === target}
+                                        checks={checkCounts[item.code]?.length || 0}
+                                        gradeHeaded={Boolean(gradeLists)}
+                                        labelHeaded={Boolean(labelLists)}
+                                    />
+                                ))}
+                            </ol>
+                        </Fragment>
+                    ))}
                 </Sec>
 
                 <OfficialList title={sectionOf(standard.intro, '学习任务群说明')} items={standard.intro} id="standard-intro" />
                 <OfficialList title={sectionOf(standard.requirements, '学业要求')} items={standard.requirements} id="standard-requirements" />
-                <OfficialList title="教学提示" items={standard.guidance} id="standard-guidance" />
+                <OfficialList title={sectionOf(standard.guidance, '教学提示')} items={standard.guidance} id="standard-guidance" />
 
                 {standard.examples.length ? (
                     <Sec id="standard-examples" label={<><h2>表现示例</h2><p className={styles.labNote}>kebiao 早先整理的条目，概括了本单元的学习表现，不是课标原文</p></>}>

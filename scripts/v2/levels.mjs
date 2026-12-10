@@ -1,5 +1,5 @@
 // Within one subject, every standard should be the same kind of unit and every 要点 the same kind of item
-// (docs/STANDARDS_METHOD_V2.md §5). 2026-12: 信息科技 and 体育 had a few standards with everything packed into
+// (docs/STANDARDS_METHOD_V2.md §2). 2026-12: 信息科技 and 体育 had a few standards with everything packed into
 // their 要点; these rules catch that shape when a subject is built.
 //   size   — a standard has at most MAX 要点; more means the unit is a level too coarse for the subject
 //   kind   — the 要点 of one standard come from one 课标 section (内容要求, 学业要求 …)

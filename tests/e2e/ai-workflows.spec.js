@@ -174,7 +174,7 @@ test('smart search discloses privacy redaction and deterministic fallback', asyn
 })
 
 test('smart search shows the AI relevance check: its reason and the closest 要点', async ({ page }) => {
-    const checkedItem = { ...candidate, checked_by_ai: true, relevance_reason: '要求阅读科普材料获取信息', matched_point: { code: 'SC-S2-LS-01.2', text: '阅读简单的科普读物，说出植物生长需要的条件。' } }
+    const checkedItem = { ...candidate, checked_by_ai: true, relevance_reason: '要求阅读科普材料获取信息', matched_point: { code: 'SC-S2-LO-02.1', text: '阅读简单的科普读物，说出植物生长需要的条件。' } }
     await page.route('**/api/v1/standards/semantic-search', route => route.fulfill({
         contentType: 'application/json',
         body: JSON.stringify(envelope({
@@ -183,7 +183,7 @@ test('smart search shows the AI relevance check: its reason and the closest 要�
             applied_filters: { subjects: ['science'], excluded_subjects: [], grade_bands: [], skills: [] },
             query_plan: { version: 'nlq-v2', normalized_query: '科学里跟阅读有关的', topics: [{ value: '阅读', source: 'explicit_text', confidence: 1 }], resolved_constraints: { subjects: ['science'], excluded_subjects: [], grade_bands: [], domains: [], skills: [] }, conflicts: [], ambiguities: [], needs_clarification: false, clarification_question: null },
             understanding_summary: '我理解你要查找学科为科学，主题为阅读的课程标准。',
-            results: [checkedItem, { ...checkedItem, code: 'SC-S2-LS-02', match_strength: 'supporting', relevance_reason: '涉及观察记录，可作参考', matched_point: null, standard: { ...candidate.standard, code: 'SC-S2-LS-02', standard_title: '观察记录' } }],
+            results: [checkedItem, { ...checkedItem, code: 'SC-S2-HO-01', match_strength: 'supporting', relevance_reason: '涉及观察记录，可作参考', matched_point: null, standard: { ...candidate.standard, code: 'SC-S2-HO-01', standard_title: '观察记录' } }],
             total_candidates: 40,
             relevant_candidates: 2,
             omitted_low_relevance: 38,
@@ -202,7 +202,7 @@ test('smart search shows the AI relevance check: its reason and the closest 要�
     await expect(direct.getByText('kebiao 判断')).toBeVisible()
     await expect(direct.getByText('要求阅读科普材料获取信息')).toBeVisible()
     await expect(direct.getByText('最相关的要点')).toBeVisible()
-    await expect(direct.getByText('SC-S2-LS-01.2')).toBeVisible()
+    await expect(direct.getByText('SC-S2-LO-02.1')).toBeVisible()
     await expect(page.getByText('1 条相关，可作参考', { exact: true })).toBeVisible()
     await expect(page.getByText(/AI 逐条读了 5 条候选/)).toBeVisible()
     await expect(page.getByText(/没能及时核对/)).toHaveCount(0)

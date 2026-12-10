@@ -1,12 +1,12 @@
 {
- "data_version": "2025r-11ef4c5030",
+ "data_version": "2025r-874f0a3c07",
  "schema_version": "2.0.0",
  "source_version": "义务教育课程标准（2022年版2025年修订）",
- "content_sha256": "11ef4c503047f0c7cefac690e2b18c9ba115a427af684da1ce3c916461e9f2f9",
+ "content_sha256": "874f0a3c07767bf3a891c63ea2b58197936f70e85b9e7df6a46c951b81783189",
  "totals": {
   "subjects": 14,
-  "standards": 529,
-  "indicators": 2631,
+  "standards": 655,
+  "indicators": 2579,
   "legacy_codes": 2025
  }
 }

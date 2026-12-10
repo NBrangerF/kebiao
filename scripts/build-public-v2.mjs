@@ -7,6 +7,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { checkLevels } from './v2/levels.mjs'
+import { level1Order } from './v2/lib.mjs'
 
 const SOURCE = 'data/v2'
 const OUT = 'public/data/v2'
@@ -151,6 +152,8 @@ for (const slug of ordered) {
         source_version: data.source_version || '2022年版2025年修订',
         source_note: data.source_note,
         stages,
+        // the level1 groups in 课标 order (a group that starts in a later 学段 is not last)
+        level1_order: level1Order(standards),
         stage_overview: {
             // 学段目标 rebuilt by scripts/v2/stage_goals.mjs: per stage, grouped by 核心素养 / 学科 where the 课标 groups them
             stage_goals: (overview.stage_goals || []).map(g => ({

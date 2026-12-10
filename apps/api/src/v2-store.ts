@@ -19,7 +19,7 @@ export type V2Standard = Record<string, unknown> & {
 export type V2Stage = { stage_code: string, stage: string, grades: number[], label: string, standard_count: number, indicator_count: number }
 export type V2Goal = { stage: string, stage_code: string | null, group: string | null, items: Array<{ text: string, pages: number[], check: { status: string } }> }
 export type V2Subject = {
-    subject_slug: string, subject: string, source_version: string, source_note: string, stages: V2Stage[], standards: V2Standard[],
+    subject_slug: string, subject: string, source_version: string, source_note: string, stages: V2Stage[], standards: V2Standard[], level1_order?: string[],
     stage_overview?: { stage_goals?: V2Goal[], stage_notes?: Array<{ text: string, pages: number[] }> }
 }
 export type V2ManifestSubject = { subject_slug: string, subject: string, prefix: string, file: string, stages: V2Stage[], standard_count: number, indicator_count: number }

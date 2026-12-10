@@ -43,6 +43,16 @@ const candidateStages = r => {
     return hit.length ? hit : [stageOf(r)]
 }
 
+// How well an indicator (with its official examples) covers an old record's text g, or the words its verdict quotes.
+const indicatorScore = (ind, g, quotes) => {
+    const full = ind.text + (ind.official_examples || '')
+    const quoted = quotes.length ? Math.max(...quotes.map(q => recall(grams(q), grams(full)))) : 0
+    const clauses = full.split(/[，、；：。]/u).filter(c => c.length >= 3)
+    const clauseScore = Math.max(0, ...clauses.map(c => recall(grams(c), g)))
+    const ig = grams(full)
+    return quoted >= 0.8 ? 1 + quoted : Math.max(recall(ig, g), recall(g, ig), clauseScore * 0.9)
+}
+
 const legacyMap = []
 const overview = []
 const problems = []
@@ -62,6 +72,18 @@ for (const r of legacy) {
     // official text (statement, 要点, 学业要求) best covers the old text.
     let std = null
     for (const st of stages) if (!std) { std = findStandard(st, unit); if (std) stage = st }
+    const g = grams(r.standard)
+    const quotes = [...String(v.reason).matchAll(/「([^」]{3,})」/gu)].map(m => m[1])
+    // A unit later split into several standards (科学's 核心概念 into 学习内容, 2026-12) is their level1: take the one
+    // holding the 要点 closest to the old record, so it keeps the 要点 it was linked to before the split.
+    for (const st of stages) {
+        if (std) break
+        let top = null
+        for (const cand of standards.filter(x => x.stage === st && x.level1 === unit)) {
+            for (const ind of cand.indicators) { const score = indicatorScore(ind, g, quotes); if (!top || score > top.score) top = { cand, score } }
+        }
+        if (top) { std = top.cand; stage = st }
+    }
     if (!std) {
         const og = grams(r.standard)
         const quotes0 = [...String(v.reason).matchAll(/「([^」]{3,})」/gu)].map(m => m[1])
@@ -83,16 +105,9 @@ for (const r of legacy) {
     // Closest indicator. First choice: the official words quoted in the manual verdict (「……」).
     // Otherwise the official sentence that best overlaps the old text, judged clause by clause so a
     // paraphrase of one clause of a long sentence still finds it.
-    const g = grams(r.standard)
-    const quotes = [...String(v.reason).matchAll(/「([^」]{3,})」/gu)].map(m => m[1])
     let best = null
     for (const ind of std.indicators) {
-        const full = ind.text + (ind.official_examples || '')
-        const quoted = quotes.length ? Math.max(...quotes.map(q => recall(grams(q), grams(full)))) : 0
-        const clauses = full.split(/[，、；：。]/u).filter(c => c.length >= 3)
-        const clauseScore = Math.max(0, ...clauses.map(c => recall(grams(c), g)))
-        const ig = grams(full)
-        const score = quoted >= 0.8 ? 1 + quoted : Math.max(recall(ig, g), recall(g, ig), clauseScore * 0.9)
+        const score = indicatorScore(ind, g, quotes)
         if (!best || score > best.score) best = { ind, score }
     }
     const statementScore = Math.max(recall(grams(matchText(std)), g), recall(g, grams(matchText(std))))

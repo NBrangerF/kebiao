@@ -1124,7 +1124,8 @@
      },
      "rebuilt": "table",
      "legacy_codes": [
-      "EN-D1-LA-005"
+      "EN-D1-LA-005",
+      "EN-D1-LA-015"
      ],
      "examples": []
     },
@@ -2207,10 +2208,10 @@
     3,
     4
    ],
-   "level1": "文化意识",
-   "level2": "主题",
-   "title": "主题（一级 · 3–4 年级）",
-   "statement": "围绕人与自我、人与社会、人与自然，学习身边的事物与环境、家庭与家庭生活、常见节假日、天气与日常生活、常见的动物等主题内容。",
+   "level1": "主题",
+   "level2": "人与自我",
+   "title": "主题 · 人与自我（一级 · 3–4 年级）",
+   "statement": "围绕身边的事物与环境、时间管理、生活自理与卫生习惯、个人喜好与情感表达、家庭与家庭生活、学校生活与个人感受、饮食与健康等主题开展学习。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2328,9 +2329,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-TH-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "主题",
+   "level2": "人与社会",
+   "title": "主题 · 人与社会（一级 · 3–4 年级）",
+   "statement": "围绕班级与学校规则、团队活动与集体生活、校园和社区环境与设施、同伴交往、尊长爱幼、常见的体育运动项目、交通法规与安全意识、常见职业与人们的生活、常见节假日等主题开展学习。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-TH-01.8",
+     "code": "EN-S1-TH-02.1",
      "text": "班级与学校规则，规则意识；",
      "pages": [
       17
@@ -2346,7 +2371,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.9",
+     "code": "EN-S1-TH-02.2",
      "text": "团队活动与集体生活，参与意识与集体精神；",
      "pages": [
       17
@@ -2362,7 +2387,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.10",
+     "code": "EN-S1-TH-02.3",
      "text": "校园、社区环境与设施，爱护公共设施；",
      "pages": [
       17
@@ -2378,7 +2403,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.11",
+     "code": "EN-S1-TH-02.4",
      "text": "同伴交往，相互尊重，友好互助；",
      "pages": [
       17
@@ -2394,7 +2419,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.12",
+     "code": "EN-S1-TH-02.5",
      "text": "尊长爱幼，懂得感恩；",
      "pages": [
       17
@@ -2410,7 +2435,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.13",
+     "code": "EN-S1-TH-02.6",
      "text": "常见的体育运动项目，运动与健康；",
      "pages": [
       18
@@ -2436,7 +2461,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.14",
+     "code": "EN-S1-TH-02.7",
      "text": "交通法规，安全意识；",
      "pages": [
       18
@@ -2452,7 +2477,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.15",
+     "code": "EN-S1-TH-02.8",
      "text": "常见职业与人们的生活；",
      "pages": [
       18
@@ -2478,7 +2503,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.16",
+     "code": "EN-S1-TH-02.9",
      "text": "常见节假日，文化体验。",
      "pages": [
       18
@@ -2492,9 +2517,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-TH-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "主题",
+   "level2": "人与自然",
+   "title": "主题 · 人与自然（一级 · 3–4 年级）",
+   "statement": "围绕天气与日常生活、季节的特征与变化、身边的自然现象与生态环境、常见的动物等主题开展学习。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-TH-01.17",
+     "code": "EN-S1-TH-03.1",
      "text": "天气与日常生活；",
      "pages": [
       18
@@ -2519,7 +2568,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.18",
+     "code": "EN-S1-TH-03.2",
      "text": "季节的特征与变化，季节与生活；",
      "pages": [
       18
@@ -2535,7 +2584,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.19",
+     "code": "EN-S1-TH-03.3",
      "text": "身边的自然现象与生态环境；",
      "pages": [
       18
@@ -2551,7 +2600,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-TH-01.20",
+     "code": "EN-S1-TH-03.4",
      "text": "常见的动物，动物的特征与生活环境。",
      "pages": [
       18
@@ -2580,7 +2629,7 @@
     3,
     4
    ],
-   "level1": "语言能力",
+   "level1": "语篇",
    "level2": "语篇",
    "title": "语篇（一级 · 3–4 年级）",
    "statement": "学习歌谣、歌曲、韵文，日常简短对话、独白，配图故事和介绍类、应用类等简单语篇。",
@@ -2700,10 +2749,10 @@
     3,
     4
    ],
-   "level1": "语言能力",
-   "level2": "语言知识",
-   "title": "语言知识（一级 · 3–4 年级）",
-   "statement": "识别和读出字母，感知简单的拼读规则，借助图片和实物理解词汇，在语境中感知常用简单句的表意功能，识别对话中的话轮转换，使用简单的称谓语、问候语和告别语。",
+   "level1": "语言知识",
+   "level2": "语音知识",
+   "title": "语言知识 · 语音知识（一级 · 3–4 年级）",
+   "statement": "识别并读出26个大、小写字母，感知字母在单词中的发音和简单的拼读规则，体会单词的重音和句子的升调与降调。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -2723,7 +2772,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
     },
@@ -2740,7 +2788,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
     },
@@ -2757,7 +2804,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
     },
@@ -2780,12 +2826,35 @@
       ]
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-LK-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "语言知识",
+   "level2": "词汇知识",
+   "title": "语言知识 · 词汇知识（一级 · 3–4 年级）",
+   "statement": "知道单词由字母构成，借助图片、实物理解词汇的意思，根据单词的音、形、义学习词汇，体会词汇在语境中表达的意思。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-LK-01.5",
+     "code": "EN-S1-LK-02.1",
      "text": "知道单词由字母构成；",
      "pages": [
       23
@@ -2797,12 +2866,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.6",
+     "code": "EN-S1-LK-02.2",
      "text": "借助图片、实物理解词汇的意思；",
      "pages": [
       23
@@ -2814,14 +2882,13 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "legacy_codes": [
       "EN-D1-LA-017"
      ],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.7",
+     "code": "EN-S1-LK-02.3",
      "text": "根据视觉或听觉提示，如图片、动作、动画、声音等，说出单词和短语；",
      "pages": [
       23
@@ -2833,12 +2900,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.8",
+     "code": "EN-S1-LK-02.4",
      "text": "根据单词的音、形、义学习词汇，体会词汇在语境中表达的意思。",
      "pages": [
       23
@@ -2850,12 +2916,35 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-LK-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "语言知识",
+   "level2": "语法知识",
+   "title": "语言知识 · 语法知识（一级 · 3–4 年级）",
+   "statement": "在语境中感知、体会常用简单句的表意功能，理解一般现在时和现在进行时的形式、意义、用法，运用所学语法知识描述人和物，进行简单交流。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-LK-01.9",
+     "code": "EN-S1-LK-03.1",
      "text": "在语境中感知、体会常用简单句的表意功能；",
      "pages": [
       24
@@ -2867,12 +2956,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.10",
+     "code": "EN-S1-LK-03.2",
      "text": "在语境中理解一般现在时和现在进行时的形式，意义、用法；",
      "pages": [
       24
@@ -2884,12 +2972,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.11",
+     "code": "EN-S1-LK-03.3",
      "text": "围绕相关主题，在语境中运用所学语法知识描述人和物，进行简单交流。",
      "pages": [
       24
@@ -2901,12 +2988,35 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-LK-04",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "语言知识",
+   "level2": "语篇知识",
+   "title": "语言知识 · 语篇知识（一级 · 3–4 年级）",
+   "statement": "识别对话中的话轮转换，知道语篇有不同类型，体会语篇中图片与文字之间的关系。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-LK-01.12",
+     "code": "EN-S1-LK-04.1",
      "text": "识别对话中的话轮转换；",
      "pages": [
       25
@@ -2918,12 +3028,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.13",
+     "code": "EN-S1-LK-04.2",
      "text": "知道语篇有不同类型，如对话、配图故事；",
      "pages": [
       25
@@ -2935,12 +3044,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.14",
+     "code": "EN-S1-LK-04.3",
      "text": "体会语篇中图片与文字之间的关系。",
      "pages": [
       25
@@ -2952,12 +3060,35 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-LK-05",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "语言知识",
+   "level2": "语用知识",
+   "title": "语言知识 · 语用知识（一级 · 3–4 年级）",
+   "statement": "使用简单的称谓语、问候语和告别语以及基本的礼貌用语与他人进行得体的交流，对他人的赞扬、道歉、致谢等作出恰当的回应。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-LK-01.15",
+     "code": "EN-S1-LK-05.1",
      "text": "使用简单的称谓语、问候语和告别语与他人进行得体的交流；",
      "pages": [
       26
@@ -2969,12 +3100,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.16",
+     "code": "EN-S1-LK-05.2",
      "text": "在语境中使用基本的礼貌用语与他人交流；",
      "pages": [
       26
@@ -2986,12 +3116,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S1-LK-01.17",
+     "code": "EN-S1-LK-05.3",
      "text": "对他人的赞扬、道歉、致谢等作出恰当的回应。",
      "pages": [
       26
@@ -3003,10 +3132,7 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
-     "legacy_codes": [
-      "EN-D1-LA-016"
-     ],
+     "legacy_codes": [],
      "examples": []
     }
    ],
@@ -3023,7 +3149,7 @@
     3,
     4
    ],
-   "level1": "文化意识",
+   "level1": "文化知识",
    "level2": "文化知识",
    "title": "文化知识（一级 · 3–4 年级）",
    "statement": "了解人际交往中英语与汉语在表达方式上的异同、不同文化背景下学校和家庭生活的异同，以及中外典型文化标志物和传统节日的简单信息。",
@@ -3095,10 +3221,10 @@
     3,
     4
    ],
-   "level1": "语言能力",
-   "level2": "语言技能",
-   "title": "语言技能（一级 · 3–4 年级）",
-   "statement": "理解课堂中的简单指令和简单语篇的主要信息，互致问候、交流简单的个人和家庭信息、表达情感和喜好、介绍日常生活，正确书写字母、单词和句子，仿写简单的句子。",
+   "level1": "语言技能",
+   "level2": "理解性技能",
+   "title": "语言技能 · 理解性技能（一级 · 3–4 年级）",
+   "statement": "理解课堂中的简单指令并作出反应，推测语篇的主题、语境及主要信息，在听、读、看的过程中有目的地提取、梳理所需信息，推断多模态语篇传达的意义和说话者的情绪、情感、态度和意图。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3222,9 +3348,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-LS-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "语言技能",
+   "level2": "表达性技能",
+   "title": "语言技能 · 表达性技能（一级 · 3–4 年级）",
+   "statement": "与他人互致简单的问候或道别，正确朗读学过的对话、故事和文段，交流简单的个人和家庭信息，表达简单的情感和喜好，简单介绍自己的日常起居和学校生活，正确书写字母、单词和句子，仿写简单的句子。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-LS-01.8",
+     "code": "EN-S1-LS-02.1",
      "text": "在语境中与他人互致简单的问候或道别；",
      "pages": [
       28
@@ -3240,7 +3390,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.9",
+     "code": "EN-S1-LS-02.2",
      "text": "演唱所学的简单英语歌曲；",
      "pages": [
       28
@@ -3256,7 +3406,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.10",
+     "code": "EN-S1-LS-02.3",
      "text": "大声跟读音视频材料，正确朗读学过的对话、故事和文段；",
      "pages": [
       28
@@ -3272,7 +3422,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.11",
+     "code": "EN-S1-LS-02.4",
      "text": "交流简单的个人和家庭信息，如姓名、家庭情况等；",
      "pages": [
       28
@@ -3288,7 +3438,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.12",
+     "code": "EN-S1-LS-02.5",
      "text": "表达简单的情感和喜好，如喜欢或不喜欢、想要或不想要；",
      "pages": [
       28
@@ -3304,7 +3454,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.13",
+     "code": "EN-S1-LS-02.6",
      "text": "简单介绍自己的日常起居和生活，如作息时间、一日三餐、体育活动、兴趣爱好等；",
      "pages": [
       28
@@ -3320,7 +3470,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.14",
+     "code": "EN-S1-LS-02.7",
      "text": "简单介绍自己的学校和学校生活，如学校设施、课程、活动，以及同学、老师等；",
      "pages": [
       28
@@ -3336,7 +3486,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.15",
+     "code": "EN-S1-LS-02.8",
      "text": "简单介绍自己喜欢的动物，如外形特征和生活环境等；",
      "pages": [
       29
@@ -3352,7 +3502,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.16",
+     "code": "EN-S1-LS-02.9",
      "text": "用简单的语句描述图片或事物；",
      "pages": [
       29
@@ -3368,7 +3518,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.17",
+     "code": "EN-S1-LS-02.10",
      "text": "在教师指导下进行简单的角色扮演；",
      "pages": [
       29
@@ -3384,7 +3534,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.18",
+     "code": "EN-S1-LS-02.11",
      "text": "正确书写字母、单词和句子；",
      "pages": [
       29
@@ -3410,7 +3560,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.19",
+     "code": "EN-S1-LS-02.12",
      "text": "根据图片或语境，仿写简单的句子。",
      "pages": [
       29
@@ -3436,7 +3586,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.20",
+     "code": "EN-S1-LS-02.13",
      "text": "在画面的提示下，为所学对话、故事或动画片段配音；",
      "pages": [
       29
@@ -3454,7 +3604,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-LS-01.21",
+     "code": "EN-S1-LS-02.14",
      "text": "口头描述事件或讲述小故事。",
      "pages": [
       29
@@ -3491,10 +3641,10 @@
     3,
     4
    ],
-   "level1": "学习能力",
-   "level2": "学习策略",
-   "title": "学习策略（一级 · 3–4 年级）",
-   "statement": "在学习时集中注意力，注意倾听，尝试运用多种途径学习英语，在语境中学习词汇和语法，积极运用所学英语进行表达和交流，对英语学习有兴趣，敢于开口。",
+   "level1": "学习策略",
+   "level2": "元认知策略",
+   "title": "学习策略 · 元认知策略（一级 · 3–4 年级）",
+   "statement": "在学习时集中注意力，在交流中注意倾听、积极思考，尝试运用多种途径学习英语，在教师指导下制订简单的学习计划，意识到自己英语学习中的进步与不足，并作出适当调整。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -3580,9 +3730,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-ST-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "学习策略",
+   "level2": "认知策略",
+   "title": "学习策略 · 认知策略（一级 · 3–4 年级）",
+   "statement": "在词语与相应事物之间、新旧语言知识之间建立联系，在语境中学习词汇和语法，积极运用所学英语进行表达和交流，注意观察生活和媒体中使用的简单英语。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-ST-01.6",
+     "code": "EN-S1-ST-02.1",
      "text": "在词语与相应事物之间建立联系；",
      "pages": [
       35
@@ -3598,7 +3772,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.7",
+     "code": "EN-S1-ST-02.2",
      "text": "在新旧语言知识之间建立联系；",
      "pages": [
       35
@@ -3614,7 +3788,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.8",
+     "code": "EN-S1-ST-02.3",
      "text": "在语境中学习词汇和语法；",
      "pages": [
       35
@@ -3630,7 +3804,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.9",
+     "code": "EN-S1-ST-02.4",
      "text": "通过分类等方法加深对词汇的理解和记忆；",
      "pages": [
       35
@@ -3646,7 +3820,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.10",
+     "code": "EN-S1-ST-02.5",
      "text": "积极运用所学英语进行表达和交流；",
      "pages": [
       35
@@ -3662,7 +3836,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.11",
+     "code": "EN-S1-ST-02.6",
      "text": "注意观察生活和媒体中使用的简单英语。",
      "pages": [
       35
@@ -3676,9 +3850,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-ST-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "学习策略",
+   "level2": "交际策略",
+   "title": "学习策略 · 交际策略（一级 · 3–4 年级）",
+   "statement": "没听懂对方说的英语时，请对方说慢一些或再说一遍，在表达遇到困难时，用简单的手势、指示代词等手段辅助表达。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-ST-01.12",
+     "code": "EN-S1-ST-03.1",
      "text": "没听懂对方说的英语时，会请对方说慢一些或再说一遍；",
      "pages": [
       35
@@ -3694,7 +3892,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.13",
+     "code": "EN-S1-ST-03.2",
      "text": "在表达遇到困难时，用简单的手势、指示代词等手段辅助表达。",
      "pages": [
       35
@@ -3718,9 +3916,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S1-ST-04",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "3-4",
+   "stage_code": "S1",
+   "grades": [
+    3,
+    4
+   ],
+   "level1": "学习策略",
+   "level2": "情感管理策略",
+   "title": "学习策略 · 情感管理策略（一级 · 3–4 年级）",
+   "statement": "对英语学习有兴趣，乐于参与学习活动，敢于开口，表达中不怕出错，乐于与他人共同完成学习任务。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S1-ST-01.14",
+     "code": "EN-S1-ST-04.1",
      "text": "对英语学习有兴趣，乐于参与学习活动；",
      "pages": [
       35
@@ -3736,7 +3958,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.15",
+     "code": "EN-S1-ST-04.2",
      "text": "敢于开口，表达中不怕出错；",
      "pages": [
       35
@@ -3752,7 +3974,7 @@
      "examples": []
     },
     {
-     "code": "EN-S1-ST-01.16",
+     "code": "EN-S1-ST-04.3",
      "text": "有与同伴合作学习的愿望，乐于与他人共同完成学习任务。",
      "pages": [
       35
@@ -4955,10 +5177,10 @@
     5,
     6
    ],
-   "level1": "文化意识",
-   "level2": "主题",
-   "title": "主题（二级 · 5–6 年级）",
-   "statement": "围绕学习与生活的自我管理、健康文明的生活方式、情绪与情感、社团活动、传统节日、科学技术改变生活、人与自然相互依存、地球与宇宙探索等主题开展学习。",
+   "level1": "主题",
+   "level2": "人与自我",
+   "title": "主题 · 人与自我（二级 · 5–6 年级）",
+   "statement": "围绕学习与生活的自我管理、乐学善学、健康、文明的行为习惯与生活方式、运动与游戏、安全与防护、情绪与情感、生活与学习中的困难、问题和解决方式、零用钱的使用、劳动习惯与技能等主题开展学习。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -5108,9 +5330,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-TH-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "主题",
+   "level2": "人与社会",
+   "title": "主题 · 人与社会（二级 · 5–6 年级）",
+   "statement": "围绕校园与社区环境保护、公益劳动与公共服务、文明礼貌、诚实守信、孝亲敬长、社团活动、对社会有突出贡献的人物、中外名胜古迹、世界主要国家的传统节日、科学技术改变生活等主题开展学习。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-TH-01.10",
+     "code": "EN-S2-TH-02.1",
      "text": "校园与社区环境保护，公益劳动与公共服务；",
      "pages": [
       18
@@ -5126,7 +5372,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.11",
+     "code": "EN-S2-TH-02.2",
      "text": "自尊自律，文明礼貌，诚实守信，孝亲敬长；",
      "pages": [
       18
@@ -5142,7 +5388,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.12",
+     "code": "EN-S2-TH-02.3",
      "text": "个人感受与见解，倾听、体谅他人，包容与宽容；",
      "pages": [
       18
@@ -5159,7 +5405,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.13",
+     "code": "EN-S2-TH-02.4",
      "text": "运动、文艺等社团活动，潜能发掘；",
      "pages": [
       18
@@ -5175,7 +5421,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.14",
+     "code": "EN-S2-TH-02.5",
      "text": "对社会有突出贡献的人物及其事迹；",
      "pages": [
       18
@@ -5192,7 +5438,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.15",
+     "code": "EN-S2-TH-02.6",
      "text": "中外名胜古迹的相关知识和游览体验；",
      "pages": [
       18
@@ -5208,7 +5454,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.16",
+     "code": "EN-S2-TH-02.7",
      "text": "世界主要国家的传统节日，文化体验；",
      "pages": [
       18
@@ -5224,7 +5470,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.17",
+     "code": "EN-S2-TH-02.8",
      "text": "科学技术改变生活。",
      "pages": [
       18
@@ -5238,9 +5484,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-TH-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "主题",
+   "level2": "人与自然",
+   "title": "主题 · 人与自然（二级 · 5–6 年级）",
+   "statement": "围绕中国主要城市及家乡的地理位置与自然环境、世界主要国家的名称、地理位置与自然景观、人与自然相互依存、种植与养殖、自然灾害与灾害防范、地球与宇宙探索等主题开展学习。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-TH-01.18",
+     "code": "EN-S2-TH-03.1",
      "text": "中国主要城市及家乡的地理位置与自然环境；",
      "pages": [
       19
@@ -5256,7 +5526,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.19",
+     "code": "EN-S2-TH-03.2",
      "text": "世界主要国家的名称、地理位置与自然景观；",
      "pages": [
       19
@@ -5272,7 +5542,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.20",
+     "code": "EN-S2-TH-03.3",
      "text": "人与自然相互依存，绿色生活的理念和行为；",
      "pages": [
       19
@@ -5288,7 +5558,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.21",
+     "code": "EN-S2-TH-03.4",
      "text": "种植与养殖，热爱并善待生命；",
      "pages": [
       19
@@ -5304,7 +5574,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.22",
+     "code": "EN-S2-TH-03.5",
      "text": "自然灾害与人身安全，灾害防范基本常识；",
      "pages": [
       19
@@ -5320,7 +5590,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-TH-01.23",
+     "code": "EN-S2-TH-03.6",
      "text": "地球与宇宙探索。",
      "pages": [
       19
@@ -5349,7 +5619,7 @@
     5,
     6
    ],
-   "level1": "语言能力",
+   "level1": "语篇",
    "level2": "语篇",
    "title": "语篇（二级 · 5–6 年级）",
    "statement": "学习日常简单对话、独白，记叙文，说明文，应用文，工具书，新媒体语篇等语篇类型。",
@@ -5502,10 +5772,10 @@
     5,
     6
    ],
-   "level1": "语言能力",
-   "level2": "语言知识",
-   "title": "语言知识（二级 · 5–6 年级）",
-   "statement": "借助拼读规则拼读单词，用正确的语音、语调朗读，在语境中理解和运用词汇和常用简单句、一般过去时和一般将来时，判断故事类语篇的结构，根据语境得体表达自己。",
+   "level1": "语言知识",
+   "level2": "语音知识",
+   "title": "语言知识 · 语音知识（二级 · 5–6 年级）",
+   "statement": "借助拼读规则拼读单词，使用正确的语音、语调朗读学过的对话和短文，体会意群、语调与节奏，在口头表达中做到语音基本正确，语调自然、流畅。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -5525,7 +5795,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
     },
@@ -5542,7 +5811,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
     },
@@ -5559,7 +5827,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
     },
@@ -5576,7 +5843,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
     },
@@ -5593,12 +5859,35 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-LK-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "语言知识",
+   "level2": "词汇知识",
+   "title": "语言知识 · 词汇知识（二级 · 5–6 年级）",
+   "statement": "在语境中理解词汇的含义，在特定语境中运用词汇描述事物、行为、过程和特征，初步运用500个左右单词，就规定的主题进行交流与表达。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-LK-01.6",
+     "code": "EN-S2-LK-02.1",
      "text": "在语境中理解词汇的含义，在运用中逐步积累词汇；",
      "pages": [
       23
@@ -5610,12 +5899,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.7",
+     "code": "EN-S2-LK-02.2",
      "text": "在特定语境中，运用词汇描述事物、行为、过程和特征，表达与主题相关的主要信息和观点；",
      "pages": [
       23
@@ -5627,12 +5915,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.8",
+     "code": "EN-S2-LK-02.3",
      "text": "能初步运用500个左右单词（见附录3），就规定的主题进行交流与表达，另外可以根据实际情况接触并学习三级词汇和相关主题范围内100～300个单词，以及一定数量的习惯用语或固定搭配。",
      "pages": [
       23
@@ -5644,12 +5931,35 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-LK-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "语言知识",
+   "level2": "语法知识",
+   "title": "语言知识 · 语法知识（二级 · 5–6 年级）",
+   "statement": "在语境中理解常用简单句的基本结构和表意功能，理解一般过去时和一般将来时的形式、意义、用法，运用所学语法知识描述、比较人和物，描述具体事件的发生、发展和结局。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-LK-01.9",
+     "code": "EN-S2-LK-03.1",
      "text": "在语境中理解常用简单句的基本结构和表意功能；",
      "pages": [
       24
@@ -5667,12 +5977,11 @@
       ]
      },
      "section": "内容要求",
-     "label": "语法知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.10",
+     "code": "EN-S2-LK-03.2",
      "text": "在语境中理解一般过去时和一般将来时的形式、意义、用法；",
      "pages": [
       24
@@ -5690,12 +5999,11 @@
       ]
      },
      "section": "内容要求",
-     "label": "语法知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.11",
+     "code": "EN-S2-LK-03.3",
      "text": "在语境中运用所学语法知识描述、比较人和物，描述具体事件的发生、发展和结局，描述时间、地点和方位等。",
      "pages": [
       24
@@ -5707,12 +6015,35 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-LK-04",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "语言知识",
+   "level2": "语篇知识",
+   "title": "语言知识 · 语篇知识（二级 · 5–6 年级）",
+   "statement": "判断故事类语篇的开头、中间和结尾，发现语篇中段落主题句与段落内容之间的关系，利用语篇的标题、图片等信息辅助语篇理解。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-LK-01.12",
+     "code": "EN-S2-LK-04.1",
      "text": "判断故事类语篇的开头、中间和结尾，辨识时间、地点、人物，以及事件的发生、发展和结局等；",
      "pages": [
       25
@@ -5724,12 +6055,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.13",
+     "code": "EN-S2-LK-04.2",
      "text": "发现语篇中段落主题句与段落内容之间的关系；",
      "pages": [
       25
@@ -5741,12 +6071,11 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.14",
+     "code": "EN-S2-LK-04.3",
      "text": "利用语篇的标题、图片等信息辅助语篇理解。",
      "pages": [
       25
@@ -5758,12 +6087,35 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-LK-05",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "语言知识",
+   "level2": "语用知识",
+   "title": "语言知识 · 语用知识（二级 · 5–6 年级）",
+   "statement": "根据具体语境的需求，初步运用所学语言，得体表达自己的情感、态度和观点，在购物、就医、打电话、问路等具体语境中与他人进行得体的交流，对他人的邀请、祝愿、请求与帮助等作出恰当的回应。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-LK-01.15",
+     "code": "EN-S2-LK-05.1",
      "text": "根据具体语境的需求，初步运用所学语言，得体表达自己的情感、态度和观点；",
      "pages": [
       26
@@ -5775,14 +6127,13 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
      "legacy_codes": [
       "EN-D2-LA-015"
      ],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.16",
+     "code": "EN-S2-LK-05.2",
      "text": "在具体语境中，如购物、就医、打电话、问路等，与他人进行得体的交流；",
      "pages": [
       26
@@ -5800,12 +6151,11 @@
       ]
      },
      "section": "内容要求",
-     "label": "语用知识",
      "legacy_codes": [],
      "examples": []
     },
     {
-     "code": "EN-S2-LK-01.17",
+     "code": "EN-S2-LK-05.3",
      "text": "对他人的邀请、祝愿、请求与帮助等作出恰当的回应。",
      "pages": [
       26
@@ -5817,7 +6167,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
      "legacy_codes": [
       "EN-D2-LA-011"
      ],
@@ -5837,7 +6186,7 @@
     5,
     6
    ],
-   "level1": "文化意识",
+   "level1": "文化知识",
    "level2": "文化知识",
    "title": "文化知识（二级 · 5–6 年级）",
    "statement": "了解不同文化背景下的行为举止和生活习俗、中外重大节日、简单的英语优秀文学作品、中外代表人物和世界主要国家的基本信息，感知与体验文化多样性。",
@@ -5981,10 +6330,10 @@
     5,
     6
    ],
-   "level1": "语言能力",
-   "level2": "语言技能",
-   "title": "语言技能（二级 · 5–6 年级）",
-   "statement": "理解常见主题的语篇，提取、梳理、归纳主要信息，比较和概括语篇内容，与他人进行简单的交流，复述语篇大意，表演小故事或短剧，写出几个意思基本连贯的句子。",
+   "level1": "语言技能",
+   "level2": "理解性技能",
+   "title": "语言技能 · 理解性技能（二级 · 5–6 年级）",
+   "statement": "理解日常学习和生活中的简单指令，借助图片、图像等，理解常见主题的语篇，提取、梳理、归纳主要信息，猜测语篇中词汇的意思，推测未知信息，概括语篇的主要内容，理解多模态语篇传达的意义。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -6172,9 +6521,33 @@
      "label": "二级+（学有余力）",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-LS-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "语言技能",
+   "level2": "表达性技能",
+   "title": "语言技能 · 表达性技能（二级 · 5–6 年级）",
+   "statement": "运用所学的日常用语与他人进行简单的交流，完整、连贯地朗读所学语篇，简单复述语篇大意，表达个人的情感、态度和观点，表演小故事或短剧，写出几个意思基本连贯的句子，正确使用大小写字母和常见标点符号。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-LS-01.12",
+     "code": "EN-S2-LS-02.1",
      "text": "运用所学的日常用语与他人进行简单的交流，如询问个人基本信息；",
      "pages": [
       30
@@ -6190,7 +6563,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.13",
+     "code": "EN-S2-LS-02.2",
      "text": "完整、连贯地朗读所学语篇，在教师指导下或借助语言支架，简单复述语篇大意；",
      "pages": [
       30
@@ -6206,7 +6579,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.14",
+     "code": "EN-S2-LS-02.3",
      "text": "围绕相关主题和所读内容进行简短叙述或简单交流，表达个人的情感、态度和观点；",
      "pages": [
       30
@@ -6222,7 +6595,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.15",
+     "code": "EN-S2-LS-02.4",
      "text": "在教师帮助下表演小故事或短剧；",
      "pages": [
       30
@@ -6238,7 +6611,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.16",
+     "code": "EN-S2-LS-02.5",
      "text": "简单描述事件或讲述简单的小故事；",
      "pages": [
       30
@@ -6256,7 +6629,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.17",
+     "code": "EN-S2-LS-02.6",
      "text": "围绕图片内容，写出几句意思基本连贯的描述；",
      "pages": [
       30
@@ -6299,7 +6672,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.18",
+     "code": "EN-S2-LS-02.7",
      "text": "模仿范文的结构和内容写出几个意思基本连贯的句子，并尝试使用描述性词语添加细节，使内容丰富、生动；",
      "pages": [
       30
@@ -6340,7 +6713,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.19",
+     "code": "EN-S2-LS-02.8",
      "text": "正确使用大小写字母和常见标点符号，单词拼写基本正确；",
      "pages": [
       30
@@ -6358,7 +6731,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.20",
+     "code": "EN-S2-LS-02.9",
      "text": "根据需要，运用图表、海报、自制绘本等方式创造性地表达意义。",
      "pages": [
       30
@@ -6374,7 +6747,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.21",
+     "code": "EN-S2-LS-02.10",
      "text": "结合相关主题进行简短的主题演讲，做到观点基本明确、逻辑比较清楚、语音正确、语调自然；",
      "pages": [
       30
@@ -6392,7 +6765,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-LS-01.22",
+     "code": "EN-S2-LS-02.11",
      "text": "结合主题图或连环画，口头创编故事，有一定的情节，语言基本准确。",
      "pages": [
       30
@@ -6423,10 +6796,10 @@
     5,
     6
    ],
-   "level1": "学习能力",
-   "level2": "学习策略",
-   "title": "学习策略（二级 · 5–6 年级）",
-   "statement": "根据需要进行预习和复习，制订简单的学习计划，对学习过程和效果进行自我评价，借助图表、思维导图等工具归纳整理，保持对英语学习的积极态度和自信心，主动开展合作学习。",
+   "level1": "学习策略",
+   "level2": "元认知策略",
+   "title": "学习策略 · 元认知策略（二级 · 5–6 年级）",
+   "statement": "根据需要进行预习，对所学内容主动复习和归纳，制订简单的学习计划，合理安排学习时间，主动利用图书馆和相关资源进行拓展学习，探索适合自己的学习方法，对学习过程和效果进行自我评价和反思。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -6528,9 +6901,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-ST-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "学习策略",
+   "level2": "认知策略",
+   "title": "学习策略 · 认知策略（二级 · 5–6 年级）",
+   "statement": "运用已有语言积累和生活经验完成新的学习任务，借助图表、思维导图等工具归纳、整理所学内容，借助拼读规则拼读生词，在学习内容与个人经历之间建立有意义的联系，养成按意群阅读的习惯。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-ST-01.7",
+     "code": "EN-S2-ST-02.1",
      "text": "运用已有语言积累和生活经验完成新的学习任务；",
      "pages": [
       35
@@ -6546,7 +6943,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-ST-01.8",
+     "code": "EN-S2-ST-02.2",
      "text": "借助图表、思维导图等工具归纳、整理所学内容；",
      "pages": [
       35
@@ -6562,7 +6959,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-ST-01.9",
+     "code": "EN-S2-ST-02.3",
      "text": "借助拼读规则拼读生词；",
      "pages": [
       35
@@ -6578,7 +6975,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-ST-01.10",
+     "code": "EN-S2-ST-02.4",
      "text": "在学习内容与个人经历之间建立有意义的联系；",
      "pages": [
       35
@@ -6594,7 +6991,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-ST-01.11",
+     "code": "EN-S2-ST-02.5",
      "text": "养成按意群阅读的习惯。",
      "pages": [
       35
@@ -6608,9 +7005,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-ST-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "学习策略",
+   "level2": "交际策略",
+   "title": "学习策略 · 交际策略（二级 · 5–6 年级）",
+   "statement": "借助非语言信息线索理解他人表达的信息，在口头表达中借助目光、表情、手势、动作等非语言手段表达意思。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-ST-01.12",
+     "code": "EN-S2-ST-03.1",
      "text": "借助非语言信息线索理解他人表达的信息；",
      "pages": [
       35
@@ -6626,7 +7047,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-ST-01.13",
+     "code": "EN-S2-ST-03.2",
      "text": "能在口头表达中借助目光、表情、手势、动作等非语言手段表达意思。",
      "pages": [
       35
@@ -6640,9 +7061,33 @@
      "section": "内容要求",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S2-ST-04",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "5-6",
+   "stage_code": "S2",
+   "grades": [
+    5,
+    6
+   ],
+   "level1": "学习策略",
+   "level2": "情感管理策略",
+   "title": "学习策略 · 情感管理策略（二级 · 5–6 年级）",
+   "statement": "保持对英语学习的积极态度和自信心，主动参与各种学习和运用语言的实践活动，主动与同学开展合作学习，遇到困难或取得进步时能有效调整自己的情绪。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S2-ST-01.14",
+     "code": "EN-S2-ST-04.1",
      "text": "保持对英语学习的积极态度和自信心，主动参与各种学习和运用语言的实践活动；",
      "pages": [
       35
@@ -6658,7 +7103,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-ST-01.15",
+     "code": "EN-S2-ST-04.2",
      "text": "主动与同学开展合作学习，乐于与他人分享学习资源和策略方法；",
      "pages": [
       35
@@ -6674,7 +7119,7 @@
      "examples": []
     },
     {
-     "code": "EN-S2-ST-01.16",
+     "code": "EN-S2-ST-04.3",
      "text": "遇到困难或取得进步时能有效调整自己的情绪。",
      "pages": [
       35
@@ -8113,10 +8558,7 @@
       9
      ],
      "grade_basis": null,
-     "legacy_codes": [
-      "EN-H4G8-SA-003",
-      "EN-H4G9-SA-002"
-     ],
+     "legacy_codes": [],
      "examples": []
     },
     {
@@ -8320,10 +8762,10 @@
     8,
     9
    ],
-   "level1": "文化意识",
-   "level2": "主题",
-   "title": "主题（三级 · 7–9 年级）",
-   "statement": "围绕积极向上的生活、学校生活、身心健康、人际关系、志愿服务、跨文化沟通与交流、文学艺术、科学技术与工程、热爱与敬畏自然、环境与灾害防范等主题开展学习。",
+   "level1": "主题",
+   "level2": "人与自我",
+   "title": "主题 · 人与自我（三级 · 7–9 年级）",
+   "statement": "围绕积极向上的生活、有意义的学校生活、身心健康、恰当的学习方法与策略、自我认识、自我管理、职业启蒙、劳动实践与工匠精神、理财意识、理性消费、勤于动手、敢于创新等主题开展学习。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -8531,9 +8973,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-TH-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "主题",
+   "level2": "人与社会",
+   "title": "主题 · 人与社会（三级 · 7–9 年级）",
+   "statement": "围绕良好的人际关系与人际交往、和谐家庭与社区生活、志愿服务与公共服务、团队精神、家乡和社会的变迁、跨文化沟通与交流、文学艺术、体育精神、世界主要国家的文化习俗、对社会进步有突出贡献的人物、公共秩序与法律法规、身份认同与文化自信、社会热点与国际事务、科学技术与工程等主题开展学习。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-TH-01.10",
+     "code": "EN-S3-TH-02.1",
      "text": "良好的人际关系与人际交往；",
      "pages": [
       19
@@ -8555,7 +9022,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.11",
+     "code": "EN-S3-TH-02.2",
      "text": "和谐家庭与社区生活；",
      "pages": [
       19
@@ -8577,7 +9044,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.12",
+     "code": "EN-S3-TH-02.3",
      "text": "志愿服务与公共服务；",
      "pages": [
       19
@@ -8599,7 +9066,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.13",
+     "code": "EN-S3-TH-02.4",
      "text": "交流与合作，团队精神；",
      "pages": [
       19
@@ -8621,7 +9088,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.14",
+     "code": "EN-S3-TH-02.5",
      "text": "家乡和社会的变迁，历史的发展，对未来的畅想；",
      "pages": [
       19
@@ -8644,7 +9111,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.15",
+     "code": "EN-S3-TH-02.6",
      "text": "跨文化沟通与交流，语言与文化；",
      "pages": [
       19
@@ -8675,7 +9142,7 @@
      ]
     },
     {
-     "code": "EN-S3-TH-01.16",
+     "code": "EN-S3-TH-02.7",
      "text": "中外影视、戏剧、音乐、舞蹈、绘画、建筑等艺术形式中的文化价值和作品赏析，优秀的艺术家及其艺术成就；",
      "pages": [
       19
@@ -8697,7 +9164,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.17",
+     "code": "EN-S3-TH-02.8",
      "text": "日常体育活动，重大体育赛事，体育精神；",
      "pages": [
       20
@@ -8719,7 +9186,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.18",
+     "code": "EN-S3-TH-02.9",
      "text": "中外文学史上有代表性的作家和作品；",
      "pages": [
       20
@@ -8741,7 +9208,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.19",
+     "code": "EN-S3-TH-02.10",
      "text": "世界主要国家的文化习俗与文化景观、节假日与庆祝活动；",
      "pages": [
       20
@@ -8764,7 +9231,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.20",
+     "code": "EN-S3-TH-02.11",
      "text": "对世界、国家、人民和社会进步有突出贡献的人物；",
      "pages": [
       20
@@ -8786,7 +9253,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.21",
+     "code": "EN-S3-TH-02.12",
      "text": "公共秩序与法律法规，个人信息安全与国家安全意识；",
      "pages": [
       20
@@ -8808,7 +9275,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.22",
+     "code": "EN-S3-TH-02.13",
      "text": "身份认同与文化自信；",
      "pages": [
       20
@@ -8830,7 +9297,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.23",
+     "code": "EN-S3-TH-02.14",
      "text": "社会热点与国际事务；",
      "pages": [
       20
@@ -8852,7 +9319,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.24",
+     "code": "EN-S3-TH-02.15",
      "text": "科学技术与工程，人类发明与创新。",
      "pages": [
       20
@@ -8872,9 +9339,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-TH-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "主题",
+   "level2": "人与自然",
+   "title": "主题 · 人与自然（三级 · 7–9 年级）",
+   "statement": "围绕世界主要国家的地理位置、不同地区的生态特征与自然景观、热爱与敬畏自然、环境污染及原因、环保意识和行为、自然灾害与防范措施、地球与宇宙探秘、航天事业发展等主题开展学习。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-TH-01.25",
+     "code": "EN-S3-TH-03.1",
      "text": "世界主要国家的地理位置，不同地区的生态特征与自然景观；",
      "pages": [
       20
@@ -8896,7 +9388,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.26",
+     "code": "EN-S3-TH-03.2",
      "text": "热爱与敬畏自然，与自然和谐共生；",
      "pages": [
       20
@@ -8924,7 +9416,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.27",
+     "code": "EN-S3-TH-03.3",
      "text": "环境污染及原因，环保意识和行为；",
      "pages": [
       20
@@ -8946,7 +9438,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.28",
+     "code": "EN-S3-TH-03.4",
      "text": "自然灾害与防范措施，人身安全与自我保护；",
      "pages": [
       20
@@ -8968,7 +9460,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-TH-01.29",
+     "code": "EN-S3-TH-03.5",
      "text": "地球与宇宙探秘，航天事业发展。",
      "pages": [
       20
@@ -9004,7 +9496,7 @@
     8,
     9
    ],
-   "level1": "语言能力",
+   "level1": "语篇",
    "level2": "语篇",
    "title": "语篇（三级 · 7–9 年级）",
    "statement": "学习日常对话、独白，记叙文，说明文，应用文，新闻报道，工具书，新媒体语篇等语篇类型。",
@@ -9269,10 +9761,10 @@
     8,
     9
    ],
-   "level1": "语言能力",
-   "level2": "语言知识",
-   "title": "语言知识（三级 · 7–9 年级）",
-   "statement": "了解语音的表意功能，按意群和语调表达，理解和运用词汇的含义和构词，理解句子的结构特征和所学语法知识，理解常见语篇的写作目的和结构特征，在交际情境中得体地运用语言。",
+   "level1": "语言知识",
+   "level2": "语音知识",
+   "title": "语言知识 · 语音知识（三级 · 7–9 年级）",
+   "statement": "了解语音在语境中的表意功能，在口头交流中按照意群表达，借助重音、意群、语调、节奏等方面的变化，理解和表达不同的意义、意图和态度，根据读音规则和音标拼读单词。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -9292,7 +9784,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "grades": [
       7,
       8,
@@ -9315,7 +9806,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "grades": [
       7,
       8,
@@ -9338,7 +9828,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "grades": [
       7,
       8,
@@ -9361,7 +9850,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "grades": [
       7,
       8,
@@ -9384,7 +9872,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "grades": [
       7,
       8,
@@ -9407,7 +9894,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语音知识",
      "grades": [
       7,
       8,
@@ -9416,9 +9902,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LK-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言知识",
+   "level2": "词汇知识",
+   "title": "语言知识 · 词汇知识（三级 · 7–9 年级）",
+   "statement": "理解词汇在特定语境和语篇中的意义、词性和功能，通过识别词根、词缀理解生词，运用词汇描述事物、行为、过程和特征，说明概念，围绕相关主题学习并使用约1600个单词进行交流与表达。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LK-01.7",
+     "code": "EN-S3-LK-02.1",
      "text": "了解英语词汇包括单词、短语、习惯用语和固定搭配等形式；",
      "pages": [
       23
@@ -9430,7 +9941,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "grades": [
       7,
       8,
@@ -9441,7 +9951,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.8",
+     "code": "EN-S3-LK-02.2",
      "text": "理解和领悟词汇的基本含义，以及在特定语境和语篇中的意义、词性和功能；",
      "pages": [
       23
@@ -9453,7 +9963,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "grades": [
       7,
       8,
@@ -9464,7 +9973,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.9",
+     "code": "EN-S3-LK-02.3",
      "text": "通过识别词根、词缀理解生词，辨识单词中的前缀、后缀及其意义；",
      "pages": [
       23
@@ -9476,7 +9985,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "grades": [
       7,
       8,
@@ -9487,7 +9995,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.10",
+     "code": "EN-S3-LK-02.4",
      "text": "在特定语境中，根据不同主题，运用词汇给事物命名，描述事物、行为、过程和特征，说明概念，表达与主题相关的主要信息和观点；",
      "pages": [
       23
@@ -9505,7 +10013,6 @@
       ]
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "grades": [
       7,
       8,
@@ -9520,7 +10027,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.11",
+     "code": "EN-S3-LK-02.5",
      "text": "围绕相关主题学习并使用约1600个单词进行交流与表达（见附录3），另外可以根据实际情况接触并学习相关主题范围内100~300个单词，以及一定数量的习惯用语或固定搭配。",
      "pages": [
       23
@@ -9532,7 +10039,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识",
      "grades": [
       7,
       8,
@@ -9543,7 +10049,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.12",
+     "code": "EN-S3-LK-02.6",
      "text": "围绕相关主题接触并使用约1800个单词进行交流与表达，另外可以根据实际情况接触并学习相关主题范围内约200个单词，以及一定数量的习惯用语或固定搭配。",
      "pages": [
       24
@@ -9555,8 +10061,8 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "词汇知识 · 三级+（学有余力）",
      "optional": true,
+     "label": "三级+（学有余力）",
      "grades": [
       7,
       8,
@@ -9565,9 +10071,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LK-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言知识",
+   "level2": "语法知识",
+   "title": "语言知识 · 语法知识（三级 · 7–9 年级）",
+   "statement": "明确学习语法的目的是在语境中运用语法知识理解和表达意义，了解句子的结构特征，理解所学语法的形式和表意功能，在语境中运用所学语法知识进行描述、叙述和说明。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LK-01.13",
+     "code": "EN-S3-LK-03.1",
      "text": "初步意识到语言使用中的语法知识是“形式一意义一使用”的统一体，明确学习语法的目的是在语境中运用语法知识理解和表达意义；",
      "pages": [
       24
@@ -9579,7 +10110,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "grades": [
       7,
       8,
@@ -9594,7 +10124,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.14",
+     "code": "EN-S3-LK-03.2",
      "text": "了解句子的结构特征，如句子的种类、成分、语序及主谓一致；",
      "pages": [
       24
@@ -9606,7 +10136,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "grades": [
       7,
       8,
@@ -9617,7 +10146,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.15",
+     "code": "EN-S3-LK-03.3",
      "text": "在口语和书面语篇中理解、体会所学语法的形式和表意功能；",
      "pages": [
       24
@@ -9629,7 +10158,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "grades": [
       7,
       8,
@@ -9640,7 +10168,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.16",
+     "code": "EN-S3-LK-03.4",
      "text": "在语境中运用所学语法知识进行描述、叙述和说明等。",
      "pages": [
       24
@@ -9652,7 +10180,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语法知识",
      "grades": [
       7,
       8,
@@ -9661,9 +10188,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LK-04",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言知识",
+   "level2": "语篇知识",
+   "title": "语言知识 · 语篇知识（三级 · 7–9 年级）",
+   "statement": "理解记叙文、说明文、应用文等常见语篇的主要写作目的、结构特征、基本语言特点和信息组织方式，在语篇中辨识并尝试运用衔接和连贯手段。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LK-01.17",
+     "code": "EN-S3-LK-04.1",
      "text": "理解记叙文语篇的主要写作目的、结构特征、基本语言特点和信息组织方式，并用以描述自己和他人的经历；",
      "pages": [
       25
@@ -9675,7 +10227,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "grades": [
       7,
       8,
@@ -9686,7 +10237,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.18",
+     "code": "EN-S3-LK-04.2",
      "text": "理解说明文语篇的主要写作目的、结构特征、基本语言特点和信息组织方式，并用以说明事物和阐释事理；",
      "pages": [
       25
@@ -9698,7 +10249,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "grades": [
       7,
       8,
@@ -9709,7 +10259,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.19",
+     "code": "EN-S3-LK-04.3",
      "text": "理解常见应用文语篇和其他常见语篇类型的主要写作目的、结构特征、基本语言特点和信息组织方式，并用以传递信息；",
      "pages": [
       25
@@ -9721,7 +10271,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "grades": [
       7,
       8,
@@ -9732,7 +10281,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.20",
+     "code": "EN-S3-LK-04.4",
      "text": "在语篇中辨识并尝试运用衔接和连贯手段，以提升理解的准确性和表达的逻辑性。",
      "pages": [
       25
@@ -9744,7 +10293,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识",
      "grades": [
       7,
       8,
@@ -9759,7 +10307,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.21",
+     "code": "EN-S3-LK-04.5",
      "text": "理解说理类语篇的主要写作目的、结构特征、论证方法、基本语言特点和信息组织方式。",
      "pages": [
       25
@@ -9771,8 +10319,8 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语篇知识 · 三级+（学有余力）",
      "optional": true,
+     "label": "三级+（学有余力）",
      "grades": [
       7,
       8,
@@ -9781,9 +10329,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LK-05",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言知识",
+   "level2": "语用知识",
+   "title": "语言知识 · 语用知识（三级 · 7–9 年级）",
+   "statement": "在社会情境中，使用得体的语言和非语言形式进行日常生活交流，选择正式或非正式、直接或委婉的语言进行社会交往，正确理解他人的情感、态度和观点，运用恰当的语言形式表达自己的情感、态度和观点。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LK-01.22",
+     "code": "EN-S3-LK-05.1",
      "text": "在社会情境中，使用得体的语言和非语言形式进行日常生活交流，如请求和提供帮助等；",
      "pages": [
       26
@@ -9795,7 +10368,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
      "grades": [
       7,
       8,
@@ -9806,7 +10378,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.23",
+     "code": "EN-S3-LK-05.2",
      "text": "具有一定的语用意识，尝试选择正式或非正式、直接或委婉的语言，进行社会交往，表达情感、态度等，保持良好的人际关系；",
      "pages": [
       26
@@ -9818,7 +10390,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
      "grades": [
       7,
       8,
@@ -9829,7 +10400,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LK-01.24",
+     "code": "EN-S3-LK-05.3",
      "text": "在交际情境中，正确理解他人的情感、态度和观点，运用恰当的语言形式表达自己的情感、态度和观点。",
      "pages": [
       26
@@ -9841,7 +10412,6 @@
       "status": "verified"
      },
      "section": "内容要求",
-     "label": "语用知识",
      "grades": [
       7,
       8,
@@ -9870,7 +10440,7 @@
     8,
     9
    ],
-   "level1": "文化意识",
+   "level1": "文化知识",
    "level2": "文化知识",
    "title": "文化知识（三级 · 7–9 年级）",
    "statement": "了解世界主要国家待人接物的基本礼仪、中外优秀人物和作品、中外主要节日和餐桌礼仪、世界主要国家的基本信息，以及不同文化背景下的价值观念和生活方式。",
@@ -10210,10 +10780,10 @@
     8,
     9
    ],
-   "level1": "语言能力",
-   "level2": "语言技能",
-   "title": "语言技能（三级 · 7–9 年级）",
-   "statement": "识别和理解口语语篇和书面语篇的主题、大意、要点和隐含信息，围绕相关主题进行口头交流和主题演讲，转述语篇内容，写出意义连贯的语篇并起草和修改作文。",
+   "level1": "语言技能",
+   "level2": "理解性技能 · 7 年级",
+   "title": "语言技能 · 理解性技能（三级 · 7 年级）",
+   "statement": "识别口语语篇的主题、大意和要点，借助图片、影像等视觉信息理解收听和观看的内容，理解书面语篇的整体意义和主要内容，提取、梳理、分析和整合书面语篇的主要或关键信息，根据书面语篇的上下文推断生词意义，课外阅读量累计达到4万词以上。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -10485,9 +11055,34 @@
      "grade_basis": "课标原文：语言技能三级按年级列表",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LS-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言技能",
+   "level2": "表达性技能 · 7 年级",
+   "title": "语言技能 · 表达性技能（三级 · 7 年级）",
+   "statement": "演唱英语歌曲，诵读英语诗歌，完整、连贯地朗读短文，简单复述短文大意，围绕相关主题，用简短的表达方式进行口头交流，写出简单文段传达信息，用简单的书面语篇介绍个人情况和个人经历。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LS-01.14",
+     "code": "EN-S3-LS-02.1",
      "text": "演唱英语歌曲，诵读英语诗歌；",
      "pages": [
       31
@@ -10507,7 +11102,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.15",
+     "code": "EN-S3-LS-02.2",
      "text": "完整、连贯地朗读短文，简单复述短文大意；",
      "pages": [
       31
@@ -10527,7 +11122,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.16",
+     "code": "EN-S3-LS-02.3",
      "text": "在教师指导下进行简单的角色扮演；",
      "pages": [
       31
@@ -10547,7 +11142,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.17",
+     "code": "EN-S3-LS-02.4",
      "text": "围绕相关主题，用简短的表达方式进行口头交流，完成交际任务；",
      "pages": [
       31
@@ -10567,7 +11162,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.18",
+     "code": "EN-S3-LS-02.5",
      "text": "在口头表达中使用较为准确的词语和表达法，语音、语调基本正确；",
      "pages": [
       31
@@ -10587,7 +11182,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.19",
+     "code": "EN-S3-LS-02.6",
      "text": "自选主题，围绕特定语境，独立写出几个意义连贯、表意清楚的语句；",
      "pages": [
       31
@@ -10607,7 +11202,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.20",
+     "code": "EN-S3-LS-02.7",
      "text": "利用所给提示（如图片、图表、海报、实物、文字等），写出简单文段传达信息，编写情节较为完整的小故事，语言基本准确；",
      "pages": [
       31
@@ -10631,7 +11226,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.21",
+     "code": "EN-S3-LS-02.8",
      "text": "用简单的书面语篇介绍个人情况和个人经历；",
      "pages": [
       31
@@ -10651,7 +11246,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.22",
+     "code": "EN-S3-LS-02.9",
      "text": "写出或者回复简单的问候和邀请；",
      "pages": [
       31
@@ -10671,7 +11266,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.23",
+     "code": "EN-S3-LS-02.10",
      "text": "在书面表达中正确使用常用标点符号，用词基本准确，表达基本通顺。",
      "pages": [
       31
@@ -10689,9 +11284,34 @@
      "grade_basis": "课标原文：语言技能三级按年级列表",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LS-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言技能",
+   "level2": "理解性技能 · 8 年级",
+   "title": "语言技能 · 理解性技能（三级 · 8 年级）",
+   "statement": "获取和梳理口语语篇的主旨要义和关键细节，判断说话者情感和态度的变化，梳理书面语篇的脉络、梗概和发展变化，区分书面语篇中的事实性信息和非事实性信息，理解和推测书面语篇中隐含的信息和意义，课外阅读量累计达到10万词以上。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LS-01.24",
+     "code": "EN-S3-LS-03.1",
      "text": "获取和梳理口语语篇的主旨要义和关键细节；",
      "pages": [
       31
@@ -10711,7 +11331,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.25",
+     "code": "EN-S3-LS-03.2",
      "text": "识别说话者的措辞、语气等，推断对话者之间的关系；",
      "pages": [
       31
@@ -10731,7 +11351,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.26",
+     "code": "EN-S3-LS-03.3",
      "text": "根据说话者语音、语调的变化，判断其情感和态度的变化；",
      "pages": [
       31
@@ -10751,7 +11371,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.27",
+     "code": "EN-S3-LS-03.4",
      "text": "识别用语较正式的简短对话中谈话内容的递进和转换；",
      "pages": [
       31
@@ -10771,7 +11391,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.28",
+     "code": "EN-S3-LS-03.5",
      "text": "在收听或观看主题相关、语速较慢的广播、电视、网络节目时，识别主题，理解大意，获取主要信息；",
      "pages": [
       31
@@ -10795,7 +11415,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.29",
+     "code": "EN-S3-LS-03.6",
      "text": "梳理书面语篇的脉络、梗概和发展变化，提取关键信息，归纳内容要点；",
      "pages": [
       32
@@ -10815,7 +11435,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.30",
+     "code": "EN-S3-LS-03.7",
      "text": "区分书面语篇中的事实性信息和非事实性信息（观点和意图）；",
      "pages": [
       32
@@ -10835,7 +11455,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.31",
+     "code": "EN-S3-LS-03.8",
      "text": "理解并解释书面语篇中图表提供的信息；",
      "pages": [
       32
@@ -10855,7 +11475,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.32",
+     "code": "EN-S3-LS-03.9",
      "text": "识别和判断书面语篇中上下文之间的逻辑关系；",
      "pages": [
       32
@@ -10875,7 +11495,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.33",
+     "code": "EN-S3-LS-03.10",
      "text": "理解和推测书面语篇中隐含的信息和意义；",
      "pages": [
       32
@@ -10895,7 +11515,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.34",
+     "code": "EN-S3-LS-03.11",
      "text": "阅读短篇小说和简单的报刊文章，整体理解主要内容，对所读内容进行简要的概括、描述与评价；",
      "pages": [
       32
@@ -10915,7 +11535,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.35",
+     "code": "EN-S3-LS-03.12",
      "text": "课外视听活动每周不少于30分钟；",
      "pages": [
       32
@@ -10935,7 +11555,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.36",
+     "code": "EN-S3-LS-03.13",
      "text": "课外阅读量累计达到10万词以上。",
      "pages": [
       32
@@ -10953,9 +11573,34 @@
      "grade_basis": "课标原文：语言技能三级按年级列表",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LS-04",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言技能",
+   "level2": "表达性技能 · 8 年级",
+   "title": "语言技能 · 表达性技能（三级 · 8 年级）",
+   "statement": "正确、流利地朗读短文，有逻辑地讲述短文主要内容，用所学语言与他人进行口头交流，简单转述语篇的主要内容和观点，用简单的书面语篇描写他人的经历或熟悉的事物，结合相关主题进行主题演讲，在教师指导下起草和修改作文。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LS-01.37",
+     "code": "EN-S3-LS-04.1",
      "text": "正确、流利地朗读短文，有逻辑地讲述短文主要内容；",
      "pages": [
       32
@@ -10975,7 +11620,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.38",
+     "code": "EN-S3-LS-04.2",
      "text": "独立或者小组合作完成角色扮演等活动；",
      "pages": [
       32
@@ -10995,7 +11640,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.39",
+     "code": "EN-S3-LS-04.3",
      "text": "在特定的情境中引出主题，并用所学语言与他人进行口头交流，有效询问，恰当表达，完成交际任务；",
      "pages": [
       32
@@ -11015,7 +11660,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.40",
+     "code": "EN-S3-LS-04.4",
      "text": "在口头表达中结合主题使用正确的词汇、句式和语法，表意准确、得体；",
      "pages": [
       32
@@ -11035,7 +11680,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.41",
+     "code": "EN-S3-LS-04.5",
      "text": "以口语或书面的形式简单转述语篇的主要内容和观点；",
      "pages": [
       32
@@ -11055,7 +11700,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.42",
+     "code": "EN-S3-LS-04.6",
      "text": "用简单的书面语篇描写他人的经历或熟悉的事物等；",
      "pages": [
       32
@@ -11075,7 +11720,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.43",
+     "code": "EN-S3-LS-04.7",
      "text": "结合相关主题进行主题演讲，观点基本明确，逻辑比较清楚；",
      "pages": [
       32
@@ -11095,7 +11740,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.44",
+     "code": "EN-S3-LS-04.8",
      "text": "在教师指导下起草和修改作文；",
      "pages": [
       32
@@ -11115,7 +11760,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.45",
+     "code": "EN-S3-LS-04.9",
      "text": "在书面表达中正确使用标点符号，用词准确，表达通顺，格式较为规范。",
      "pages": [
       32
@@ -11133,9 +11778,34 @@
      "grade_basis": "课标原文：语言技能三级按年级列表",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LS-05",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言技能",
+   "level2": "理解性技能 · 9 年级",
+   "title": "语言技能 · 理解性技能（三级 · 9 年级）",
+   "statement": "理解和推断日常生活中说话者的意图，借助语境克服生词障碍，分析和梳理常见书面语篇的基本结构特征，从书面语篇中判断和归纳作者的观点及语篇的主旨要义，判断句子之间、段落之间的逻辑关系，运用各种阅读策略有效获取语篇信息，课外阅读量累计达到15万词以上。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LS-01.46",
+     "code": "EN-S3-LS-05.1",
      "text": "理解和推断日常生活中说话者的意图，如请求、计划、建议、邀请、道歉、拒绝、询问、告知等；",
      "pages": [
       33
@@ -11155,7 +11825,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.47",
+     "code": "EN-S3-LS-05.2",
      "text": "借助语境克服生词障碍，理解口语语篇的信息和意义；",
      "pages": [
       33
@@ -11175,7 +11845,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.48",
+     "code": "EN-S3-LS-05.3",
      "text": "获取和梳理口语语篇中一系列事件的主题和因果关系，预测故事情节的发展和可能的结局；",
      "pages": [
       33
@@ -11195,7 +11865,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.49",
+     "code": "EN-S3-LS-05.4",
      "text": "分析和梳理常见书面语篇的基本结构特征和内容的主次关系；",
      "pages": [
       33
@@ -11215,7 +11885,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.50",
+     "code": "EN-S3-LS-05.5",
      "text": "从书面语篇中判断和归纳作者的观点及语篇的主旨要义；",
      "pages": [
       33
@@ -11235,7 +11905,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.51",
+     "code": "EN-S3-LS-05.6",
      "text": "辨别语篇中的衔接手段，判断语篇中句子之间、段落之间的逻辑关系；",
      "pages": [
       33
@@ -11255,7 +11925,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.52",
+     "code": "EN-S3-LS-05.7",
      "text": "根据上下文和构词法推断书面语篇中生词的含义；",
      "pages": [
       33
@@ -11275,7 +11945,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.53",
+     "code": "EN-S3-LS-05.8",
      "text": "在听、读、看的过程中，针对语篇的内容有选择地记录信息和要点；",
      "pages": [
       33
@@ -11295,7 +11965,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.54",
+     "code": "EN-S3-LS-05.9",
      "text": "根据不同目的，运用各种阅读策略有效获取语篇信息；",
      "pages": [
       33
@@ -11315,7 +11985,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.55",
+     "code": "EN-S3-LS-05.10",
      "text": "阅读名人传记和报刊文章时，整体理解和简要概括所读内容；",
      "pages": [
       33
@@ -11335,7 +12005,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.56",
+     "code": "EN-S3-LS-05.11",
      "text": "建立语篇与语篇、语篇与个人、语篇与世界的关联，探究和发现语篇的现实意义；",
      "pages": [
       33
@@ -11355,7 +12025,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.57",
+     "code": "EN-S3-LS-05.12",
      "text": "课外视听活动每周不少于30分钟；",
      "pages": [
       33
@@ -11375,7 +12045,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.58",
+     "code": "EN-S3-LS-05.13",
      "text": "课外阅读量累计达到15万词以上。",
      "pages": [
       33
@@ -11395,7 +12065,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.59",
+     "code": "EN-S3-LS-05.14",
      "text": "理解语篇中显性或隐性的逻辑关系；",
      "pages": [
       33
@@ -11417,7 +12087,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.60",
+     "code": "EN-S3-LS-05.15",
      "text": "根据话语中的重复、解释、停顿等现象，理解话语的意义；",
      "pages": [
       33
@@ -11439,7 +12109,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.61",
+     "code": "EN-S3-LS-05.16",
      "text": "理解多模态语篇中非文字资源传达的意义。",
      "pages": [
       33
@@ -11459,9 +12129,34 @@
      "grade_basis": "课标原文：语言技能三级按年级列表",
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-LS-06",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "语言技能",
+   "level2": "表达性技能 · 9 年级",
+   "title": "语言技能 · 表达性技能（三级 · 9 年级）",
+   "statement": "参与讨论，口头概括所读故事或短文的大意，口头表达个人的观点和态度，并说明理由，对语篇的内容、观点和态度作出简单的口头评价，独立起草、修改和完成语篇，在口头和书面表达中使用常见的连接词表示顺序和逻辑关系，做到意义连贯。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-LS-01.62",
+     "code": "EN-S3-LS-06.1",
      "text": "沟通信息，参与讨论，恰当运用一般社交场合的礼貌用语；",
      "pages": [
       33
@@ -11487,7 +12182,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.63",
+     "code": "EN-S3-LS-06.2",
      "text": "口头概括所读故事或短文的大意，转述他人简单的谈话；",
      "pages": [
       33
@@ -11507,7 +12202,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.64",
+     "code": "EN-S3-LS-06.3",
      "text": "围绕相关主题口头表达个人的观点和态度，并说明理由；",
      "pages": [
       33
@@ -11527,7 +12222,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.65",
+     "code": "EN-S3-LS-06.4",
      "text": "就口语或书面语篇的内容、观点和态度作出简单的口头评价，并说明理由；",
      "pages": [
       33
@@ -11547,7 +12242,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.66",
+     "code": "EN-S3-LS-06.5",
      "text": "借助语调和重音突出需要强调的意义；",
      "pages": [
       33
@@ -11567,7 +12262,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.67",
+     "code": "EN-S3-LS-06.6",
      "text": "根据所读语篇内容和所给条件，进行简单的口头或书面改编、创编；",
      "pages": [
       33
@@ -11587,7 +12282,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.68",
+     "code": "EN-S3-LS-06.7",
      "text": "根据写作要求，收集、准备素材，独立起草、修改和完成语篇；",
      "pages": [
       33
@@ -11607,7 +12302,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.69",
+     "code": "EN-S3-LS-06.8",
      "text": "为所给图表或自己创作的图片写出简单的说明；",
      "pages": [
       33
@@ -11627,7 +12322,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.70",
+     "code": "EN-S3-LS-06.9",
      "text": "围绕相关主题，用所学语言，以书面语篇的形式描述和介绍身边的人和事物，表达情感、态度和观点；",
      "pages": [
       34
@@ -11647,7 +12342,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.71",
+     "code": "EN-S3-LS-06.10",
      "text": "在口头和书面表达中使用常见的连接词表示顺序和逻辑关系，连接信息，做到意义连贯；",
      "pages": [
       34
@@ -11667,7 +12362,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.72",
+     "code": "EN-S3-LS-06.11",
      "text": "在口头和书面表达中进行适当的自我修正，用语得当，沟通与交流得体、有效。",
      "pages": [
       34
@@ -11687,7 +12382,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.73",
+     "code": "EN-S3-LS-06.12",
      "text": "根据交际需要发起谈话并维持交谈；",
      "pages": [
       34
@@ -11709,7 +12404,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.74",
+     "code": "EN-S3-LS-06.13",
      "text": "使用文字和非文字手段描述个人经历、事件和事物特征；",
      "pages": [
       34
@@ -11731,7 +12426,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-LS-01.75",
+     "code": "EN-S3-LS-06.14",
      "text": "恰当质疑语篇的内容、观点，解释不合理之处。",
      "pages": [
       34
@@ -11767,10 +12462,10 @@
     8,
     9
    ],
-   "level1": "学习能力",
-   "level2": "学习策略",
-   "title": "学习策略（三级 · 7–9 年级）",
-   "statement": "制订明确的英语学习目标和计划并进行监控、反思和调整，合理利用资源，运用多种方法学习和使用英语，借助沟通策略开展交流，对英语学习保持主动性和积极性。",
+   "level1": "学习策略",
+   "level2": "元认知策略",
+   "title": "学习策略 · 元认知策略（三级 · 7–9 年级）",
+   "statement": "制订明确的英语学习目标和计划，并进行监控、反思和调整，定期反思和评价自己学习中的收获、进步与不足，合理规划、分配、利用和管理时间，搜索并利用线上线下资源丰富自己的英语学习内容。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -11996,9 +12691,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-ST-02",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "学习策略",
+   "level2": "认知策略",
+   "title": "学习策略 · 认知策略（三级 · 7–9 年级）",
+   "statement": "在学习中激活并关联已知，善于抓要点、记笔记，整理、归纳所学内容，运用多种方法学习和记忆词语，从形式、意义和使用三个角度关注和学习语法，了解和运用各种阅读技巧和策略以及基本的写作技巧和策略，意识到错误并进行自我纠正。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-ST-01.11",
+     "code": "EN-S3-ST-02.1",
      "text": "在学习中激活并关联已知；",
      "pages": [
       36
@@ -12020,7 +12740,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.12",
+     "code": "EN-S3-ST-02.2",
      "text": "在学习中利用不同感官增强理解和记忆；",
      "pages": [
       36
@@ -12042,7 +12762,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.13",
+     "code": "EN-S3-ST-02.3",
      "text": "在学习中善于抓要点、记笔记；",
      "pages": [
       36
@@ -12064,7 +12784,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.14",
+     "code": "EN-S3-ST-02.4",
      "text": "整理、归纳所学内容，把握重点和难点；",
      "pages": [
       36
@@ -12086,7 +12806,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.15",
+     "code": "EN-S3-ST-02.5",
      "text": "在学习中善于利用信息结构图等理解主题；",
      "pages": [
       36
@@ -12108,7 +12828,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.16",
+     "code": "EN-S3-ST-02.6",
      "text": "运用多种方法、借助多种资源学习和记忆词语，如拼读、联想、搭配、分类，以及构词法等；",
      "pages": [
       36
@@ -12130,7 +12850,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.17",
+     "code": "EN-S3-ST-02.7",
      "text": "从形式、意义和使用三个角度关注和学习语法，善于发现语言规律，并能运用规律举一反三；",
      "pages": [
       36
@@ -12152,7 +12872,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.18",
+     "code": "EN-S3-ST-02.8",
      "text": "了解和运用各种阅读技巧和策略，如预测、略读、猜测词义、推断、理解篇章（或语篇）结构和指示代词的指代意义等，提升阅读的兴趣与能力；",
      "pages": [
       36
@@ -12174,7 +12894,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.19",
+     "code": "EN-S3-ST-02.9",
      "text": "了解和运用基本的写作技巧和策略，如审题、选材、列提纲、修改习作和积累词句等，提升写作能力；",
      "pages": [
       36
@@ -12196,7 +12916,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.20",
+     "code": "EN-S3-ST-02.10",
      "text": "在学习和使用英语时，意识到错误并进行自我纠正；",
      "pages": [
       36
@@ -12218,7 +12938,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.21",
+     "code": "EN-S3-ST-02.11",
      "text": "有效地借助母语知识理解英语。",
      "pages": [
       36
@@ -12238,9 +12958,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-ST-03",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "学习策略",
+   "level2": "交际策略",
+   "title": "学习策略 · 交际策略（三级 · 7–9 年级）",
+   "statement": "在沟通与交流中，借助手势、表情等体态语表达意义，遇到困难时主动提问，请求澄清或寻求帮助，注意并尊重中外文化习俗的差异。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-ST-01.22",
+     "code": "EN-S3-ST-03.1",
      "text": "在沟通与交流中，借助手势、表情等体态语表达意义；",
      "pages": [
       37
@@ -12262,7 +13007,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.23",
+     "code": "EN-S3-ST-03.2",
      "text": "沟通与交流遇到困难时，主动提问，请求澄清或寻求帮助；",
      "pages": [
       37
@@ -12284,7 +13029,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.24",
+     "code": "EN-S3-ST-03.3",
      "text": "在沟通与交流中，注意并尊重中外文化习俗的差异。",
      "pages": [
       37
@@ -12304,9 +13049,34 @@
      "grade_basis": null,
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "guidance": [],
+   "examples": []
+  },
+  {
+   "code": "EN-S3-ST-04",
+   "subject": "英语",
+   "subject_slug": "english",
+   "stage": "7-9",
+   "stage_code": "S3",
+   "grades": [
+    7,
+    8,
+    9
+   ],
+   "level1": "学习策略",
+   "level2": "情感管理策略",
+   "title": "学习策略 · 情感管理策略（三级 · 7–9 年级）",
+   "statement": "对英语学习保持主动性和积极性，降低焦虑，保持自信，乐于参与课内外英语实践活动，在学习和运用英语的过程中调控自己的情绪，有一定的抗挫折能力。",
+   "statement_source": "kebiao_summary",
+   "statement_section": null,
+   "statement_pages": [],
+   "statement_source_ids": [],
+   "statement_check": null,
+   "indicators": [
     {
-     "code": "EN-S3-ST-01.25",
+     "code": "EN-S3-ST-04.1",
      "text": "对英语学习保持主动性和积极性，激发动机，端正态度，降低焦虑，保持自信；",
      "pages": [
       37
@@ -12328,7 +13098,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.26",
+     "code": "EN-S3-ST-04.2",
      "text": "乐于参与课内外英语实践活动，积极沟通表达，不怕犯错；",
      "pages": [
       37
@@ -12350,7 +13120,7 @@
      "examples": []
     },
     {
-     "code": "EN-S3-ST-01.27",
+     "code": "EN-S3-ST-04.3",
      "text": "在学习和运用英语的过程中调控自己的情绪，取得成绩不盲目骄傲，遇到问题不轻言放弃，有一定的抗挫折能力。",
      "pages": [
       37

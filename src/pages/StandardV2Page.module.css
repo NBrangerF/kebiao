@@ -366,6 +366,15 @@ button.badge:focus-visible {
     list-style: none;
 }
 
+/* the 课标's own 「6 年级」「7 年级」 lists inside one standard (艺术 6–7) */
+.listHead {
+    margin: 18px 0 4px;
+    color: var(--kb-moon);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
 .indicator {
     display: grid;
     grid-template-columns: 3em minmax(0, 1fr) 5.5em;

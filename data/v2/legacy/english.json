@@ -241,25 +241,25 @@
  },
  {
   "code": "EN-D1-LA-015",
-  "kind": "standard",
-  "to": "EN-S1-LS-01",
-  "anchor": null,
-  "match": 0.24,
+  "kind": "indicator",
+  "to": "EN-S1-LC-01",
+  "anchor": "EN-S1-LC-01.5",
+  "match": 0.45,
   "verdict": "keep"
  },
  {
   "code": "EN-D1-LA-016",
-  "kind": "indicator",
-  "to": "EN-S1-LK-01",
-  "anchor": "EN-S1-LK-01.17",
-  "match": 0.59,
+  "kind": "standard",
+  "to": "EN-S1-LK-05",
+  "anchor": null,
+  "match": 0.65,
   "verdict": "keep"
  },
  {
   "code": "EN-D1-LA-017",
   "kind": "indicator",
-  "to": "EN-S1-LK-01",
-  "anchor": "EN-S1-LK-01.6",
+  "to": "EN-S1-LK-02",
+  "anchor": "EN-S1-LK-02.2",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -632,16 +632,16 @@
  {
   "code": "EN-D2-LA-011",
   "kind": "indicator",
-  "to": "EN-S2-LK-01",
-  "anchor": "EN-S2-LK-01.17",
+  "to": "EN-S2-LK-05",
+  "anchor": "EN-S2-LK-05.3",
   "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "EN-D2-LA-012",
   "kind": "indicator",
-  "to": "EN-S2-LS-01",
-  "anchor": "EN-S2-LS-01.16",
+  "to": "EN-S2-LS-02",
+  "anchor": "EN-S2-LS-02.5",
   "match": 0.5,
   "verdict": "keep"
  },
@@ -656,16 +656,16 @@
  {
   "code": "EN-D2-LA-014",
   "kind": "indicator",
-  "to": "EN-S2-LS-01",
-  "anchor": "EN-S2-LS-01.17",
+  "to": "EN-S2-LS-02",
+  "anchor": "EN-S2-LS-02.6",
   "match": 0.54,
   "verdict": "keep"
  },
  {
   "code": "EN-D2-LA-015",
   "kind": "indicator",
-  "to": "EN-S2-LK-01",
-  "anchor": "EN-S2-LK-01.15",
+  "to": "EN-S2-LK-05",
+  "anchor": "EN-S2-LK-05.1",
   "match": 0.45,
   "verdict": "keep"
  },
@@ -702,8 +702,8 @@
  {
   "code": "EN-D2-LA-020",
   "kind": "indicator",
-  "to": "EN-S2-LS-01",
-  "anchor": "EN-S2-LS-01.19",
+  "to": "EN-S2-LS-02",
+  "anchor": "EN-S2-LS-02.8",
   "match": 0.7,
   "verdict": "keep"
  },
@@ -854,8 +854,8 @@
  {
   "code": "EN-H4G7-CA-002",
   "kind": "indicator",
-  "to": "EN-S3-TH-01",
-  "anchor": "EN-S3-TH-01.15",
+  "to": "EN-S3-TH-02",
+  "anchor": "EN-S3-TH-02.6",
   "match": 0.9,
   "verdict": "trim"
  },
@@ -888,7 +888,7 @@
   "kind": "standard",
   "to": "EN-S3-LK-01",
   "anchor": null,
-  "match": 0.21,
+  "match": 0.48,
   "verdict": "keep"
  },
  {
@@ -902,33 +902,33 @@
  {
   "code": "EN-H4G7-LA-007",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-02",
   "anchor": null,
-  "match": 0.18,
+  "match": 0.36,
   "verdict": "trim"
  },
  {
   "code": "EN-H4G7-LA-010",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-02",
   "anchor": null,
-  "match": 0.04,
+  "match": 0.76,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-LA-013",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.13",
+  "to": "EN-S3-LK-03",
+  "anchor": "EN-S3-LK-03.1",
   "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-LA-016",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-03",
   "anchor": null,
-  "match": 0.38,
+  "match": 0.71,
   "verdict": "keep"
  },
  {
@@ -942,17 +942,17 @@
  {
   "code": "EN-H4G7-LA-022",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.20",
+  "to": "EN-S3-LK-04",
+  "anchor": "EN-S3-LK-04.4",
   "match": 1,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-LA-025",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-05",
   "anchor": null,
-  "match": 0.09,
+  "match": 0.74,
   "verdict": "keep"
  },
  {
@@ -1006,8 +1006,8 @@
  {
   "code": "EN-H4G7-TP-001",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.24",
+  "to": "EN-S3-LK-05",
+  "anchor": "EN-S3-LK-05.3",
   "match": 0.9,
   "verdict": "edit"
  },
@@ -1022,8 +1022,8 @@
  {
   "code": "EN-H4G7-SA-002",
   "kind": "indicator",
-  "to": "EN-S3-LS-01",
-  "anchor": "EN-S3-LS-01.28",
+  "to": "EN-S3-LS-03",
+  "anchor": "EN-S3-LS-03.5",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1038,16 +1038,16 @@
  {
   "code": "EN-H4G7-CA-013",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.10",
+  "to": "EN-S3-LK-02",
+  "anchor": "EN-S3-LK-02.4",
   "match": 0.6,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-LA-009",
   "kind": "indicator",
-  "to": "EN-S3-LS-01",
-  "anchor": "EN-S3-LS-01.20",
+  "to": "EN-S3-LS-02",
+  "anchor": "EN-S3-LS-02.7",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1064,7 +1064,7 @@
   "kind": "standard",
   "to": "EN-S3-LS-01",
   "anchor": null,
-  "match": 0.28,
+  "match": 0.68,
   "verdict": "edit"
  },
  {
@@ -1086,49 +1086,49 @@
  {
   "code": "EN-H4G7-LA-012",
   "kind": "standard",
-  "to": "EN-S3-LS-01",
+  "to": "EN-S3-LS-02",
   "anchor": null,
-  "match": 0.07,
+  "match": 0.35,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-LA-014",
   "kind": "standard",
-  "to": "EN-S3-LS-01",
+  "to": "EN-S3-LS-02",
   "anchor": null,
-  "match": 0.11,
+  "match": 0.19,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-SA-003",
   "kind": "standard",
-  "to": "EN-S3-LA-02",
+  "to": "EN-S3-ST-01",
   "anchor": null,
-  "match": 0.56,
+  "match": 0.7,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-SA-005",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-02",
   "anchor": null,
-  "match": 0.07,
+  "match": 0.16,
   "verdict": "edit"
  },
  {
   "code": "EN-H4G7-CA-006",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-03",
   "anchor": null,
-  "match": 0.07,
+  "match": 0.92,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G7-SA-010",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-04",
   "anchor": null,
-  "match": 0.36,
+  "match": 0.67,
   "verdict": "keep"
  },
  {
@@ -1140,13 +1140,13 @@
  {
   "code": "EN-H4G7-CA-008",
   "kind": "removed",
-  "to": "EN-S3-CA-01",
+  "to": "EN-S3-TH-02",
   "reason": "是主题清单或课程结构，不是学生要做到的事；主题内容作为「主题」要素的条目保留"
  },
  {
   "code": "EN-H4G7-LA-015",
   "kind": "removed",
-  "to": "EN-S3-TQ-02",
+  "to": "EN-S3-TH-03",
   "reason": "是主题清单或课程结构，不是学生要做到的事；主题内容作为「主题」要素的条目保留"
  },
  {
@@ -1184,8 +1184,8 @@
  {
   "code": "EN-H4G8-CA-005",
   "kind": "indicator",
-  "to": "EN-S3-TH-01",
-  "anchor": "EN-S3-TH-01.15",
+  "to": "EN-S3-TH-02",
+  "anchor": "EN-S3-TH-02.6",
   "match": 0.9,
   "verdict": "edit"
  },
@@ -1234,7 +1234,7 @@
   "kind": "standard",
   "to": "EN-S3-LK-01",
   "anchor": null,
-  "match": 0.21,
+  "match": 0.48,
   "verdict": "keep"
  },
  {
@@ -1248,33 +1248,33 @@
  {
   "code": "EN-H4G8-LA-008",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-02",
   "anchor": null,
-  "match": 0.18,
+  "match": 0.36,
   "verdict": "trim"
  },
  {
   "code": "EN-H4G8-LA-011",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-02",
   "anchor": null,
-  "match": 0.05,
+  "match": 0.48,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G8-LA-014",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.13",
+  "to": "EN-S3-LK-03",
+  "anchor": "EN-S3-LK-03.1",
   "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G8-LA-017",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-03",
   "anchor": null,
-  "match": 0.25,
+  "match": 0.55,
   "verdict": "keep"
  },
  {
@@ -1288,17 +1288,17 @@
  {
   "code": "EN-H4G8-LA-023",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.20",
+  "to": "EN-S3-LK-04",
+  "anchor": "EN-S3-LK-04.4",
   "match": 1,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G8-LA-026",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-05",
   "anchor": null,
-  "match": 0.11,
+  "match": 0.92,
   "verdict": "keep"
  },
  {
@@ -1352,8 +1352,8 @@
  {
   "code": "EN-H4G8-TP-002",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.24",
+  "to": "EN-S3-LK-05",
+  "anchor": "EN-S3-LK-05.3",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1368,8 +1368,8 @@
  {
   "code": "EN-H4G8-SA-001",
   "kind": "indicator",
-  "to": "EN-S3-LS-01",
-  "anchor": "EN-S3-LS-01.28",
+  "to": "EN-S3-LS-03",
+  "anchor": "EN-S3-LS-03.5",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1384,16 +1384,16 @@
  {
   "code": "EN-H4G8-CA-014",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.10",
+  "to": "EN-S3-LK-02",
+  "anchor": "EN-S3-LK-02.4",
   "match": 0.6,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G8-LA-009",
   "kind": "indicator",
-  "to": "EN-S3-LS-01",
-  "anchor": "EN-S3-LS-01.20",
+  "to": "EN-S3-LS-02",
+  "anchor": "EN-S3-LS-02.7",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1416,17 +1416,17 @@
  {
   "code": "EN-H4G8-TP-007",
   "kind": "standard",
-  "to": "EN-S3-LS-01",
+  "to": "EN-S3-LS-03",
   "anchor": null,
-  "match": 0.2,
+  "match": 0.46,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G8-LA-010",
   "kind": "standard",
-  "to": "EN-S3-LS-01",
+  "to": "EN-S3-LS-03",
   "anchor": null,
-  "match": 0.04,
+  "match": 0.3,
   "verdict": "keep"
  },
  {
@@ -1440,41 +1440,41 @@
  {
   "code": "EN-H4G8-LA-013",
   "kind": "standard",
-  "to": "EN-S3-LS-01",
+  "to": "EN-S3-LS-04",
   "anchor": null,
-  "match": 0.22,
+  "match": 0.4,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G8-SA-003",
-  "kind": "indicator",
-  "to": "EN-S3-LA-02",
-  "anchor": "EN-S3-LA-02.1",
-  "match": 0.9,
+  "kind": "standard",
+  "to": "EN-S3-ST-01",
+  "anchor": null,
+  "match": 0.72,
   "verdict": "edit"
  },
  {
   "code": "EN-H4G8-SA-004",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-02",
   "anchor": null,
-  "match": 0.1,
+  "match": 0.16,
   "verdict": "edit"
  },
  {
   "code": "EN-H4G8-CA-006",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-03",
   "anchor": null,
-  "match": 0.07,
+  "match": 0.92,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G8-SA-011",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-04",
   "anchor": null,
-  "match": 0.16,
+  "match": 0.56,
   "verdict": "keep"
  },
  {
@@ -1486,13 +1486,13 @@
  {
   "code": "EN-H4G8-CA-007",
   "kind": "removed",
-  "to": "EN-S3-CA-01",
+  "to": "EN-S3-TH-02",
   "reason": "是主题清单或课程结构，不是学生要做到的事；主题内容作为「主题」要素的条目保留"
  },
  {
   "code": "EN-H4G8-LA-015",
   "kind": "removed",
-  "to": "EN-S3-TQ-02",
+  "to": "EN-S3-TH-03",
   "reason": "是主题清单或课程结构，不是学生要做到的事；主题内容作为「主题」要素的条目保留"
  },
  {
@@ -1580,7 +1580,7 @@
   "kind": "standard",
   "to": "EN-S3-LK-01",
   "anchor": null,
-  "match": 0.21,
+  "match": 0.48,
   "verdict": "keep"
  },
  {
@@ -1594,33 +1594,33 @@
  {
   "code": "EN-H4G9-LA-009",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-02",
   "anchor": null,
-  "match": 0.18,
+  "match": 0.36,
   "verdict": "trim"
  },
  {
   "code": "EN-H4G9-LA-012",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-02",
   "anchor": null,
-  "match": 0.05,
+  "match": 0.48,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G9-LA-015",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.13",
+  "to": "EN-S3-LK-03",
+  "anchor": "EN-S3-LK-03.1",
   "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G9-LA-018",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-03",
   "anchor": null,
-  "match": 0.38,
+  "match": 0.71,
   "verdict": "keep"
  },
  {
@@ -1634,17 +1634,17 @@
  {
   "code": "EN-H4G9-LA-024",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.20",
+  "to": "EN-S3-LK-04",
+  "anchor": "EN-S3-LK-04.4",
   "match": 1,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G9-LA-027",
   "kind": "standard",
-  "to": "EN-S3-LK-01",
+  "to": "EN-S3-LK-05",
   "anchor": null,
-  "match": 0.11,
+  "match": 0.92,
   "verdict": "keep"
  },
  {
@@ -1698,8 +1698,8 @@
  {
   "code": "EN-H4G9-TP-003",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.24",
+  "to": "EN-S3-LK-05",
+  "anchor": "EN-S3-LK-05.3",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1714,8 +1714,8 @@
  {
   "code": "EN-H4G9-SA-001",
   "kind": "indicator",
-  "to": "EN-S3-LS-01",
-  "anchor": "EN-S3-LS-01.28",
+  "to": "EN-S3-LS-03",
+  "anchor": "EN-S3-LS-03.5",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1730,16 +1730,16 @@
  {
   "code": "EN-H4G9-CA-015",
   "kind": "indicator",
-  "to": "EN-S3-LK-01",
-  "anchor": "EN-S3-LK-01.10",
+  "to": "EN-S3-LK-02",
+  "anchor": "EN-S3-LK-02.4",
   "match": 0.6,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G9-LA-008",
   "kind": "indicator",
-  "to": "EN-S3-LS-01",
-  "anchor": "EN-S3-LS-01.20",
+  "to": "EN-S3-LS-02",
+  "anchor": "EN-S3-LS-02.7",
   "match": 0.9,
   "verdict": "keep"
  },
@@ -1754,9 +1754,9 @@
  {
   "code": "EN-H4G9-TP-011",
   "kind": "standard",
-  "to": "EN-S3-LS-01",
+  "to": "EN-S3-LS-05",
   "anchor": null,
-  "match": 0.1,
+  "match": 0.37,
   "verdict": "keep"
  },
  {
@@ -1770,9 +1770,9 @@
  {
   "code": "EN-H4G9-LA-013",
   "kind": "standard",
-  "to": "EN-S3-LS-01",
+  "to": "EN-S3-LS-05",
   "anchor": null,
-  "match": 0.11,
+  "match": 0.25,
   "verdict": "keep"
  },
  {
@@ -1793,34 +1793,34 @@
  },
  {
   "code": "EN-H4G9-SA-002",
-  "kind": "indicator",
-  "to": "EN-S3-LA-02",
-  "anchor": "EN-S3-LA-02.1",
-  "match": 0.9,
+  "kind": "standard",
+  "to": "EN-S3-ST-01",
+  "anchor": null,
+  "match": 0.72,
   "verdict": "edit"
  },
  {
   "code": "EN-H4G9-SA-004",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-02",
   "anchor": null,
-  "match": 0.1,
+  "match": 0.16,
   "verdict": "edit"
  },
  {
   "code": "EN-H4G9-CA-005",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-03",
   "anchor": null,
-  "match": 0.07,
+  "match": 0.92,
   "verdict": "keep"
  },
  {
   "code": "EN-H4G9-SA-012",
   "kind": "standard",
-  "to": "EN-S3-ST-01",
+  "to": "EN-S3-ST-04",
   "anchor": null,
-  "match": 0.36,
+  "match": 0.67,
   "verdict": "keep"
  },
  {
@@ -1832,13 +1832,13 @@
  {
   "code": "EN-H4G9-CA-007",
   "kind": "removed",
-  "to": "EN-S3-CA-01",
+  "to": "EN-S3-TH-02",
   "reason": "是主题清单或课程结构，不是学生要做到的事；主题内容作为「主题」要素的条目保留"
  },
  {
   "code": "EN-H4G9-LA-011",
   "kind": "removed",
-  "to": "EN-S3-TQ-02",
+  "to": "EN-S3-TH-03",
   "reason": "是主题清单或课程结构，不是学生要做到的事；主题内容作为「主题」要素的条目保留"
  },
  {

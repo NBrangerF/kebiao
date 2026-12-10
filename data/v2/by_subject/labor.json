@@ -120,11 +120,11 @@
        "note": "对应「坚持用科学的方法洗手，独立完成与个人卫生相关的劳动」；括号举例删去"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S1-DL-01.4",
      "text": "养成不随便扔垃圾的习惯，初步建立垃圾分类的意识和维护公共卫生的意识。",
-     "section": "素养表现",
      "pages": [
       16
      ],
@@ -134,13 +134,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S1-DL-01.5",
      "text": "在清洁地面、衣物、桌椅等过程中，感受劳动的快乐，愿意参加劳动。",
-     "section": "素养表现",
      "pages": [
       16
      ],
@@ -150,8 +147,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -420,11 +416,11 @@
        "note": "对应「初步了解蔬菜、水果、饮品等食物的营养价值和科学的食用方法」；原文没有「说出一个」的数量"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S1-DL-03.3",
      "text": "具有安全劳动意识，以及“自己的事情自己做”的生活自理意识。",
-     "section": "素养表现",
      "pages": [
       17
      ],
@@ -434,13 +430,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S1-DL-03.4",
      "text": "初步具有科学处理果蔬、制作饮品的意识和能力。",
-     "section": "素养表现",
      "pages": [
       17
      ],
@@ -456,8 +449,7 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -606,11 +598,11 @@
        "note": "对应「观察植物的生长发育情况」；记录方式移到表现示例"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S1-PL-01.3",
      "text": "能表达参与农业劳动后收获的快乐，初步具有关心、照顾身边常见动植物的责任心和农业生产安全意识，知道劳动需要长期坚持的道理。",
-     "section": "素养表现",
      "pages": [
       18
      ],
@@ -620,21 +612,12 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "LA-D1-PL-019"
-     ],
-     "examples": [
-      {
-       "text": "能说出种植/养殖活动与自然环境之间的基本联系，感受长期坚持的意义，懂得“付出—收获”的道理。",
-       "from": "LA-D1-PL-019",
-       "note": "对应素养表现「知道种植、养殖活动与自然界的紧密关系……劳动需要长期坚持的道理」"
-      }
-     ]
+     "section": "素养表现"
     }
    ],
    "guidance": [
     {
-     "text": "农业生产劳动对场地有一定的要求，学校要积极利用现有资源组织实施，并根据不同场景进行有针对性的指导。",
+     "text": "农业生产劳动对场地有一定的要求，学校要积极利用现有资源组织实施，并根据不同场景进行有针对性的指导。例如：开辟校园农业劳动区，分班级管理；创设班级“植物角”，由全班分组管理；家里已有植物或动物的学生，可在父母指导下参加植物养护或动物饲养劳动。",
      "section": "活动建议",
      "pages": [
       18
@@ -675,6 +658,11 @@
     }
    ],
    "examples": [
+    {
+     "text": "能说出种植/养殖活动与自然环境之间的基本联系，感受长期坚持的意义，懂得“付出—收获”的道理。",
+     "from": "LA-D1-PL-019",
+     "note": "对应素养表现「知道种植、养殖活动与自然界的紧密关系……劳动需要长期坚持的道理」"
+    },
     {
      "text": "能与同伴合作完成分工照料，在一个月或一学期结束时展示种植/饲养成果，并能分享经验与注意事项。",
      "from": "LA-D1-PL-020",
@@ -768,11 +756,11 @@
        "note": "对应「对工艺作品进行简单的评价」；评价维度和「改进一次」移到表现示例"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S1-PL-02.3",
      "text": "感受传统工艺的奇妙，初步养成认真劳动、合理利用材料的良好劳动习惯，形成乐于动手的劳动态度。",
-     "section": "素养表现",
      "pages": [
       18
      ],
@@ -782,8 +770,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -949,11 +936,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-DL-01.6",
      "text": "具有用劳动创设洁净的生活、学习环境的意识和公共卫生安全意识，养成良好的个人卫生习惯，具有热爱劳动的态度，初步学会与他人合作劳动。",
-     "section": "素养表现",
      "pages": [
       19
      ],
@@ -963,8 +950,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -1090,11 +1076,11 @@
        "note": "对应「定期整理居室里的书柜、衣橱、鞋柜……归类收纳」；标签、坚持一周移到表现示例"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-DL-02.3",
      "text": "逐步养成及时收纳、分类存放的好习惯。",
-     "section": "素养表现",
      "pages": [
       19
      ],
@@ -1104,13 +1090,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S2-DL-02.4",
      "text": "初步具有做事有条理、整理有方法、收纳有规律的生活能力。",
-     "section": "素养表现",
      "pages": [
       19
      ],
@@ -1120,8 +1103,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -1238,11 +1220,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-DL-03.3",
      "text": "形成生活自理能力，初步建立健康饮食的观念。",
-     "section": "素养表现",
      "pages": [
       20
      ],
@@ -1252,13 +1234,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S2-DL-03.4",
      "text": "具有初步的食品安全意识。",
-     "section": "素养表现",
      "pages": [
       20
      ],
@@ -1268,13 +1247,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S2-DL-03.5",
      "text": "能正确认识烹饪劳动的价值，形成热爱劳动、尊重普通劳动者的观念。",
-     "section": "素养表现",
      "pages": [
       20
      ],
@@ -1284,8 +1260,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -1436,11 +1411,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-DL-04.4",
      "text": "养成用后及时清理、收纳到位的良好劳动习惯。",
-     "section": "素养表现",
      "pages": [
       20,
       21
@@ -1452,8 +1427,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -1537,11 +1511,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-PL-01.2",
      "text": "初步形成关爱生命、尊重自然，遵循动植物生长规律和季节特点进行科学劳动的观念。",
-     "section": "素养表现",
      "pages": [
       21
      ],
@@ -1557,13 +1531,10 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S2-PL-01.3",
      "text": "初步学会与他人合作劳动，在种植、饲养过程中不怕困难，养成有始有终的劳动习惯，懂得“一分耕耘，一分收获”的道理。",
-     "section": "素养表现",
      "pages": [
       21
      ],
@@ -1573,8 +1544,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -1730,11 +1700,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-PL-02.3",
      "text": "初步养成专心致志的劳动品质。",
-     "section": "素养表现",
      "pages": [
       22
      ],
@@ -1744,13 +1714,12 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
     {
-     "text": "可以结合春节、元宵节、劳动节、国庆节等节日，开展主题活动。",
+     "text": "可以结合春节、元宵节、劳动节、国庆节等节日，开展主题活动。例如：根据春节贴窗花的习俗，安排剪纸项目，让学生设计、制作窗花；也可在元宵节开展小灯笼的设计与制作活动，并进行展示、交流。",
      "section": "活动建议",
      "pages": [
       22
@@ -1829,11 +1798,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-SL-01.2",
      "text": "体悟现代服务业劳动对于创造便利、美好生活的重要意义，形成尊重现代服务业劳动、劳动者、劳动成果的观念，以及积极参与现代服务业劳动的态度。",
-     "section": "素养表现",
      "pages": [
       22
      ],
@@ -1843,13 +1812,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S2-SL-01.3",
      "text": "体验服务性劳动中的创造性及其带来的挑战与乐趣。",
-     "section": "素养表现",
      "pages": [
       22
      ],
@@ -1859,13 +1825,12 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
     {
-     "text": "开展与学生日常生活密切相关的现代服务业劳动。",
+     "text": "开展与学生日常生活密切相关的现代服务业劳动。例如：帮助家长收取快递，体验现代物流服务；在餐厅中利用智能设备点餐，体验现代餐饮服务；到银行、钱币博物馆、金融教育示范基地等金融实践基地，体验现代金融服务。",
      "section": "活动建议",
      "pages": [
       22
@@ -2003,11 +1968,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S2-SL-02.3",
      "text": "初步形成主动关心他人的意识和公共服务意识，体悟以自己的服务性劳动为他人创造便利的自豪感与幸福感。",
-     "section": "素养表现",
      "pages": [
       23
      ],
@@ -2017,13 +1982,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S2-SL-02.4",
      "text": "初步学会与他人合作劳动，形成尊重劳动和普通劳动者的态度，以及感恩他人劳动付出的劳动情感。",
-     "section": "素养表现",
      "pages": [
       23
      ],
@@ -2033,8 +1995,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -2164,11 +2125,11 @@
        "note": "学习资料归档不在原文"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-DL-01.3",
      "text": "体悟劳动对于创造美好生活的意义，具有初步的劳动筹划思维和家政能力。",
-     "section": "素养表现",
      "pages": [
       24
      ],
@@ -2178,8 +2139,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -2316,11 +2276,11 @@
        "note": "对应「根据家人需求设计一顿午餐或晚餐的营养食谱」；「一日三餐」「预算」原文没有"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-DL-02.3",
      "text": "初步养成营养搭配和健康饮食的习惯，具有食品安全意识和绿色消费意识。",
-     "section": "素养表现",
      "pages": [
       24
      ],
@@ -2343,13 +2303,10 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-DL-02.4",
      "text": "树立乐于为家人服务的劳动观念，初步形成家庭责任感。",
-     "section": "素养表现",
      "pages": [
       24
      ],
@@ -2372,8 +2329,7 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -2481,11 +2437,11 @@
      ],
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-DL-03.3",
      "text": "初步养成良好的家用电器使用习惯。",
-     "section": "素养表现",
      "pages": [
       25
      ],
@@ -2495,13 +2451,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-DL-03.4",
      "text": "感受家用电器对提高家务劳动效率、提升生活品质的作用。",
-     "section": "素养表现",
      "pages": [
       25
      ],
@@ -2511,13 +2464,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-DL-03.5",
      "text": "养成勤于观察、乐于思考的品质。",
-     "section": "素养表现",
      "pages": [
       25
      ],
@@ -2540,8 +2490,7 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -2657,11 +2606,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-PL-01.3",
      "text": "感受持续性劳动的艰辛和不易，懂得珍惜劳动成果，养成持之以恒的劳动品质。",
-     "section": "素养表现",
      "pages": [
       25
      ],
@@ -2671,21 +2620,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "LA-D3-PL-005"
-     ],
-     "examples": [
-      {
-       "text": "能描述农产品从生产到流通的基本环节，能参与一次校园义卖或分享活动，体现诚信与责任，尊重劳动成果。",
-       "from": "LA-D3-PL-005",
-       "note": "农产品流通示例（修订版活动建议新增「乡村特色产业基地考察」，可作依据）"
-      }
-     ]
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-PL-01.4",
      "text": "形成热爱自然、热爱土地的情感态度。",
-     "section": "素养表现",
      "pages": [
       25
      ],
@@ -2695,8 +2633,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -2779,6 +2716,11 @@
      "text": "能参与采收并按质量进行分级，能完成简单初加工（清洗、切配或晾晒/冷藏保存），能理解食品卫生与保存原则。",
      "from": "LA-D3-PL-004",
      "note": "采收与初加工示例"
+    },
+    {
+     "text": "能描述农产品从生产到流通的基本环节，能参与一次校园义卖或分享活动，体现诚信与责任，尊重劳动成果。",
+     "from": "LA-D3-PL-005",
+     "note": "农产品流通示例（修订版活动建议新增「乡村特色产业基地考察」，可作依据）"
     }
    ]
   },
@@ -2863,11 +2805,11 @@
        "note": "对应「根据劳动需要，设计方案并选择合适的材料和工具制作简单作品」"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-PL-02.4",
      "text": "感受工匠精神，初步形成追求创新的劳动精神。",
-     "section": "素养表现",
      "pages": [
       26
      ],
@@ -2877,8 +2819,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -3033,11 +2974,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-PL-03.5",
      "text": "能依据简单技术图样，规范地使用常用生产工具、设备加工制作产品的模型或原型。",
-     "section": "素养表现",
      "pages": [
       27
      ],
@@ -3047,13 +2988,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-PL-03.6",
      "text": "理解日用产品的来之不易，懂得爱惜日用产品，初步形成安全规范地进行工业生产劳动的意识。",
-     "section": "素养表现",
      "pages": [
       27
      ],
@@ -3063,13 +3001,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-PL-03.7",
      "text": "初步形成产品质量意识和精益求精的劳动精神。",
-     "section": "素养表现",
      "pages": [
       27
      ],
@@ -3088,8 +3023,7 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -3130,17 +3064,7 @@
      }
     },
     {
-     "text": "还可通过观影、座谈等方式，帮助学生了解社会主义现代化建设的艰苦历程，让学生体会石油工人王进喜“爱国创业我最认真，求实奉献我最根本！",
-     "section": "活动建议",
-     "pages": [
-      27
-     ],
-     "check": {
-      "status": "verified"
-     }
-    },
-    {
-     "text": "”的铁人精神。",
+     "text": "还可通过观影、座谈等方式，帮助学生了解社会主义现代化建设的艰苦历程，让学生体会石油工人王进喜“爱国创业我最认真，求实奉献我最根本！”的铁人精神。",
      "section": "活动建议",
      "pages": [
       27
@@ -3293,11 +3217,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-PL-04.5",
      "text": "能根据需要，应用某项新技术制作简单的产品模型或原型。",
-     "section": "素养表现",
      "pages": [
       28
      ],
@@ -3307,13 +3231,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-PL-04.6",
      "text": "初步具有亲近新技术的情感和使用新技术进行劳动的意愿，具有进行创造性劳动的热情。",
-     "section": "素养表现",
      "pages": [
       28
      ],
@@ -3323,8 +3244,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -3452,11 +3372,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-SL-01.3",
      "text": "增强公共服务意识、与他人协同劳动的意识。",
-     "section": "素养表现",
      "pages": [
       28
      ],
@@ -3466,13 +3386,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-SL-01.4",
      "text": "对现代服务业劳动中所涉及的个人信息安全问题具有初步认识。",
-     "section": "素养表现",
      "pages": [
       28
      ],
@@ -3482,13 +3399,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-SL-01.5",
      "text": "初步感知服务性劳动中的契约精神，形成诚实劳动的品质。",
-     "section": "素养表现",
      "pages": [
       28
      ],
@@ -3498,13 +3412,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-SL-01.6",
      "text": "感知爱岗敬业、乐于奉献的劳模精神。",
-     "section": "素养表现",
      "pages": [
       28
      ],
@@ -3514,13 +3425,12 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
     {
-     "text": "可以结合职业体验、专题教育，开展具有高参与度的现代服务业劳动。",
+     "text": "可以结合职业体验、专题教育，开展具有高参与度的现代服务业劳动。例如：结合当地农产品的营销需要，利用互联网技术设计家乡农产品营销方案；结合当地餐饮机构资源，开展“餐饮服务体验日”活动；结合当地银行资源，开展“银行工作体验日”活动等。",
      "section": "活动建议",
      "pages": [
       28
@@ -3621,11 +3531,11 @@
        "note": "对应「参与校园绿化环境维护」"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S3-SL-02.2",
      "text": "形成积极主动参与学校公共事务管理的劳动态度。",
-     "section": "素养表现",
      "pages": [
       29
      ],
@@ -3635,13 +3545,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S3-SL-02.3",
      "text": "体会服务社区的意义，增强公共服务意识，初步形成社会责任感。",
-     "section": "素养表现",
      "pages": [
       29
      ],
@@ -3651,8 +3558,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -3797,11 +3703,11 @@
        "note": "「独立完成外出远行的行李箱整理与收纳」是 7–9 年级整理与收纳的官方要求，不属于 3–4 年级"
       }
      ]
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-DL-01.4",
      "text": "理解劳动对于个人生活、集体建设的意义，懂得劳动创造美好生活的道理，养成认真细致地进行整理与收纳的习惯和品质。",
-     "section": "素养表现",
      "pages": [
       30
      ],
@@ -3811,8 +3717,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -3934,11 +3839,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-DL-02.4",
      "text": "理解劳动对于个人生活、家庭幸福的意义，懂得劳动创造美好生活的道理。",
-     "section": "素养表现",
      "pages": [
       31
      ],
@@ -3948,8 +3853,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -4074,11 +3978,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-DL-03.3",
      "text": "增强劳动过程中安全保护意识、劳动质量意识和节能环保意识，养成不畏艰辛、勇于创造、勤俭节约的精神。",
-     "section": "素养表现",
      "pages": [
       31
      ],
@@ -4109,13 +4013,12 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
     {
-     "text": "选择便于在家庭和学校开展的活动进行实施。",
+     "text": "选择便于在家庭和学校开展的活动进行实施。例如：结合季节变化，对电风扇进行拆卸、清洗和安装；保养吸尘器，及时清理集尘盒。",
      "section": "活动建议",
      "pages": [
       31
@@ -4374,11 +4277,11 @@
       "LA-H4G9-PL-009"
      ],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-PL-02.3",
      "text": "感受传统工艺作品中蕴含的人文价值和工匠精神。",
-     "section": "素养表现",
      "pages": [
       32
      ],
@@ -4388,13 +4291,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S4-PL-02.4",
      "text": "树立传承中华优秀传统文化的观念，初步养成精益求精、追求品质的劳动精神。",
-     "section": "素养表现",
      "pages": [
       32,
       33
@@ -4406,8 +4306,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -4534,11 +4433,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-PL-03.5",
      "text": "能根据需求，设计并制作、加工简单的产品模型或原型。",
-     "section": "素养表现",
      "pages": [
       33
      ],
@@ -4548,13 +4447,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S4-PL-03.6",
      "text": "养成安全、规范地进行工业生产劳动的良好劳动习惯，养成合理利用材料、环保节约的劳动意识，提升产品质量意识和精益求精的劳动精神。",
-     "section": "素养表现",
      "pages": [
       33
      ],
@@ -4564,8 +4460,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -4762,11 +4657,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-PL-04.6",
      "text": "能根据需要，使用某项新技术设计制作简单的产品模型或原型，并独立完成产品的技术测试。",
-     "section": "素养表现",
      "pages": [
       34
      ],
@@ -4776,13 +4671,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S4-PL-04.7",
      "text": "在劳动中能不断追求品质、精益求精。",
-     "section": "素养表现",
      "pages": [
       34
      ],
@@ -4792,13 +4684,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S4-PL-04.8",
      "text": "树立劳动光荣、技能宝贵、创造伟大的观念。",
-     "section": "素养表现",
      "pages": [
       34
      ],
@@ -4821,8 +4710,7 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -4972,11 +4860,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-SL-01.4",
      "text": "了解现代服务业劳动所具备的优势与面临的挑战，能说明现代服务业劳动的革新与发展趋势。",
-     "section": "素养表现",
      "pages": [
       35
      ],
@@ -4986,13 +4874,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S4-SL-01.5",
      "text": "能在劳动过程中认真履行职责，养成规范劳动、安全劳动的习惯与品质。",
-     "section": "素养表现",
      "pages": [
       35
      ],
@@ -5002,13 +4887,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S4-SL-01.6",
      "text": "进一步增强公共服务意识，形成以自己的劳动创造美好生活的社会责任感。",
-     "section": "素养表现",
      "pages": [
       35
      ],
@@ -5018,8 +4900,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -5156,11 +5037,11 @@
      },
      "legacy_codes": [],
      "examples": []
-    },
+    }
+   ],
+   "requirements": [
     {
-     "code": "LA-S4-SL-02.3",
      "text": "经历服务性劳动的付出过程，理解个体劳动与学校、社区发展之间的直接关系，形成对学校、社区发展负责任的态度，提升以自己的劳动关心他人、服务他人的公共服务意识与社会责任感，体认参与学校建设、社区建设的自豪感与幸福感。",
-     "section": "素养表现",
      "pages": [
       36
      ],
@@ -5170,13 +5051,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     },
     {
-     "code": "LA-S4-SL-02.4",
      "text": "养成精益求精、不断创新的劳动精神。",
-     "section": "素养表现",
      "pages": [
       36
      ],
@@ -5186,8 +5064,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "素养表现"
     }
    ],
    "guidance": [
@@ -5222,68 +5099,6 @@
      ],
      "check": {
       "status": "verified"
-     }
-    },
-    {
-     "text": "五、劳动素养要求劳动素养要求是对学生在完成阶段性劳动课程学习后需要达成的素养表现的总体刻画。",
-     "section": "活动建议",
-     "pages": [
-      37
-     ],
-     "check": {
-      "status": "verified"
-     }
-    },
-    {
-     "text": "义务教育劳动素养要求如表1所示。",
-     "section": "活动建议",
-     "pages": [
-      37
-     ],
-     "check": {
-      "status": "verified"
-     }
-    },
-    {
-     "text": "表1义务教育劳动素养要求劳动素养要求在简单的日常生活、生产劳动中，认识到人们的衣、食、住、行、用都离不开劳动，懂得人人都要劳动的道理，积极主动参与班级劳动，初步体会劳动对日常生活的重要性；",
-     "section": "活动建议",
-     "pages": [
-      37
-     ],
-     "check": {
-      "status": "verified"
-     }
-    },
-    {
-     "text": "能在力所能及的劳动实践中体会劳动的艰辛和快乐，初步形成喜欢劳动、积极参加劳动的态度。",
-     "section": "活动建议",
-     "pages": [
-      37
-     ],
-     "check": {
-      "status": "ocr_doubt",
-      "changes": [
-       {
-        "del": "𤨣",
-        "ins": "整"
-       }
-      ]
-     }
-    },
-    {
-     "text": "（劳动观念）在完成清洁与卫生、整理与收纳、烹饪与营养等劳动任务的过程",
-     "section": "活动建议",
-     "pages": [
-      37
-     ],
-     "check": {
-      "status": "ocr_doubt",
-      "changes": [
-       {
-        "del": "𤨣",
-        "ins": "整"
-       }
-      ]
      }
     }
    ],

@@ -4,8 +4,8 @@
  "source_note": "修订版文本取自上海市青浦区凤溪中学网站转载的《义务教育课程标准 日常修订版（2022年版2025年修订）》；以官方出版物为准。",
  "totals": {
   "subjects": 14,
-  "standards": 529,
-  "indicators": 2631,
+  "standards": 655,
+  "indicators": 2579,
   "legacy_codes": 2025
  },
  "subjects": [
@@ -135,7 +135,7 @@
       4
      ],
      "label": "一级（3–4 年级）",
-     "standard_count": 18,
+     "standard_count": 28,
      "indicator_count": 129
     },
     {
@@ -146,7 +146,7 @@
       6
      ],
      "label": "二级（5–6 年级）",
-     "standard_count": 18,
+     "standard_count": 28,
      "indicator_count": 139
     },
     {
@@ -158,11 +158,11 @@
       9
      ],
      "label": "三级（7–9 年级）",
-     "standard_count": 18,
+     "standard_count": 32,
      "indicator_count": 232
     }
    ],
-   "standard_count": 54,
+   "standard_count": 88,
    "indicator_count": 500,
    "legacy_count": 236
   },
@@ -260,11 +260,11 @@
       9
      ],
      "label": "7–9 年级",
-     "standard_count": 17,
+     "standard_count": 14,
      "indicator_count": 70
     }
    ],
-   "standard_count": 17,
+   "standard_count": 14,
    "indicator_count": 70,
    "legacy_count": 0
   },
@@ -282,7 +282,7 @@
       2
      ],
      "label": "第一学段（1–2 年级）",
-     "standard_count": 10,
+     "standard_count": 23,
      "indicator_count": 32
     },
     {
@@ -293,7 +293,7 @@
       4
      ],
      "label": "第二学段（3–4 年级）",
-     "standard_count": 13,
+     "standard_count": 33,
      "indicator_count": 71
     },
     {
@@ -304,7 +304,7 @@
       6
      ],
      "label": "第三学段（5–6 年级）",
-     "standard_count": 13,
+     "standard_count": 38,
      "indicator_count": 58
     },
     {
@@ -316,11 +316,11 @@
       9
      ],
      "label": "第四学段（7–9 年级）",
-     "standard_count": 13,
+     "standard_count": 54,
      "indicator_count": 193
     }
    ],
-   "standard_count": 49,
+   "standard_count": 148,
    "indicator_count": 354,
    "legacy_count": 349
   },
@@ -340,11 +340,11 @@
      ],
      "label": "7–9 年级",
      "standard_count": 18,
-     "indicator_count": 86
+     "indicator_count": 89
     }
    ],
    "standard_count": 18,
-   "indicator_count": 86,
+   "indicator_count": 89,
    "legacy_count": 0
   },
   {
@@ -362,11 +362,11 @@
       9
      ],
      "label": "7–9 年级",
-     "standard_count": 33,
+     "standard_count": 29,
      "indicator_count": 125
     }
    ],
-   "standard_count": 33,
+   "standard_count": 29,
    "indicator_count": 125,
    "legacy_count": 0
   },
@@ -576,7 +576,7 @@
      ],
      "label": "第一学段（1–2 年级）",
      "standard_count": 5,
-     "indicator_count": 17
+     "indicator_count": 11
     },
     {
      "stage_code": "S2",
@@ -587,7 +587,7 @@
      ],
      "label": "第二学段（3–4 年级）",
      "standard_count": 8,
-     "indicator_count": 32
+     "indicator_count": 18
     },
     {
      "stage_code": "S3",
@@ -598,7 +598,7 @@
      ],
      "label": "第三学段（5–6 年级）",
      "standard_count": 9,
-     "indicator_count": 42
+     "indicator_count": 22
     },
     {
      "stage_code": "S4",
@@ -610,11 +610,11 @@
      ],
      "label": "第四学段（7–9 年级）",
      "standard_count": 9,
-     "indicator_count": 42
+     "indicator_count": 27
     }
    ],
    "standard_count": 31,
-   "indicator_count": 133,
+   "indicator_count": 78,
    "legacy_count": 181
   }
  ]

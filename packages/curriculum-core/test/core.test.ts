@@ -310,7 +310,7 @@ test('grades are read however teachers type them, and the words around a request
 test('a small scope comes back whole so the model can read every standard in it', async () => {
     const repository = new FileCurriculumRepository(publicDataRoot)
     const query = '3–4 年级非语言类学科当中，跟阅读有关的课程标准'
-    const whole = await repository.smartSearchStandards({ query, limit: 5, scope_all: 72 })
+    const whole = await repository.smartSearchStandards({ query, limit: 5, scope_all: 96 })
     assert.equal(whole.search_scope?.complete, true)
     assert.equal(whole.results.length, whole.search_scope?.standards)
     assert.ok(whole.results.every(item => !['chinese', 'english'].includes(String(item.standard.subject_slug))))
@@ -318,7 +318,7 @@ test('a small scope comes back whole so the model can read every standard in it'
     assert.ok(whole.results.every(item => item.score === 0))
     assert.ok(whole.results.some(item => item.code === 'LA-S2-PL-02'))
     // word matches come first, the rest of the scope after them with a score of 0
-    const mixed = await repository.smartSearchStandards({ query: '3–4 年级非语言类学科里和识读、资料有关的标准', limit: 5, scope_all: 72 })
+    const mixed = await repository.smartSearchStandards({ query: '3–4 年级非语言类学科里和识读、资料有关的标准', limit: 5, scope_all: 96 })
     const firstUnmatched = mixed.results.findIndex(item => item.score === 0)
     assert.ok(firstUnmatched > 0 && mixed.results.slice(firstUnmatched).every(item => item.score === 0))
     assert.equal(mixed.results.length, whole.results.length)

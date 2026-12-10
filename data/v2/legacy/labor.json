@@ -145,10 +145,10 @@
  },
  {
   "code": "LA-D1-PL-019",
-  "kind": "indicator",
+  "kind": "standard",
   "to": "LA-S1-PL-01",
-  "anchor": "LA-S1-PL-01.3",
-  "match": 0.45,
+  "anchor": null,
+  "match": 0.21,
   "verdict": "trim"
  },
  {
@@ -729,10 +729,10 @@
  },
  {
   "code": "LA-D3-PL-005",
-  "kind": "indicator",
+  "kind": "standard",
   "to": "LA-S3-PL-01",
-  "anchor": "LA-S3-PL-01.3",
-  "match": 0.39,
+  "anchor": null,
+  "match": 0,
   "verdict": "example"
  },
  {

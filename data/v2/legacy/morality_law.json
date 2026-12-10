@@ -409,17 +409,17 @@
  },
  {
   "code": "ML-D2-NAT-001",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "ML-S2-NC-01",
-  "anchor": null,
-  "match": 0.03,
+  "anchor": "ML-S2-NC-01.1",
+  "match": 0.9,
   "verdict": "trim"
  },
  {
   "code": "ML-D2-NAT-002",
   "kind": "indicator",
   "to": "ML-S2-NC-01",
-  "anchor": "ML-S2-NC-01.1",
+  "anchor": "ML-S2-NC-01.2",
   "match": 0.48,
   "verdict": "trim"
  },
@@ -427,7 +427,7 @@
   "code": "ML-D2-NAT-003",
   "kind": "indicator",
   "to": "ML-S2-NC-01",
-  "anchor": "ML-S2-NC-01.2",
+  "anchor": "ML-S2-NC-01.3",
   "match": 0.6,
   "verdict": "trim"
  },
@@ -435,7 +435,7 @@
   "code": "ML-D2-NAT-004",
   "kind": "indicator",
   "to": "ML-S2-NC-01",
-  "anchor": "ML-S2-NC-01.3",
+  "anchor": "ML-S2-NC-01.4",
   "match": 0.64,
   "verdict": "trim"
  },

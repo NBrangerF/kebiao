@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { level1Order } from '../v2/lib.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const read = file => JSON.parse(readFileSync(path.join(ROOT, file), 'utf8'))
@@ -42,6 +43,8 @@ export function buildConcepts() {
             if (!child) group.children.push(child = { name: childName, standards: [] })
             child.standards.push([standard.code, standard.stage, (standard.indicators || []).length])
         }
+        const order = level1Order(data.standards)
+        groups.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name))
         const note = subjectNotes.subjects.find(item => item.slug === entry.subject_slug)
         subjects.push({
             slug: entry.subject_slug,

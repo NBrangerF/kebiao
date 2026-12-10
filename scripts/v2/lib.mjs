@@ -105,6 +105,27 @@ export function applyFixes(text, fixes, used) {
 // Split a joined passage back into sentences at 。；！？ (keeping the mark).
 export const splitSentences = text => text.split(/(?<=[。；！？])/u).map(s => s.trim()).filter(s => s.replace(/[。；，、\s]/gu, '').length >= 2)
 
+// A subject's level1 groups in 课标 order. Each 学段 lists its groups in that order, but a group can start in a later 学段
+// (科学's 能的转化与能量守恒 starts in 3–4 年级), so first appearance would put it last: merge the 学段 orders, the earlier
+// first appearance going first where they leave a choice (2026-12).
+export function level1Order(standards) {
+    const first = [...new Set(standards.map(s => s.level1))]
+    const after = new Map(first.map(group => [group, new Set()]))
+    const stages = new Map()
+    for (const s of standards) {
+        if (!stages.has(s.stage)) stages.set(s.stage, [])
+        const list = stages.get(s.stage)
+        if (!list.includes(s.level1)) list.push(s.level1)
+    }
+    for (const list of stages.values()) for (let i = 1; i < list.length; i++) after.get(list[i]).add(list[i - 1])
+    const out = []
+    while (out.length < first.length) {
+        const left = first.filter(group => !out.includes(group))
+        out.push(left.find(group => [...after.get(group)].every(prev => out.includes(prev))) || left[0])
+    }
+    return out
+}
+
 // Tab-separated spec files under docs/data/v2/ ('#' lines are comments).
 export const readTsv = file => existsSync(file) ? readFileSync(file, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('\t')) : []
 

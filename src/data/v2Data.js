@@ -118,16 +118,20 @@ export async function loadV2ListStandards(slugs) {
 
 // Saved lists from before the move hold old codes: swap each for the standard it joined (once per browser).
 const OLD_CODE = /-\d{3}$/u
+// 2025 codes retired in the 2026-12 level review: 科学 split by 学习内容 (no standard uses these 领域 segments any
+// more); 地理 standards merged at the 小标题, 化学 at the 二级主题 (docs/data/v2/moved/)
+const RETIRED_CODE = /^(?:SC-S\d-(?:PS|LS|ES|TE)-\d{2}|GE-S4-(?:GL-0[68]|TP-02)|CH-S4-(?:CO-0[34]|RE-03|SO-05))$/u
+const isOld = code => OLD_CODE.test(code) || RETIRED_CODE.test(code)
 export async function migrateSavedCodes({ getCollections, saveCollections }) {
     const data = getCollections()
     const lists = Object.values(data.collections || {})
-    if (!lists.some(list => (list.standardCodes || []).some(code => OLD_CODE.test(code)))) return false
+    if (!lists.some(list => (list.standardCodes || []).some(isOld))) return false
     const map = await loadLegacyCodes()
     let changed = false
     for (const list of lists) {
         const next = []
         for (const code of list.standardCodes || []) {
-            const target = OLD_CODE.test(code) ? map[code] : null
+            const target = isOld(code) ? map[code] : null
             // codes that moved to a subject overview (no standard of their own) stay as they are
             const moved = target?.startsWith('/standards/') ? target.slice('/standards/'.length).split('#')[0] : code
             if (moved !== code) changed = true

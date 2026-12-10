@@ -102,8 +102,9 @@ export async function subjectsV2(v2: V2Store) {
     const manifest = await v2.manifest()
     const out = []
     for (const item of manifest?.subjects || []) {
-        const domains = new Map<string, number>()
-        for (const standard of (await v2.subject(item.subject_slug))?.standards || []) domains.set(standard.level1, (domains.get(standard.level1) || 0) + 1)
+        const subject = await v2.subject(item.subject_slug)
+        const domains = new Map<string, number>((subject?.level1_order || []).map(name => [name, 0]))
+        for (const standard of subject?.standards || []) domains.set(standard.level1, (domains.get(standard.level1) || 0) + 1)
         out.push({
             subject_slug: item.subject_slug, subject: item.subject, prefix: item.prefix,
             standard_count: item.standard_count, indicator_count: item.indicator_count, stages: item.stages,
@@ -118,6 +119,8 @@ export async function domainsV2(v2: V2Store, slug: string) {
     const subject = await v2.subject(slug)
     if (!subject) return null
     const domains = new Map<string, { name: string, standard_count: number, indicator_count: number, stages: string[], standards: string[] }>()
+    // in 课标 order (level1_order), not first appearance: 科学's 能的转化与能量守恒 starts in 3–4 年级
+    for (const name of subject.level1_order || []) domains.set(name, { name, standard_count: 0, indicator_count: 0, stages: [], standards: [] })
     for (const standard of subject.standards) {
         const domain = domains.get(standard.level1) || { name: standard.level1, standard_count: 0, indicator_count: 0, stages: [], standards: [] }
         domain.standard_count += 1

@@ -29,8 +29,8 @@
       "color": "#7D8AF8",
       "points": 780,
       "senior_points": 280,
-      "standards": 96,
-      "lanes": 18,
+      "standards": 130,
+      "lanes": 38,
       "taught": 159,
       "edges": 202
     },
@@ -62,8 +62,8 @@
       "color": "#93CF5A",
       "points": 211,
       "senior_points": 141,
-      "standards": 70,
-      "lanes": 20,
+      "standards": 67,
+      "lanes": 18,
       "taught": 43,
       "edges": 151
     },
@@ -73,7 +73,7 @@
       "color": "#45C46F",
       "points": 354,
       "senior_points": 0,
-      "standards": 49,
+      "standards": 148,
       "lanes": 13,
       "taught": 148,
       "edges": 179
@@ -82,7 +82,7 @@
       "slug": "physics",
       "subject": "物理",
       "color": "#EF5A63",
-      "points": 223,
+      "points": 226,
       "senior_points": 137,
       "standards": 49,
       "lanes": 9,
@@ -95,7 +95,7 @@
       "color": "#DC6CD2",
       "points": 241,
       "senior_points": 116,
-      "standards": 106,
+      "standards": 102,
       "lanes": 7,
       "taught": 70,
       "edges": 191
@@ -159,21 +159,21 @@
       "slug": "labor",
       "subject": "劳动",
       "color": "#B6C94A",
-      "points": 133,
+      "points": 78,
       "senior_points": 0,
       "standards": 31,
       "lanes": 10,
       "taught": 0,
-      "edges": 30
+      "edges": 27
     }
   ],
   "prerequisites": {
-    "judged": 2491,
-    "kept": 2491,
+    "judged": 2488,
+    "kept": 2488,
     "dropped": 0,
     "audit": {
-      "checked": 60,
-      "right": 51,
+      "checked": 59,
+      "right": 50,
       "partly": 9,
       "wrong": 0
     },

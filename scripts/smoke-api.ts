@@ -191,7 +191,7 @@ const checks: SmokeCheck[] = [
         expect(response, payload) {
             expectEnvelope(response, payload)
             const data = expectObject(getData(payload), 'Expected standard object')
-            assert(data.code === 'SC-S2-PS-02', 'Expected standard code SC-S2-PS-02')
+            assert(data.code === 'SC-S2-MC-03', 'Expected standard code SC-S2-MC-03')
             assert(getMeta(payload).moved_from === 'SC-D2-SC-010', 'Expected meta.moved_from SC-D2-SC-010')
         }
     },
@@ -202,7 +202,7 @@ const checks: SmokeCheck[] = [
             expectEnvelope(response, payload)
             const data = expectObject(getData(payload), 'Expected legacy standard object')
             assert(data.code === 'SC-D2-SC-010', 'Expected the 2022 record SC-D2-SC-010')
-            assert(getMeta(payload).moved_to === '/standards/SC-S2-PS-02', 'Expected meta.moved_to')
+            assert(getMeta(payload).moved_to === '/standards/SC-S2-MC-03', 'Expected meta.moved_to')
         }
     },
     {
@@ -378,14 +378,14 @@ const checks: SmokeCheck[] = [
             expectEnvelope(response, payload)
             const data = expectArray(getData(payload), 'Expected batch result array')
             assert(data.length === 1, 'Expected one found standard')
-            assert(expectObject(data[0], 'Expected standard').code === 'SC-S2-PS-02', 'Expected the 2025 standard SC-S2-PS-02')
+            assert(expectObject(data[0], 'Expected standard').code === 'SC-S2-MC-03', 'Expected the 2025 standard SC-S2-MC-03')
             const meta = getMeta(payload)
             assert(Array.isArray(meta.missing), 'Expected batch missing list')
         }
     },
     {
         name: 'standard progression',
-        path: '/api/v1/standards/SC-S2-PS-01/progression',
+        path: '/api/v1/standards/SC-S2-MS-02/progression',
         expect(response, payload) {
             expectEnvelope(response, payload)
             const data = expectObject(getData(payload), 'Expected progression result')
@@ -407,7 +407,7 @@ const checks: SmokeCheck[] = [
         expect(response, payload) {
             expectEnvelope(response, payload)
             const data = expectObject(getData(payload), 'Expected neighbor result')
-            assert(expectObject(data.standard, 'Expected standard').code === 'SC-S2-PS-02', 'Expected the 2025 standard SC-S2-PS-02')
+            assert(expectObject(data.standard, 'Expected standard').code === 'SC-S2-MC-03', 'Expected the 2025 standard SC-S2-MC-03')
             assert(Array.isArray(data.same_stage_domain), 'Expected the same 学段 and 领域 list')
         }
     },

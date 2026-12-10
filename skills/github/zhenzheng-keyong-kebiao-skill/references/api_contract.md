@@ -34,14 +34,14 @@ POST /api/v1/standards/batch
 {
   "data": [
     {
-      "code": "SC-S2-LS-01",
+      "code": "SC-S2-LO-01",
       "subject": "科学",
       "stage_code": "S2",
       "grades": [3, 4],
-      "level1": "生命科学",
+      "level1": "生命系统的构成层次",
       "level2": "...",
       "statement": "...",
-      "indicators": [{ "code": "SC-S2-LS-01.1", "text": "课标原文", "pages": [0] }],
+      "indicators": [{ "code": "SC-S2-LO-01.1", "text": "课标原文", "pages": [0] }],
       "ts_primary": ["TS1"]
     }
   ],
