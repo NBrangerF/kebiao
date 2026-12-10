@@ -27,11 +27,11 @@ const COVERAGE = {
     english: e => e.part === '课程内容' && e.section === '内容要求' && (/^\d+\s*[.．]$/u.test(e.marker || '') || /^\+/u.test(e.text) || e.marker === '+'),
     chinese: e => (e.part === '课程目标' && ['识字与写字', '阅读与鉴赏', '表达与交流', '梳理与探究'].includes(e.section)) || (e.part === '课程内容' && e.section !== '教学提示' && /^（\d+）$/u.test(e.marker || '')),
     labor: e => e.part === '课程内容' && ['内容要求', '素养表现'].includes(e.section),
-    math: e => e.part === '课程内容' && (e.section === '学业要求' || (e.stage === '7-9' && e.section === '内容要求'))
+    math: e => e.part === '课程内容' && ['内容要求', '学业要求'].includes(e.section)
 }
 const SUSPECT = /[A-Za-z%"”［］�•]/u
 const SECTION_LABEL = /^(?:学段要求|学段目标|学业要求|内容要求|学习内容|教学提示|学业质量|课程目标|课程内容)$/u
-const FORMULA = /pH|DNA|X射线|[HCNOPSKI]、|I等|Na|Al|Si|Cl|Ca|Fe|Cu|Ag|一二•九|\d+%|y=k\/x|y=kx\+b|y=kx|y\/x=k|y=a\(x−h\)²\+k|\(a[+±−]b\)[^，]*|sinA|cosA|tanA|k[≠＞＜]0|“[^”]*”/gu
+const FORMULA = /pH|DNA|X射线|[HCNOPSKI]、|I等|Na|Al|Si|Cl|Ca|Fe|Cu|Ag|一二•九|\d+%|y=k\/x|y=kx\+b|y=kx|y\/x=k|y\/x=5|y=5x|y=a\(x−h\)²\+k|\(a[+±−]b\)[^，]*|sinA|cosA|tanA|k[≠＞＜]0|“[^”]*”/gu
 
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : readdirSync('data/v2/by_subject').map(f => f.replace(/\.json$/u, ''))
 let errorCount = 0

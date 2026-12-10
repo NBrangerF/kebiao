@@ -5,7 +5,7 @@
  "totals": {
   "subjects": 14,
   "standards": 655,
-  "indicators": 2579,
+  "indicators": 2587,
   "legacy_codes": 2025
  },
  "subjects": [
@@ -80,7 +80,7 @@
      ],
      "label": "第一学段（1–2 年级）",
      "standard_count": 5,
-     "indicator_count": 15
+     "indicator_count": 18
     },
     {
      "stage_code": "S2",
@@ -91,7 +91,7 @@
      ],
      "label": "第二学段（3–4 年级）",
      "standard_count": 6,
-     "indicator_count": 24
+     "indicator_count": 29
     },
     {
      "stage_code": "S3",
@@ -118,7 +118,7 @@
     }
    ],
    "standard_count": 43,
-   "indicator_count": 230,
+   "indicator_count": 238,
    "legacy_count": 164
   },
   {

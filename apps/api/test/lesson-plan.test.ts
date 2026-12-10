@@ -18,7 +18,7 @@ const math5b = books.find((book: any) => book.title === '数学5年级下册' &&
 const national = JSON.parse(await readFile(resolve(publicDataRoot, `textbooks/national-lessons/${math5b}.json`), 'utf8'))
 const fractionLesson = national.lessons.find((lesson: any) => lesson.title === '分数的基本性质')
 
-const LIMITED = 'MA-S3-NA-01.3'
+const LIMITED = 'MA-S3-NA-01.2'
 
 const frame = (overrides: Partial<Frame> = {}): Frame => ({
     title: '分数的基本性质',
@@ -128,10 +128,10 @@ test('lesson-plan draft: frame then process, codes kept to the picked 要点 and
     assert.equal(first.headers.get('x-ratelimit-policy'), 'ai-draft-per-minute')
     const one = (await json(first)).data
     assert.deepEqual(one.frame.objectives[0].basis, [LIMITED])
-    assert.match(one.evidence[0].text, /不包括将循环小数转化成分数/)
+    assert.match(one.evidence[0].text, /会进行小数、分数的转化/)
     assert.equal(one.privacy.redacted, true)
     assert.ok(!calls[0].includes('13812345678'))
-    assert.match(calls[0], /MA-S3-NA-01\.3：/)
+    assert.match(calls[0], /MA-S3-NA-01\.2：/)
 
     const second = await app.request('/api/v1/lesson-plans/draft', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...request, step: 'process', frame: one.frame }) })
     assert.equal(second.status, 200)
@@ -681,7 +681,7 @@ function readingModel(calls: string[]) {
         const system = String(body.messages[0].content)
         calls.push(String(body.messages[1].content))
         const content = system.includes('读懂这节课依据的课标要点')
-            ? { points: [{ code: LIMITED, plain: '会比较分数大小、会转化', verbs: [{ word: '比较', meaning: '能说明理由地比较' }, { word: '掌握', meaning: '要点里没有这个词' }, { word: '能比较两个分数的大小和两个小数', meaning: '半句话，不是关键词' }], this_lesson: '本课只做同分母变形', textbook: '用教材的折纸例子', avoid: '不要讲循环小数' }, { code: 'MA-S9-ZZ-01.1', plain: '编造的要点' }], position: '承前启后', literacy: [{ name: '运算能力', look_for: '能说清每一步' }, { name: '编造的素养', look_for: '…' }] }
+            ? { points: [{ code: LIMITED, plain: '会比较分数大小、会转化', verbs: [{ word: '理解', meaning: '能说出分数的意义和由来' }, { word: '掌握', meaning: '要点里没有这个词' }, { word: '探索并理解小数和分数的意义', meaning: '半句话，不是关键词' }], this_lesson: '本课只做同分母变形', textbook: '用教材的折纸例子', avoid: '不要讲循环小数' }, { code: 'MA-S9-ZZ-01.1', plain: '编造的要点' }], position: '承前启后', literacy: [{ name: '运算能力', look_for: '能说清每一步' }, { name: '编造的素养', look_for: '…' }] }
             : { items: [{ kind: '练习', level: '基础', question: '1. 2/3 = ?/12', answer: '参考答案：8', code: LIMITED, objective_id: 'O2' }, { kind: '检测', level: '变式', question: '1.5 米和 3/2 米一样长吗？', answer: '3/4 大', code: 'MA-S1-ZZ-99.1', objective_id: 'O9' }, { kind: '检测', level: '提高', question: '', answer: 'x' }] }
         return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }], usage: { prompt_tokens: 900, completion_tokens: 600, total_tokens: 1500 } }), { status: 200, headers: { 'content-type': 'application/json' } })
     }
@@ -695,13 +695,13 @@ test('课标解读: the 要点 read for the teacher, with what comes before and 
     // with the AI off the teacher still gets the facts
     const off = (await json(await app.request('/api/v1/lesson-plans/draft', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': CLASS_IP }, body: JSON.stringify(request) }))).data
     assert.equal(off.reading, null)
-    assert.ok(off.links[0].before.some((item: any) => item.code === 'MA-S2-NA-01.3' && item.reason))
-    assert.ok(off.links[0].after.some((item: any) => item.code === 'MA-S3-NA-01.5'))
+    assert.ok(off.links[0].before.some((item: any) => item.code === 'MA-S2-NA-01.2' && item.reason))
+    assert.ok(off.links[0].after.some((item: any) => item.code === 'MA-S3-NA-01.4'))
     assert.ok(off.limits.some((item: string) => item.includes('不包括将循环小数转化成分数')))
     assert.equal(off.standards[0].code, 'MA-S3-NA-01')
     // 本册在哪教 from the book's own lesson judgement: every lesson that teaches it, this one marked, no review lessons
     const inBook = off.links[0].in_book.map((item: any) => `${item.lesson}${item.current ? '*' : ''}`)
-    assert.deepEqual(inBook, ['分数的意义', '分数与除法', '真分数和假分数', '分数的基本性质*', '约分', '通分', '分数和小数的互化'])
+    assert.deepEqual(inBook, ['分数的意义', '真分数和假分数', '分数的基本性质*', '约分', '通分', '约分和通分的练习', '分数和小数的互化'])
 
     const saved = process.env.KEBIAO_LLM_API_KEY
     process.env.KEBIAO_LLM_API_KEY = 'test-secret'
@@ -710,10 +710,10 @@ test('课标解读: the 要点 read for the teacher, with what comes before and 
     t.mock.method(globalThis, 'fetch', readingModel(calls))
     const on = (await json(await app.request('/api/v1/lesson-plans/draft', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': CLASS_IP }, body: JSON.stringify(request) }))).data
     assert.equal(on.reading.points.length, 1)
-    assert.deepEqual(on.reading.points[0].verbs.map((item: any) => item.word), ['比较'])
+    assert.deepEqual(on.reading.points[0].verbs.map((item: any) => item.word), ['理解'])
     assert.deepEqual(on.reading.literacy.map((item: any) => item.name), ['运算能力'])
     assert.match(calls[0], /前后联系/)
-    assert.match(calls[0], /MA-S2-NA-01\.3/)
+    assert.match(calls[0], /MA-S2-NA-01\.2/)
 
     // 当堂练习: codes and objectives outside the plan are cleared, and an item without a question is dropped
     const practice = (await json(await app.request('/api/v1/lesson-plans/draft', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': CLASS_IP }, body: JSON.stringify({ ...request, step: 'practice', frame: frame() }) }))).data
@@ -851,10 +851,10 @@ test('课堂学习目标: each objective keeps the lesson\'s own 要点 and a qu
     t.mock.method(globalThis, 'fetch', async (_input: unknown, init?: RequestInit) => {
         calls.push(String(JSON.parse(String(init?.body)).messages[1].content))
         const content = { lessons: [{ id: 'L1', take: '分数的基本性质本身', later: '约分、通分留给后面的课', objectives: [
-            { text: '学生能借助折纸说明 1/2 与 2/4 为什么相等', basis: [LIMITED], from: '用直观的方式表示分数', show: '画图说清相等的理由' },
-            { text: '学生能把分数化成分母是 12 的分数', basis: ['MA-S1-ZZ-99.1'], from: '比较两个分数的大小', show: '改写正确' },
-            { text: '学生能理解分数的基本性质', basis: [LIMITED], from: '比较两个分数的大小', show: '说出性质' },
-            { text: '学生能用通分比较大小', basis: [LIMITED], from: '比较两个分数的大小', show: '比较正确' },
+            { text: '学生能借助折纸说明 1/2 与 2/4 为什么相等', basis: [LIMITED], from: '理解小数和分数的意义', show: '画图说清相等的理由' },
+            { text: '学生能把分数化成分母是 12 的分数', basis: ['MA-S1-ZZ-99.1'], from: '会进行小数、分数的转化', show: '改写正确' },
+            { text: '学生能理解分数的基本性质', basis: [LIMITED], from: '会进行小数、分数的转化', show: '说出性质' },
+            { text: '学生能用通分比较大小', basis: [LIMITED], from: '会进行小数、分数的转化', show: '比较正确' },
             { text: '学生能说出分数的基本性质', basis: [LIMITED], from: '这句话课标里没有', show: '说出' }
         ] }] }
         return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }], usage: { prompt_tokens: 500, completion_tokens: 300, total_tokens: 800 } }), { status: 200, headers: { 'content-type': 'application/json' } })
@@ -883,23 +883,23 @@ test('目标体检: objectives are split, traced to the lesson\'s 要点 with th
     t.mock.method(globalThis, 'fetch', async (_input: unknown, init?: RequestInit) => {
         calls.push(String(JSON.parse(String(init?.body)).messages[1].content))
         const content = { objectives: [
-            { n: 1, basis: [LIMITED], from: '比较两个分数的大小', level: 'match', level_note: '要点与目标都是「比较」', missing: ['条件'], rewrite: '学生能借助分数墙比较两个分数的大小，并说出理由。' },
+            { n: 1, basis: [LIMITED], from: '理解小数和分数的意义', level: 'match', level_note: '要点与目标都是「比较」', missing: ['条件'], rewrite: '学生能借助分数墙比较两个分数的大小，并说出理由。' },
             { n: 2, basis: ['MA-S1-ZZ-99.1'], from: '课标里没有这句', level: 'above', level_note: 'x', missing: [], rewrite: '理解分数的意义' },
-            { n: 3, basis: [LIMITED], from: '会进行小数和分数的转化', level: 'above', level_note: '要点不包括循环小数', missing: ['程度'], rewrite: '' }
+            { n: 3, basis: [LIMITED], from: '会进行小数、分数的转化', level: 'above', level_note: '要点不包括循环小数', missing: ['程度'], rewrite: '' }
         ], notes: ['缺少能力类目标'] }
         return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(content) } }], usage: { prompt_tokens: 500, completion_tokens: 300, total_tokens: 800 } }), { status: 200, headers: { 'content-type': 'application/json' } })
     })
     const response = await app.request('/api/v1/lesson-plans/check-objectives', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
         lesson: { title: '分数的基本性质', subject_slug: 'math', grade: 5, textbook_title: '数学5年级下册' },
-        indicator_codes: [LIMITED, 'MA-S3-NA-01.5'],
-        taught_codes: [LIMITED, 'MA-S3-NA-01.5'],
+        indicator_codes: [LIMITED, 'MA-S3-NA-01.4'],
+        taught_codes: [LIMITED, 'MA-S3-NA-01.4'],
         objectives_text: '教学目标：\n1. 比较两个分数的大小\n（2）使学生体会分数的基本性质\n③ 学生能把循环小数化成分数'
     }) })
     assert.equal(response.status, 200)
     assert.equal(response.headers.get('x-ratelimit-policy'), 'ai-per-minute')
     const data = (await json(response)).data
     assert.deepEqual(data.objectives.map((item: any) => item.text), ['比较两个分数的大小', '使学生体会分数的基本性质', '学生能把循环小数化成分数'])
-    assert.equal(data.objectives[0].from, '比较两个分数的大小')
+    assert.equal(data.objectives[0].from, '理解小数和分数的意义')
     assert.match(data.objectives[0].rewrite, /^学生能/)
     // a foreign code is dropped, so no basis, no level, no quote and no rewrite that doesn't start with 学生
     assert.deepEqual(data.objectives[1].basis, [])
@@ -907,7 +907,7 @@ test('目标体检: objectives are split, traced to the lesson\'s 要点 with th
     assert.equal(data.objectives[1].rewrite, '')
     assert.deepEqual(data.objectives[1].flags.map((flag: any) => flag.kind), ['no_basis', 'teacher_subject', 'vague_verb'])
     assert.ok(data.objectives[2].flags.some((flag: any) => flag.kind === 'beyond_limit'))
-    assert.deepEqual(data.uncovered.map((point: any) => point.code), ['MA-S3-NA-01.5'])
+    assert.deepEqual(data.uncovered.map((point: any) => point.code), ['MA-S3-NA-01.4'])
     assert.match(calls[0], /1\. 比较两个分数的大小\n2\. 使学生体会分数的基本性质/)
     assert.match(calls[0], /〔这节课主要教〕/)
 

@@ -2,12 +2,12 @@
  "totals": {
   "subjects": 14,
   "standards": 655,
-  "indicators": 2579,
+  "indicators": 2587,
   "legacy_codes": 2025
  },
  "checks": {
-  "verified": 2137,
-  "ocr_doubt": 147,
+  "verified": 2148,
+  "ocr_doubt": 144,
   "revised": 39,
   "table": 256
  },
@@ -17,6 +17,6 @@
  },
  "files": {
   "standards": 655,
-  "indicators": 2579
+  "indicators": 2587
  }
 }

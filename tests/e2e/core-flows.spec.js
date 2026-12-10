@@ -59,7 +59,7 @@ test('home keeps the subject entries reachable; 可迁移技能 sits in the 课�
     await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.5))
     const math = story.getByRole('link', { name: /数学/ })
     await expect(math).toBeVisible()
-    await expect(math).toContainText('230')
+    await expect(math).toContainText('238')
     await math.click()
     await expect(page).toHaveURL(/\/subjects\/math$/)
     await expect(page.getByRole('heading', { level: 1, name: '数学' })).toBeVisible()

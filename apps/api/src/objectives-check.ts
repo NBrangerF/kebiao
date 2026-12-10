@@ -6,7 +6,8 @@ import { runRetriedLlm, type LlmStatus, type LlmUsage, type StructuredLlmAdapter
 import { VERB_SCALES } from './lesson-objectives.js'
 import { limitsOf, VAGUE } from './lesson-plan.js'
 
-export type CheckPoint = { code: string, text: string, header: string }
+// limits: the standard's 学业要求 and 教学提示, where a 「不包括……」 can sit outside the 要点 (数学 1–6 年级)
+export type CheckPoint = { code: string, text: string, header: string, limits?: string[] }
 export type ObjectiveCheckInput = {
     line: string, subject_slug: string, points: CheckPoint[],
     // the 要点 the lesson is meant to teach; a missed one is reported
@@ -95,7 +96,10 @@ export function ruleFlags(text: string, basisTexts: string[], unitLessons: Objec
     if (vague && !/能|会|说出|写出|解释|比较|设计|完成|运用|判断|计算|画出|列举|指出|朗读|背诵|概括/u.test(text.replace(VAGUE, ''))) flags.push({ kind: 'vague_verb', message: `「${vague[1]}」看不见、测不了；换成学生做得出的行为，如说出、写出、比较、解释。` })
     const ahead = laterTitles(unitLessons).find(title => text.includes(title))
     if (ahead) flags.push({ kind: 'later_lesson', message: `写到了「${ahead}」，本单元后面有「${ahead}」一课专门教它；本课可以只做铺垫。` })
+    const seen = new Set<string>()
     for (const limit of limitsOf(basisTexts)) {
+        if (seen.has(limit.key)) continue
+        seen.add(limit.key)
         if (text.includes(limit.key)) flags.push({ kind: 'beyond_limit', message: `课标写明「${limit.phrase}」，这条目标写到了「${limit.key}」。` })
     }
     if (text.length > 90) flags.push({ kind: 'too_long', message: '一条目标塞了好几件事，拆成两条更好检测。' })
@@ -123,7 +127,7 @@ function adapter(objectives: string[], input: ObjectiveCheckInput): StructuredLl
                 const level = LEVELS.has(answer.level as Level) && basis.length ? answer.level as Level : null
                 let rewrite = String(answer.rewrite || '').trim().slice(0, 120)
                 if (rewrite && (!rewrite.startsWith('学生') || VAGUE.test(rewrite.slice(0, 8)) || squash(rewrite) === squash(text))) rewrite = ''
-                const flags = ruleFlags(text, basis.map(code => points.get(code)!.text), input.unitLessons)
+                const flags = ruleFlags(text, [...new Set(basis.flatMap(code => [points.get(code)!.text, ...(points.get(code)!.limits || [])]))], input.unitLessons)
                 const missing = [...new Set((Array.isArray(answer.missing) ? answer.missing : []).map(String).filter(part => PARTS.includes(part)))]
                 // a good objective is left as the teacher wrote it: no rewrite when it matches and lacks nothing
                 if (level === 'match' && !missing.length && !flags.length) rewrite = ''

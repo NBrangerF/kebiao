@@ -13,7 +13,7 @@ import styles from './OpenDataPage.module.css'
 // from and how it was checked, and which version it is. kebiao's own part is CC BY-NC 4.0, no commercial use (DATA_LICENSE.md).
 const LICENSE_URL = 'https://github.com/NBrangerF/curriculum-standards-breakdown/blob/main/DATA_LICENSE.md'
 const ATTRIBUTION = '课标结构化数据：kebiao 课标（https://www.kebiao.org），CC BY-NC 4.0'
-const CITE_EXAMPLE = 'MA-S3-NA-01.3 能用直观的方式表示分数和小数，能比较两个分数的大小和两个小数的大小；会进行小数和分数的转化（不包括将循环小数转化成分数）。\n——教育部《义务教育课程标准（2022年版2025年修订）》数学，第 27、28 页；kebiao 课标 https://www.kebiao.org/standards/MA-S3-NA-01#MA-S3-NA-01.3'
+const CITE_EXAMPLE = 'MA-S3-NA-01.3 结合具体情境理解整数除法与分数的关系。\n——教育部《义务教育课程标准（2022年版2025年修订）》数学，第 27 页；kebiao 课标 https://www.kebiao.org/standards/MA-S3-NA-01#MA-S3-NA-01.3'
 const CURL = `curl -s -X POST https://www.kebiao.org/api/v1/standards/search \\
   -H 'content-type: application/json' \\
   -d '{"subjects":["math"],"stages":["S3"],"keyword":"分数","limit":5}'`

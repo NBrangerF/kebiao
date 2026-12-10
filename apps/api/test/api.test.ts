@@ -431,7 +431,7 @@ test('GET /api/v1/meta returns data summary', async () => {
     assert.ok(response.headers.get('x-ratelimit-limit'))
     const body = await json(response)
     assert.equal(body.data.standard_count, 655)
-    assert.equal(body.data.indicator_count, 2579)
+    assert.equal(body.data.indicator_count, 2587)
     assert.equal(body.data.source_version, '义务教育课程标准（2022年版2025年修订）')
     assert.deepEqual(body.data.filters.stages, ['S1', 'S2', 'S3', 'S4'])
     assert.ok(body.data.filters.domains.math.includes('数与代数'))
@@ -2257,7 +2257,7 @@ test('目标体检 keeps the 要点 it compares against within the grade asked f
     const ctx = { repository: new FileCurriculumRepository(publicDataRoot), textbookRepository: new FileTextbookRepository(publicDataRoot), v2: createV2Store(resolveDataRoot()), checks: createCheckStore(resolveDataRoot()) }
     // 「通分」 is a later lesson in grade 5 and, as a word, a 初中 分式 要点; the 初中 one must not be offered
     const { points, taught } = await objectiveCheckPoints({ objectives: ['使学生掌握分数的基本性质，并能熟练通分'], slug: 'math', grade: 5, topic: '分数的基本性质', codes: [] }, ctx)
-    assert.ok(taught.includes('MA-S3-NA-01.3'))
-    assert.ok(points.some(point => point.code === 'MA-S3-NA-01.3'))
+    assert.ok(taught.includes('MA-S3-NA-01.2'))
+    assert.ok(points.some(point => point.code === 'MA-S3-NA-01.2'))
     assert.ok(points.every(point => !point.code.startsWith('MA-S4-')), points.map(point => point.code).join(','))
 })

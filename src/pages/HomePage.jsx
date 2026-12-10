@@ -10,7 +10,7 @@ import MyBookCard from '../features/mybook/MyBookCard.jsx'
 import styles from './HomePage.module.css'
 
 // The star the hero shows before the star map has loaded.
-const FEATURE = { code: 'MA-S2-NA-02.1', title: '在简单的实际情境中，运用四则混合运算解决问题' }
+const FEATURE = { code: 'MA-S2-NA-01.5', title: '会运用数描述生活情境中事物的特征' }
 // Below the first screen, one step of the star map: the 14 subjects, which are also the way in by subject.
 // 并排看 lives on 学科总览 (/standards#compare).
 const CAPTIONS = [
@@ -88,7 +88,7 @@ function HomePage() {
     const holdRef = useRef(false)
     const [nowIdx, setNowIdx] = useState(-1)
     const [query, setQuery] = useState('')
-    const count = useCountUp(K ? K.N : 2579, 2200)
+    const count = useCountUp(K ? K.N : 2587, 2200)
     const navigate = useNavigate()
     const myBook = useMyBook()
     const [changing, setChanging] = useState(false)

@@ -3,24 +3,24 @@
   "code": "MA-D1-AL-001",
   "kind": "indicator",
   "to": "MA-S1-NA-01",
-  "anchor": "MA-S1-NA-01.1",
-  "match": 0.95,
+  "anchor": "MA-S1-NA-01.6",
+  "match": 0.68,
   "verdict": "keep"
  },
  {
   "code": "MA-D1-AL-002",
   "kind": "indicator",
   "to": "MA-S1-NA-01",
-  "anchor": "MA-S1-NA-01.2",
-  "match": 0.9,
+  "anchor": "MA-S1-NA-01.4",
+  "match": 0.54,
   "verdict": "keep"
  },
  {
   "code": "MA-D1-AL-003",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S1-NA-02",
-  "anchor": null,
-  "match": 0.63,
+  "anchor": "MA-S1-NA-02.1",
+  "match": 0.7,
   "verdict": "keep"
  },
  {
@@ -28,23 +28,23 @@
   "kind": "indicator",
   "to": "MA-S1-GG-01",
   "anchor": "MA-S1-GG-01.1",
-  "match": 0.9,
+  "match": 0.36,
   "verdict": "keep"
  },
  {
   "code": "MA-D1-GE-002",
   "kind": "indicator",
   "to": "MA-S1-GG-01",
-  "anchor": "MA-S1-GG-01.3",
-  "match": 0.78,
+  "anchor": "MA-S1-GG-01.1",
+  "match": 0.64,
   "verdict": "keep"
  },
  {
   "code": "MA-D1-GE-003",
   "kind": "indicator",
   "to": "MA-S1-GG-01",
-  "anchor": "MA-S1-GG-01.4",
-  "match": 0.8,
+  "anchor": "MA-S1-GG-01.2",
+  "match": 0.68,
   "verdict": "keep"
  },
  {
@@ -52,47 +52,47 @@
   "kind": "indicator",
   "to": "MA-S1-SP-01",
   "anchor": "MA-S1-SP-01.1",
-  "match": 0.75,
+  "match": 0.68,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-AL-001",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S2-NA-01",
-  "anchor": null,
-  "match": 0.1,
+  "anchor": "MA-S2-NA-01.1",
+  "match": 0.6,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-AL-002",
   "kind": "indicator",
   "to": "MA-S2-NA-01",
-  "anchor": "MA-S2-NA-01.3",
-  "match": 1,
+  "anchor": "MA-S2-NA-01.2",
+  "match": 0.7,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-AL-003",
   "kind": "indicator",
   "to": "MA-S2-NA-01",
-  "anchor": "MA-S2-NA-01.4",
-  "match": 1,
+  "anchor": "MA-S2-NA-01.3",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-AL-004",
   "kind": "indicator",
   "to": "MA-S2-NA-01",
-  "anchor": "MA-S2-NA-01.5",
-  "match": 1,
+  "anchor": "MA-S2-NA-01.4",
+  "match": 0.79,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-AL-005",
   "kind": "indicator",
   "to": "MA-S2-NA-02",
-  "anchor": "MA-S2-NA-02.1",
-  "match": 1,
+  "anchor": "MA-S2-NA-02.2",
+  "match": 0.79,
   "verdict": "keep"
  },
  {
@@ -100,15 +100,15 @@
   "kind": "indicator",
   "to": "MA-S2-NA-02",
   "anchor": "MA-S2-NA-02.2",
-  "match": 1,
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-AL-007",
   "kind": "indicator",
   "to": "MA-S2-NA-02",
-  "anchor": "MA-S2-NA-02.3",
-  "match": 1,
+  "anchor": "MA-S2-NA-02.4",
+  "match": 0.6,
   "verdict": "keep"
  },
  {
@@ -116,7 +116,7 @@
   "kind": "indicator",
   "to": "MA-S2-GG-01",
   "anchor": "MA-S2-GG-01.1",
-  "match": 1,
+  "match": 0.9,
   "verdict": "keep"
  },
  {
@@ -124,47 +124,47 @@
   "kind": "indicator",
   "to": "MA-S2-GG-01",
   "anchor": "MA-S2-GG-01.2",
-  "match": 1,
+  "match": 0.75,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-GE-003",
   "kind": "indicator",
   "to": "MA-S2-GG-01",
-  "anchor": "MA-S2-GG-01.3",
-  "match": 1,
+  "anchor": "MA-S2-GG-01.4",
+  "match": 0.48,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-GE-004",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S2-GG-01",
-  "anchor": null,
-  "match": 0.36,
+  "anchor": "MA-S2-GG-01.7",
+  "match": 0.45,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-GE-005",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S2-GG-01",
-  "anchor": null,
-  "match": 0.04,
+  "anchor": "MA-S2-GG-01.3",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-GE-006",
   "kind": "indicator",
   "to": "MA-S2-GG-01",
-  "anchor": "MA-S2-GG-01.7",
-  "match": 1,
+  "anchor": "MA-S2-GG-01.5",
+  "match": 0.62,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-GE-007",
-  "kind": "indicator",
+  "kind": "standard",
   "to": "MA-S2-GG-01",
-  "anchor": "MA-S2-GG-01.8",
-  "match": 1,
+  "anchor": null,
+  "match": 0.11,
   "verdict": "keep"
  },
  {
@@ -172,55 +172,55 @@
   "kind": "indicator",
   "to": "MA-S2-GG-02",
   "anchor": "MA-S2-GG-02.1",
-  "match": 1,
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-ST-001",
-  "kind": "indicator",
+  "kind": "standard",
   "to": "MA-S2-SP-01",
-  "anchor": "MA-S2-SP-01.1",
-  "match": 1,
+  "anchor": null,
+  "match": 0.42,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-ST-002",
   "kind": "indicator",
   "to": "MA-S2-SP-01",
-  "anchor": "MA-S2-SP-01.2",
-  "match": 1,
+  "anchor": "MA-S2-SP-01.3",
+  "match": 0.6,
   "verdict": "keep"
  },
  {
   "code": "MA-D2-ST-003",
   "kind": "indicator",
   "to": "MA-S2-SP-01",
-  "anchor": "MA-S2-SP-01.3",
-  "match": 1,
+  "anchor": "MA-S2-SP-01.6",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-AL-001",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S3-NA-01",
-  "anchor": null,
-  "match": 0.11,
+  "anchor": "MA-S3-NA-01.1",
+  "match": 0.72,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-AL-002",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S3-NA-01",
-  "anchor": null,
-  "match": 0.57,
+  "anchor": "MA-S3-NA-01.2",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-AL-003",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S3-NA-01",
-  "anchor": null,
-  "match": 0.36,
+  "anchor": "MA-S3-NA-01.4",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
@@ -228,7 +228,7 @@
   "kind": "indicator",
   "to": "MA-S3-NA-02",
   "anchor": "MA-S3-NA-02.1",
-  "match": 1,
+  "match": 0.5,
   "verdict": "keep"
  },
  {
@@ -236,7 +236,7 @@
   "kind": "indicator",
   "to": "MA-S3-NA-02",
   "anchor": "MA-S3-NA-02.2",
-  "match": 0.9,
+  "match": 0.91,
   "verdict": "keep"
  },
  {
@@ -244,7 +244,7 @@
   "kind": "indicator",
   "to": "MA-S3-NA-02",
   "anchor": "MA-S3-NA-02.3",
-  "match": 0.95,
+  "match": 0.9,
   "verdict": "keep"
  },
  {
@@ -252,7 +252,7 @@
   "kind": "indicator",
   "to": "MA-S3-NA-02",
   "anchor": "MA-S3-NA-02.4",
-  "match": 0.68,
+  "match": 0.97,
   "verdict": "keep"
  },
  {
@@ -260,7 +260,7 @@
   "kind": "indicator",
   "to": "MA-S3-NA-02",
   "anchor": "MA-S3-NA-02.6",
-  "match": 0.9,
+  "match": 1,
   "verdict": "keep"
  },
  {
@@ -268,31 +268,31 @@
   "kind": "indicator",
   "to": "MA-S3-GG-01",
   "anchor": "MA-S3-GG-01.1",
-  "match": 0.98,
+  "match": 0.75,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-GE-002",
   "kind": "indicator",
   "to": "MA-S3-GG-01",
-  "anchor": "MA-S3-GG-01.2",
-  "match": 1,
+  "anchor": "MA-S3-GG-01.3",
+  "match": 0.6,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-GE-003",
   "kind": "indicator",
   "to": "MA-S3-GG-01",
-  "anchor": "MA-S3-GG-01.4",
-  "match": 1,
+  "anchor": "MA-S3-GG-01.5",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-GE-004",
   "kind": "indicator",
   "to": "MA-S3-GG-01",
-  "anchor": "MA-S3-GG-01.5",
-  "match": 0.94,
+  "anchor": "MA-S3-GG-01.4",
+  "match": 0.5,
   "verdict": "keep"
  },
  {
@@ -307,8 +307,8 @@
   "code": "MA-D3-GE-006",
   "kind": "indicator",
   "to": "MA-S3-GG-01",
-  "anchor": "MA-S3-GG-01.6",
-  "match": 0.72,
+  "anchor": "MA-S3-GG-01.7",
+  "match": 1,
   "verdict": "keep"
  },
  {
@@ -316,15 +316,15 @@
   "kind": "indicator",
   "to": "MA-S3-GG-02",
   "anchor": "MA-S3-GG-02.1",
-  "match": 1,
+  "match": 0.9,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-GE-008",
   "kind": "indicator",
   "to": "MA-S3-GG-02",
-  "anchor": "MA-S3-GG-02.2",
-  "match": 1,
+  "anchor": "MA-S3-GG-02.5",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
@@ -332,31 +332,31 @@
   "kind": "indicator",
   "to": "MA-S3-GG-02",
   "anchor": "MA-S3-GG-02.3",
-  "match": 0.9,
+  "match": 1,
   "verdict": "edit"
  },
  {
   "code": "MA-D3-GE-010",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S3-GG-02",
-  "anchor": null,
-  "match": 0.32,
+  "anchor": "MA-S3-GG-02.4",
+  "match": 1,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-GE-011",
   "kind": "indicator",
   "to": "MA-S3-GG-02",
-  "anchor": "MA-S3-GG-02.2",
-  "match": 0.9,
+  "anchor": "MA-S3-GG-02.5",
+  "match": 1,
   "verdict": "keep"
  },
  {
   "code": "MA-D3-ST-001",
   "kind": "indicator",
   "to": "MA-S3-SP-01",
-  "anchor": "MA-S3-SP-01.1",
-  "match": 1,
+  "anchor": "MA-S3-SP-01.2",
+  "match": 0.9,
   "verdict": "keep"
  },
  {
@@ -369,10 +369,10 @@
  },
  {
   "code": "MA-D3-ST-003",
-  "kind": "standard",
+  "kind": "indicator",
   "to": "MA-S3-SP-02",
-  "anchor": null,
-  "match": 1,
+  "anchor": "MA-S3-SP-02.2",
+  "match": 0.61,
   "verdict": "keep"
  },
  {
@@ -1273,16 +1273,16 @@
   "code": "MA-D1-PR-001",
   "kind": "indicator",
   "to": "MA-S1-IP-01",
-  "anchor": "MA-S1-IP-01.2",
-  "match": 0.45,
+  "anchor": "MA-S1-IP-01.6",
+  "match": 0.55,
   "verdict": "split"
  },
  {
   "code": "MA-D2-PR-001",
   "kind": "indicator",
   "to": "MA-S2-IP-01",
-  "anchor": "MA-S2-IP-01.2",
-  "match": 0.54,
+  "anchor": "MA-S2-IP-01.1",
+  "match": 0.45,
   "verdict": "split"
  },
  {
@@ -1290,7 +1290,7 @@
   "kind": "indicator",
   "to": "MA-S3-IP-01",
   "anchor": "MA-S3-IP-01.5",
-  "match": 0.9,
+  "match": 0.6,
   "verdict": "split"
  }
 ]

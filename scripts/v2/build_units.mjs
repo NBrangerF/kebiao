@@ -49,9 +49,6 @@ const check = ids => {
     return { status: 'ocr_doubt', changes: hits.flatMap(h => h.changes) }
 }
 
-const RANK = { verified: 0, ocr_doubt: 1, revised: 2 }
-const worse = (a, b) => (RANK[b.status] > RANK[a.status] ? b : a)
-
 function buildLabor() {
 const cfg = CONFIG.labor
 const catalog = loadCatalog('2025r', slug)
@@ -117,22 +114,28 @@ return { standards }
 }
 
 
-// 数学. Primary: one standard per 学段 × 主题, its 要点 are the 学业要求 paragraphs; 综合与实践 keeps the general
-// paragraph as the statement and each 主题活动 as a 要点. Junior: one standard per 内容要求 sub-topic (有理数, 一次函数 …),
-// found by the first item of each sub-topic (docs/data/v2/units/math.tsv); its 要点 are the 内容要求 items, with grades
-// from the textbook (docs/data/v2/grades/math.tsv). Statements without an official summary sentence are kebiao
-// summaries (docs/data/v2/summaries/math.tsv).
+// 数学. Primary: one standard per 学段 × 主题; its 要点 are the numbered 内容要求 items and its 学业要求 paragraphs sit
+// under it (2026-12; before, 1–6 年级 took their 要点 from 学业要求). 综合与实践: the opening paragraph of its 内容要求 is
+// the statement and each 主题活动 / 项目学习 is a 要点, labelled with its name. Junior: one standard per 内容要求 sub-topic
+// (有理数, 一次函数 …), found by the first item of each sub-topic (docs/data/v2/units/math.tsv); its 要点 are the 内容要求
+// items, with grades from the textbook (docs/data/v2/grades/math.tsv). Statements without an official summary sentence
+// are kebiao summaries (docs/data/v2/summaries/math.tsv).
 const MATH_AREAS = { 数与代数: 'NA', 图形与几何: 'GG', 统计与概率: 'SP', 综合与实践: 'IP' }
 function buildMath() {
     const problems = []
+    const skipped = []
     const summaries = new Map(readTsv('docs/data/v2/summaries/math.tsv').map(([stage, unit, text]) => [`${stage}|${unit}`, text]))
     const anchors = readTsv('docs/data/v2/units/math.tsv').map(([theme, unit, anchor]) => ({ theme, unit, anchor: strip(anchor) }))
     const gradeRules = readTsv('docs/data/v2/grades/math.tsv').map(([unit, pattern, grade, basis]) => ({ unit, any: pattern === '*', re: pattern === '*' ? null : new RegExp(pattern, 'u'), grade: +grade, basis }))
     const used = new Set()
     // Footnotes printed at the page bottom end up glued to a body line: "……确定一次［1］标有*的内容为选学内容……".
+    // One set on lines of its own ("［1］亩，市制面积单位。" + "1亩≈666.67 米²。", p42) is left out whole.
     const byId = new Map()
-    const lines = loadCatalog('2025r', 'math')
+    const catalog = loadCatalog('2025r', 'math')
+    const footnoteParas = new Set(catalog.filter(e => /^［\d］/u.test(e.text) && catalog.find(x => x.para === e.para) === e).map(e => e.para))
+    const lines = catalog
         .filter(e => e.part === '课程内容' && e.stage && ['内容要求', '学业要求'].includes(e.section))
+        .filter(e => { if (!footnoteParas.has(e.para)) return true; skipped.push({ id: e.id, why: 'footnote' }); return false })
         .map(e => ({ ...e, text: e.text.replace(/［\d］[^［]*$/u, '').trim() }))
         .filter(e => e.text)
         // Sub-topic headings such as "（2）一次函数" (OCR: "（5圆") carry no text of their own.
@@ -151,54 +154,43 @@ function buildMath() {
     }
     const units = []
     // Primary.
-    const primary = paragraphs(lines.filter(e => e.stage !== '7-9' && e.section === '学业要求'), paraKey)
     const byUnit = new Map()
-    for (const p of primary) {
-        const area = p.topic[0]
-        const unit = p.topic[1] || area
-        const key = `${p.stage}|${unit}`
-        if (!byUnit.has(key)) byUnit.set(key, { stage: p.stage, area, unit, paras: [] })
-        byUnit.get(key).paras.push(p)
+    const unitOf = e => {
+        const area = e.topic[0]
+        const unit = e.topic[1] || area
+        const key = `${e.stage}|${unit}`
+        if (!byUnit.has(key)) byUnit.set(key, { stage: e.stage, area, unit, items: [], reqs: [] })
+        return byUnit.get(key)
     }
+    const primary = lines.filter(e => e.stage !== '7-9')
+    for (const p of paragraphs(primary.filter(e => e.section === '内容要求'), paraKey)) unitOf(p).items.push(p)
+    for (const p of paragraphs(primary.filter(e => e.section === '学业要求'), paraKey)) unitOf(p).reqs.push(p)
+    // An item number the scan read as text ("（I）根据……", "6）能根据……") is not part of the item.
+    const unnumbered = p => ({ ...p, text: p.text.replace(/^（?[0-9Il]{1,2}\s*）\s*/u, '') })
     for (const u of byUnit.values()) {
-        if (u.area === '综合与实践') {
-            const [general, ...themes] = u.paras
-            const statement = make(general)
-            // Each 主题活动 starts with its name ("年、月、日的秘密。"); a paragraph without a name continues the one before.
-            const indicators = []
-            for (const p of themes) {
-                const ind = make(p)
-                const m = ind.text.match(/^([^，。；：]{2,12})。(.+)$/u)
-                const prev = indicators[indicators.length - 1]
-                if (m) indicators.push({ ...ind, label: m[1], text: m[2] })
-                else if (prev) Object.assign(prev, { text: prev.text + ind.text, pages: [...new Set([...prev.pages, ...ind.pages])], source_ids: [...prev.source_ids, ...ind.source_ids], check: worse(prev.check, ind.check) })
-                else indicators.push(ind)
-            }
-            units.push({ ...u, statement: { ...statement, source: 'official', section: '学业要求' }, indicators })
-        } else {
-            // One 要点 per sentence of a 学业要求 paragraph; a closing clause on 素养 ("形成运算能力。") stays with the
-            // sentence before it.
-            const indicators = []
-            for (const p of u.paras) {
-                let group = null
-                const groups = []
-                for (const id of p.ids) {
-                    const e = byId.get(id)
-                    if (!group) { group = { text: '', ids: [], pages: [] }; groups.push(group) }
-                    group.text += e.text
-                    group.ids.push(id)
-                    if (!group.pages.includes(e.page)) group.pages.push(e.page)
-                    if (/。$/u.test(e.text)) group = null
-                }
-                for (const g of groups) {
-                    const prev = indicators[indicators.length - 1]
-                    if (prev && prev.para === p.para && /^(形成|发展|进一步发展|逐步|初步形成|提高)/u.test(g.text)) {
-                        Object.assign(prev, { text: prev.text + g.text, ids: [...prev.ids, ...g.ids], pages: [...new Set([...prev.pages, ...g.pages])] })
-                    } else indicators.push({ ...g, para: p.para })
-                }
-            }
-            units.push({ ...u, indicators: indicators.map(g => make(g)) })
+        const requirements = u.reqs.map(p => make(p, { section: '学业要求' }))
+        if (u.area !== '综合与实践') { units.push({ ...u, indicators: u.items.map(p => make(unnumbered(p))), requirements }); continue }
+        // 综合与实践: the lines before the first 「主题活动1：」 open the 内容要求 and state the standard; each 主题活动 /
+        // 项目学习 runs to the next one. Its name is glued to its first sentence ("主题活动1：数学游戏分享在具体情境中……"),
+        // so it is cut off by the name its 学业要求 paragraph opens with ("数学游戏分享。").
+        const parts = []
+        for (const e of primary.filter(x => x.section === '内容要求' && `${x.stage}|${x.topic[1] || x.topic[0]}` === `${u.stage}|${u.unit}`)) {
+            const head = e.text.match(/^(?:主题活动|项目学习)\s*\d+\s*[：:]/u)
+            if (head || !parts.length) parts.push({ head: Boolean(head), text: '', ids: [], pages: [] })
+            const part = parts[parts.length - 1]
+            part.text += head ? e.text.slice(head[0].length) : e.text
+            part.ids.push(e.id)
+            if (!part.pages.includes(e.page)) part.pages.push(e.page)
         }
+        const [intro, ...activities] = parts
+        const names = u.reqs.map(p => p.text.match(/^([^，。；：]{2,12})。/u)?.[1]).filter(Boolean)
+        if (intro.head || names.length !== activities.length) problems.push(`综合与实践 ${u.stage}: ${activities.length} activities, ${names.length} names in 学业要求`)
+        const indicators = activities.map((a, i) => {
+            const name = names[i] || ''
+            if (!tidy(a.text).startsWith(name)) problems.push(`综合与实践 ${u.stage}: activity ${i + 1} does not start with 「${name}」`)
+            return make({ ...a, text: tidy(a.text).slice(name.length) }, { label: name })
+        })
+        units.push({ ...u, statement: { ...make(intro), source: 'official', section: '内容要求' }, indicators, requirements })
     }
     // Junior.
     const junior = paragraphs(lines.filter(e => e.stage === '7-9' && e.section === '内容要求'), paraKey)
@@ -269,13 +261,13 @@ function buildMath() {
             title: `${u.unit}（${u.stage.replace('-', '–')} 年级）`,
             statement: st.text, statement_source: st.source, statement_section: st.section || null,
             statement_pages: st.pages || [], statement_source_ids: st.source_ids || [], statement_check: st.check || null,
-            indicators: u.indicators.map((ind, i) => ({ code: `${code}.${i + 1}`, section: u.stage === '7-9' ? '内容要求' : '学业要求', ...ind })),
+            indicators: u.indicators.map((ind, i) => ({ code: `${code}.${i + 1}`, section: '内容要求', ...ind })),
             ...(u.requirements?.length ? { requirements: u.requirements } : {}),
             guidance: []
         }
     })
     if (problems.length) console.log('problems:\n  ' + problems.join('\n  '))
-    return { standards, theme_requirements: themeRequirements }
+    return { standards, theme_requirements: themeRequirements, skipped_source_ids: skipped }
 }
 
 

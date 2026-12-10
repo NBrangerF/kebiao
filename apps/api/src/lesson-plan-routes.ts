@@ -744,7 +744,7 @@ export function registerLessonPlanRoutes(app: Hono<ApiBindings>, deps: Deps) {
         for (const code of [...new Set(body.indicator_codes)]) {
             const standard = await planStandard(code.replace(/\.\d+$/u, ''))
             for (const item of standard?.indicators || []) {
-                if ((item.code === code || !/\.\d+$/u.test(code)) && !points.some(point => point.code === item.code)) points.push({ code: item.code, text: item.text, header: `${standard!.title} · ${standard!.stage_label}` })
+                if ((item.code === code || !/\.\d+$/u.test(code)) && !points.some(point => point.code === item.code)) points.push({ code: item.code, text: item.text, header: `${standard!.title} · ${standard!.stage_label}`, limits: [...standard!.requirements, ...standard!.guidance] })
             }
         }
         if (!points.length) return deps.apiError(c, 422, 'validation_error', '找不到这些课标要点。')

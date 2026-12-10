@@ -16,12 +16,12 @@
       "slug": "math",
       "subject": "数学",
       "color": "#3FA2E0",
-      "points": 536,
+      "points": 544,
       "senior_points": 306,
       "standards": 127,
       "lanes": 24,
-      "taught": 205,
-      "edges": 727
+      "taught": 210,
+      "edges": 719
     },
     {
       "slug": "english",
@@ -168,8 +168,8 @@
     }
   ],
   "prerequisites": {
-    "judged": 2488,
-    "kept": 2488,
+    "judged": 2480,
+    "kept": 2480,
     "dropped": 0,
     "audit": {
       "checked": 59,

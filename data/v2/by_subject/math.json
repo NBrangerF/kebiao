@@ -3,6 +3,20 @@
  "subject_slug": "math",
  "subject": "数学",
  "source_version": "2022年版2025年修订",
+ "skipped_source_ids": [
+  {
+   "id": "math:2025r:0613",
+   "why": "footnote"
+  },
+  {
+   "id": "math:2025r:0614",
+   "why": "footnote"
+  },
+  {
+   "id": "math:2025r:1120",
+   "why": "footnote"
+  }
+ ],
  "source_note": "修订版文本取自上海市青浦区凤溪中学网站转载的《义务教育课程标准 日常修订版（2022年版2025年修订）》；以官方出版物为准。",
  "standards": [
   {
@@ -18,7 +32,7 @@
    "level1": "数与代数",
    "level2": "数与运算",
    "title": "数与运算（1–2 年级）",
-   "statement": "认识万以内的数，理解四则运算的含义，能进行简单的加减法和表内乘除法计算，形成初步的数感、符号意识和运算能力。",
+   "statement": "理解万以内数的意义，会比较数的大小，了解四则运算的意义，会整数加减法和简单的整数乘除法，形成初步的符号意识、数感、运算能力和推理意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -27,7 +41,117 @@
    "indicators": [
     {
      "code": "MA-S1-NA-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在实际情境中感悟并理解万以内数的意义，理解数位的含义，知道用算盘可以表示多位数。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "math:2025r:0274"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      1
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-NA-01.2",
+     "section": "内容要求",
+     "text": "了解符号＜，=，＞的含义，会比较万以内数的大小；通过数的大小比较，感悟相等和不等关系。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "math:2025r:0275",
+      "math:2025r:0276"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      2
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-NA-01.3",
+     "section": "内容要求",
+     "text": "在具体情境中，了解四则运算的意义，感悟运算之间的关系。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "math:2025r:0277"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      3
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-NA-01.4",
+     "section": "内容要求",
+     "text": "探索加法和减法的算理与算法，会整数加减法。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "math:2025r:0278"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D1-AL-002"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-NA-01.5",
+     "section": "内容要求",
+     "text": "探索乘法和除法的算理与算法，会简单的整数乘除法。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "math:2025r:0279"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-NA-01.6",
+     "section": "内容要求",
+     "text": "在解决生活情境问题的过程中，体会数和运算的意义，形成初步的符号意识、数感、运算能力和推理意识。",
+     "pages": [
+      21
+     ],
+     "source_ids": [
+      "math:2025r:0280"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D1-AL-001"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "能用数表示物体的个数或事物的顺序，能认、读、写万以内的数；能说出不同数位上的数表示的数值；能用符号表示数的大小关系，形成初步的数感和符号意识。",
      "pages": [
       22
@@ -43,14 +167,9 @@
      "example_refs": [
       6
      ],
-     "legacy_codes": [
-      "MA-D1-AL-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-NA-01.2",
-     "section": "学业要求",
      "text": "能描述四则运算的含义，知道减法是加法的逆运算、乘法是加法的简便运算、除法是乘法的逆运算；能熟练口算20以内数的加减法和表内乘除法，能口算简单的百以内数的加减法；能计算两位数和三位数的加减法。形成初步的运算能力。",
      "pages": [
       22
@@ -64,10 +183,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D1-AL-002"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -86,7 +202,7 @@
    "level1": "数与代数",
    "level2": "数量关系",
    "title": "数量关系（1–2 年级）",
-   "statement": "在熟悉的生活情境中运用数和数的运算表达简单的数量关系、解决简单的问题，形成初步的模型意识和应用意识。",
+   "statement": "在简单的生活情境中运用数和数的运算解决问题，能解释结果的实际意义，探索用数或符号表达简单情境中的变化规律，形成初步的应用意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -95,7 +211,45 @@
    "indicators": [
     {
      "code": "MA-S1-NA-02.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在简单的生活情境中，运用数和数的运算解决问题，能解释结果的实际意义，形成初步的应用意识。",
+     "pages": [
+      22
+     ],
+     "source_ids": [
+      "math:2025r:0281"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D1-AL-003"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-NA-02.2",
+     "section": "内容要求",
+     "text": "探索用数或符号表达简单情境中的变化规律。",
+     "pages": [
+      22
+     ],
+     "source_ids": [
+      "math:2025r:0282"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      4,
+      5
+     ],
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "能在熟悉的生活情境中运用数和数的运算，合理表达简单的数量关系，解决简单的问题。",
      "pages": [
       22
@@ -106,12 +260,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-NA-02.2",
-     "section": "学业要求",
      "text": "能在解决问题的过程中，体会解决问题的道理，解释计算结果的实际意义，感悟数学与现实世界的关联，形成初步的模型意识、几何直观和应用意识。",
      "pages": [
       22
@@ -122,8 +273,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -142,7 +292,7 @@
    "level1": "图形与几何",
    "level2": "图形的认识与测量",
    "title": "图形的认识与测量（1–2 年级）",
-   "statement": "直观描述常见立体图形和平面图形的特征，能用米、厘米描述和测量物体的长度，形成初步的空间观念和量感。",
+   "statement": "辨认简单的立体图形和平面图形，能对图形分类、用简单图形拼图，认识长度单位米、厘米并估测和测量物体的长度，形成初步的空间观念和量感。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -151,42 +301,76 @@
    "indicators": [
     {
      "code": "MA-S1-GG-01.1",
-     "section": "学业要求",
-     "text": "能辨认长方体、正方体、圆柱、球等立体图形，能直观描述这些立体图形的特征；能辨认长方形、正方形、平行四边形、三角形、圆等平面图形，能直观描述这些平面图形的特征。",
+     "section": "内容要求",
+     "text": "通过实物和模型辨认简单的立体图形和平面图形，能对图形分类，会用简单图形拼图。",
      "pages": [
       31
      ],
      "source_ids": [
-      "math:2025r:0429",
-      "math:2025r:0430"
+      "math:2025r:0425"
      ],
      "check": {
       "status": "verified"
      },
      "legacy_codes": [
-      "MA-D1-GE-001"
+      "MA-D1-GE-001",
+      "MA-D1-GE-002"
      ],
      "examples": []
     },
     {
      "code": "MA-S1-GG-01.2",
-     "section": "学业要求",
-     "text": "能根据描述的特征对图形进行简单分类。",
+     "section": "内容要求",
+     "text": "结合生活实际，体会建立统一度量单位的重要性，认识长度单位米、厘米。能估测一些物体的长度，并进行测量。",
      "pages": [
       31
      ],
      "source_ids": [
-      "math:2025r:0431"
+      "math:2025r:0426",
+      "math:2025r:0427"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D1-GE-003"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-GG-01.3",
+     "section": "内容要求",
+     "text": "在图形认识与测量的过程中，形成初步的空间观念和量感。",
+     "pages": [
+      31
+     ],
+     "source_ids": [
+      "math:2025r:0428"
      ],
      "check": {
       "status": "verified"
      },
      "legacy_codes": [],
      "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能辨认长方体、正方体、圆柱、球等立体图形，能直观描述这些立体图形的特征；能辨认长方形、正方形、平行四边形、三角形、圆等平面图形，能直观描述这些平面图形的特征。能根据描述的特征对图形进行简单分类。",
+     "pages": [
+      31
+     ],
+     "source_ids": [
+      "math:2025r:0429",
+      "math:2025r:0430",
+      "math:2025r:0431"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-GG-01.3",
-     "section": "学业要求",
      "text": "会用简单的图形拼图，能在组合图形中说出各组成部分图形的名称；能说出立体图形中某一个面对应的平面图形。形成初步的空间观念。",
      "pages": [
       31
@@ -202,14 +386,9 @@
      "example_refs": [
       24
      ],
-     "legacy_codes": [
-      "MA-D1-GE-002"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-GG-01.4",
-     "section": "学业要求",
      "text": "感悟统一单位的重要性，能恰当地选择长度单位米、厘米描述生活中常见物体的长度，能进行单位之间的换算；能估测一些身边常见物体的长度，并能借助工具测量生活中物体的长度。初步形成量感。",
      "pages": [
       31
@@ -225,10 +404,7 @@
      "example_refs": [
       25
      ],
-     "legacy_codes": [
-      "MA-D1-GE-003"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -247,7 +423,7 @@
    "level1": "统计与概率",
    "level2": "数据分类",
    "title": "数据分类（1–2 年级）",
-   "statement": "按照一定的标准对事物进行分类并描述分类的过程，感知事物的共性和差异，形成初步的数据意识。",
+   "statement": "对物体、图形或数据进行分类，了解分类与分类标准的关系，形成初步的数据意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -256,7 +432,25 @@
    "indicators": [
     {
      "code": "MA-S1-SP-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "会对物体、图形或数据进行分类，初步了解分类与分类标准的关系，形成初步的数据意识。",
+     "pages": [
+      40
+     ],
+     "source_ids": [
+      "math:2025r:0583"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D1-ST-001"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "能依据事物特征，按照一定的标准进行分类；能发现事物的特征并制订分类标准，依据标准对事物分类；能用语言简单描述分类的过程；感知事物的共性和差异，形成初步的数据意识。",
      "pages": [
       40
@@ -273,10 +467,7 @@
      "example_refs": [
       37
      ],
-     "legacy_codes": [
-      "MA-D1-ST-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -295,14 +486,14 @@
    "level1": "综合与实践",
    "level2": "综合与实践",
    "title": "综合与实践（1–2 年级）",
-   "statement": "能够积极参与活动，在活动中能主动表达，并与他人交流，加深对数学知识的理解，感悟数学知识与现实生活的联系，发展对数学的好奇心，提升学习数学的兴趣，初步获得一些数学活动经验。",
+   "statement": "第一学段综合与实践的主题活动，涉及“认识货币单位，认识时间单位时、分、秒，认识东、南、西、北四个方向”等知识的学习，关注幼小衔接，帮助学生积累数学活动经验。",
    "statement_source": "official",
-   "statement_section": "学业要求",
+   "statement_section": "内容要求",
    "statement_pages": [
-    46
+    45
    ],
    "statement_source_ids": [
-    "math:2025r:0659"
+    "math:2025r:0648"
    ],
    "statement_check": {
     "status": "verified"
@@ -310,8 +501,154 @@
    "indicators": [
     {
      "code": "MA-S1-IP-01.1",
-     "section": "学业要求",
-     "text": "能比较清晰地描述幼儿园和学前生活中的数学活动内容，比较准确地表达自己对数、数量、图形、方位等数学知识的理解；能说明或演示自己玩过的数学游戏内容和规则，在教师的协助下能带领同伴一起玩这些数学游戏。",
+     "section": "内容要求",
+     "text": "在具体情境中，回顾自己在学前阶段经历的与数学学习相关的活动，唤起数学学习感性认识和学习经验，激发进一步学习数学的兴趣，尝试运用与数学学习相关的词语，逐步养成学习数学的良好习惯。",
+     "pages": [
+      45,
+      46
+     ],
+     "source_ids": [
+      "math:2025r:0649",
+      "math:2025r:0650"
+     ],
+     "check": {
+      "status": "ocr_doubt",
+      "changes": [
+       {
+        "del": "趣",
+        "ins": ""
+       }
+      ]
+     },
+     "example_refs": [
+      47
+     ],
+     "label": "数学游戏分享",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-IP-01.2",
+     "section": "内容要求",
+     "text": "在实际情境中认识人民币，能进行简单的单位换算，了解货币的意义，具有勤俭节约的意识，形成初步的金融素养。",
+     "pages": [
+      46
+     ],
+     "source_ids": [
+      "math:2025r:0651"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      48
+     ],
+     "label": "欢乐购物街",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-IP-01.3",
+     "section": "内容要求",
+     "text": "在生活情境中认识时、分、秒，结合生活经验体会并述说时间的长短，了解时间的意义，懂得遵守时间。",
+     "pages": [
+      46
+     ],
+     "source_ids": [
+      "math:2025r:0652"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      49
+     ],
+     "label": "时间在哪里",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-IP-01.4",
+     "section": "内容要求",
+     "text": "在日常生活情境中，会用上、下、左、右、前、后描述物体的相对位置；认识东、南、西、北四个方向。形成初步的空间观念。",
+     "pages": [
+      46
+     ],
+     "source_ids": [
+      "math:2025r:0653",
+      "math:2025r:0654",
+      "math:2025r:0655"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      50
+     ],
+     "label": "我的教室",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-IP-01.5",
+     "section": "内容要求",
+     "text": "运用学过的测量长度的知识，发现自己身体上的一些“长度”；利用这些“长度”作为单位，测量空间或其他物体，积累测量经验，发展量感。",
+     "pages": [
+      46
+     ],
+     "source_ids": [
+      "math:2025r:0656",
+      "math:2025r:0657"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      51
+     ],
+     "label": "身体上的尺子",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S1-IP-01.6",
+     "section": "内容要求",
+     "text": "结合自己的生活，运用学过的数学知识记录自己的经历，或述说一个含有数学知识的小故事，表达对数量关系的理解，感受数学知识与现实生活的联系。",
+     "pages": [
+      46
+     ],
+     "source_ids": [
+      "math:2025r:0658"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      52
+     ],
+     "label": "数学连环画",
+     "legacy_codes": [
+      "MA-D1-PR-001"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能够积极参与活动，在活动中能主动表达，并与他人交流，加深对数学知识的理解，感悟数学知识与现实生活的联系，发展对数学的好奇心，提升学习数学的兴趣，初步获得一些数学活动经验。",
+     "pages": [
+      46
+     ],
+     "source_ids": [
+      "math:2025r:0659"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "数学游戏分享。能比较清晰地描述幼儿园和学前生活中的数学活动内容，比较准确地表达自己对数、数量、图形、方位等数学知识的理解；能说明或演示自己玩过的数学游戏内容和规则，在教师的协助下能带领同伴一起玩这些数学游戏。",
      "pages": [
       46,
       47
@@ -325,14 +662,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "数学游戏分享",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-IP-01.2",
-     "section": "学业要求",
-     "text": "积极投入模拟购物活动，能清晰表达和交流信息，认识元、角、分，知道元、角、分之间的关系；会在真实或模拟的情境中合理使用人民币；在教师的指导下能够反思并述说购物的过程，积累使用货币的经验；形成对货币多少的量感和初步的金融素养。",
+     "text": "欢乐购物街。积极投入模拟购物活动，能清晰表达和交流信息，认识元、角、分，知道元、角、分之间的关系；会在真实或模拟的情境中合理使用人民币；在教师的指导下能够反思并述说购物的过程，积累使用货币的经验；形成对货币多少的量感和初步的金融素养。",
      "pages": [
       47
      ],
@@ -346,16 +679,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "欢乐购物街",
-     "legacy_codes": [
-      "MA-D1-PR-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-IP-01.3",
-     "section": "学业要求",
-     "text": "认识时、分、秒，能说出钟表上的时间；了解时、分、秒之间的关系，能结合生活经验体会时间的长短；能将生活中的事件与时间建立联系，感悟时间与过程之间的关系；形成对时间长短的量感，懂得遵守时间的重要性。",
+     "text": "时间在哪里。认识时、分、秒，能说出钟表上的时间；了解时、分、秒之间的关系，能结合生活经验体会时间的长短；能将生活中的事件与时间建立联系，感悟时间与过程之间的关系；形成对时间长短的量感，懂得遵守时间的重要性。",
      "pages": [
       47
      ],
@@ -369,14 +696,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "时间在哪里",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-IP-01.4",
-     "section": "学业要求",
-     "text": "会用上、下、左、右、前、后描述现实生活中物体的相对位置；会用东、南、西、北描述物体所在的方向；给定东、南、西、北四个方向中的一个方向，能辨别其余三个方向；了解物体间位置、方向的相对性，形成初步的空间观念。",
+     "text": "我的教室。会用上、下、左、右、前、后描述现实生活中物体的相对位置；会用东、南、西、北描述物体所在的方向；给定东、南、西、北四个方向中的一个方向，能辨别其余三个方向；了解物体间位置、方向的相对性，形成初步的空间观念。",
      "pages": [
       47
      ],
@@ -390,14 +713,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "我的教室",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-IP-01.5",
-     "section": "学业要求",
-     "text": "能运用测量长度的知识，了解身体上的一些“长度”；能用身体上这些“长度”测量教室以及身边某些物体的长度；能记录测量的结果，能与他人交流、分享测量的经验，发展量感。",
+     "text": "身体上的尺子。能运用测量长度的知识，了解身体上的一些“长度”；能用身体上这些“长度”测量教室以及身边某些物体的长度；能记录测量的结果，能与他人交流、分享测量的经验，发展量感。",
      "pages": [
       47
      ],
@@ -410,14 +729,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "身体上的尺子",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S1-IP-01.6",
-     "section": "学业要求",
-     "text": "能简单整理学过的数学知识，思考如何运用数学知识记录自己的经历；能结合生活经验或者通过查阅资料，编写含有数学知识的小故事；能用自己的语言表达数学连环画中数学知识的意义及蕴含的数量关系，能理解他人数学连环画中的数学信息及关系，学会数学化的表达与交流。",
+     "text": "数学连环画。能简单整理学过的数学知识，思考如何运用数学知识记录自己的经历；能结合生活经验或者通过查阅资料，编写含有数学知识的小故事；能用自己的语言表达数学连环画中数学知识的意义及蕴含的数量关系，能理解他人数学连环画中的数学信息及关系，学会数学化的表达与交流。",
      "pages": [
       47
      ],
@@ -430,9 +745,7 @@
      "check": {
       "status": "verified"
      },
-     "label": "数学连环画",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -451,7 +764,7 @@
    "level1": "数与代数",
    "level2": "数与运算",
    "title": "数与运算（3–4 年级）",
-   "statement": "认识万以上的数，直观认识小数和分数，掌握整数四则混合运算和运算律，形成数感、符号意识和运算能力。",
+   "statement": "认识万以上的数，初步认识小数和分数，探索并掌握多位数的乘除法，能进行整数四则混合运算，探索并理解运算律，逐步形成数感、运算能力和初步的推理意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -460,15 +773,117 @@
    "indicators": [
     {
      "code": "MA-S2-NA-01.1",
-     "section": "学业要求",
-     "text": "能结合具体实例解释万以上数的含义，能认、读、写万以上的数，会用万、亿为单位表示大数。",
+     "section": "内容要求",
+     "text": "在具体情境中，认识万以上的数，了解十进制计数法；探索并掌握多位数的乘除法，感悟从未知到已知的转化。",
+     "pages": [
+      23,
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0310",
+      "math:2025r:0311",
+      "math:2025r:0312"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      8
+     ],
+     "legacy_codes": [
+      "MA-D2-AL-001"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-01.2",
+     "section": "内容要求",
+     "text": "结合具体情境，初步认识小数和分数，感悟分数单位；会同分母分数的加减法和一位小数的加减法。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0313",
+      "math:2025r:0314"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      9
+     ],
+     "legacy_codes": [
+      "MA-D2-AL-002"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-01.3",
+     "section": "内容要求",
+     "text": "在解决简单实际问题的过程中，理解四则运算的意义，能进行整数四则混合运算。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0315"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-AL-003"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-01.4",
+     "section": "内容要求",
+     "text": "探索并理解运算律（加法交换律和结合律、乘法交换律和结合律、乘法对加法的分配律），能用字母表示运算律。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0316"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-AL-004"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-01.5",
+     "section": "内容要求",
+     "text": "会运用数描述生活情境中事物的特征，逐步形成数感、运算能力和初步的推理意识。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0317"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      10
+     ],
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能结合具体实例解释万以上数的含义，能认、读、写万以上的数，会用万、亿为单位表示大数。能计算两位数乘除三位数。",
      "pages": [
       24,
       25
      ],
      "source_ids": [
       "math:2025r:0325",
-      "math:2025r:0326"
+      "math:2025r:0326",
+      "math:2025r:0327"
      ],
      "check": {
       "status": "ocr_doubt",
@@ -479,28 +894,9 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-NA-01.2",
-     "section": "学业要求",
-     "text": "能计算两位数乘除三位数。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "math:2025r:0327"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "MA-S2-NA-01.3",
-     "section": "学业要求",
      "text": "能直观描述小数和分数，能比较简单的小数的大小和分数的大小；会进行同分母分数的加减运算和一位小数的加减运算。形成数感、符号意识和运算能力。",
      "pages": [
       25
@@ -513,21 +909,18 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D2-AL-002"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-NA-01.4",
-     "section": "学业要求",
-     "text": "能描述减法与加法的关系、除法与乘法的关系；能进行整数四则混合运算（以两步为主，不超过三步），正确运用小括号和中括号。",
+     "text": "能描述减法与加法的关系、除法与乘法的关系；能进行整数四则混合运算（以两步为主，不超过三步），正确运用小括号和中括号。能说出运算律的含义，并能用字母表示；能运用运算律进行简便运算，解决相关的简单实际问题，形成运算能力。",
      "pages": [
       25
      ],
      "source_ids": [
       "math:2025r:0331",
-      "math:2025r:0332"
+      "math:2025r:0332",
+      "math:2025r:0333",
+      "math:2025r:0334"
      ],
      "check": {
       "status": "ocr_doubt",
@@ -538,29 +931,7 @@
        }
       ]
      },
-     "legacy_codes": [
-      "MA-D2-AL-003"
-     ],
-     "examples": []
-    },
-    {
-     "code": "MA-S2-NA-01.5",
-     "section": "学业要求",
-     "text": "能说出运算律的含义，并能用字母表示；能运用运算律进行简便运算，解决相关的简单实际问题，形成运算能力。",
-     "pages": [
-      25
-     ],
-     "source_ids": [
-      "math:2025r:0333",
-      "math:2025r:0334"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "MA-D2-AL-004"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -579,7 +950,7 @@
    "level1": "数与代数",
    "level2": "数量关系",
    "title": "数量关系（3–4 年级）",
-   "statement": "在真实情境中发现常见数量关系，运用四则混合运算、估算和等量的等量相等解决问题，形成初步的模型意识、推理意识和应用意识。",
+   "statement": "在具体情境中认识常见数量关系，能进行简单估算，借助计算器探索简单的规律，了解等量的等量相等，解决简单的实际问题，形成初步的模型意识和应用意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -588,7 +959,112 @@
    "indicators": [
     {
      "code": "MA-S2-NA-02.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "在实际情境中，运用数和数的运算解决问题；在解决实际问题的过程中，能结合具体情境，选择合适的单位进行简单估算，体会估算在生活中的作用。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0318",
+      "math:2025r:0319"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      11
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-02.2",
+     "section": "内容要求",
+     "text": "能借助计算器进行计算，解决简单的实际问题，探索简单的规律。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0320"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      12
+     ],
+     "legacy_codes": [
+      "MA-D2-AL-005",
+      "MA-D2-AL-006"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-02.3",
+     "section": "内容要求",
+     "text": "在具体情境中，认识常见数量关系：总量=分量+分量、总价=单价×数量、路程=速度×时间；能利用这些关系解决简单的实际问题。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0321",
+      "math:2025r:0322"
+     ],
+     "check": {
+      "status": "ocr_doubt",
+      "changes": [
+       {
+        "del": "=",
+        "ins": "一"
+       }
+      ]
+     },
+     "example_refs": [
+      13
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-02.4",
+     "section": "内容要求",
+     "text": "能在具体情境中了解等量的等量相等。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0323"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-AL-007"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-NA-02.5",
+     "section": "内容要求",
+     "text": "能解决生活中的简单问题，并能对结果的实际意义作出解释，经历探索简单规律的过程，形成初步的模型意识和应用意识。",
+     "pages": [
+      24
+     ],
+     "source_ids": [
+      "math:2025r:0324"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      14
+     ],
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "能在简单的实际情境中，运用四则混合运算解决问题，能选择合适的单位通过估算解决实际问题，形成初步的应用意识。",
      "pages": [
       25
@@ -599,14 +1075,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D2-AL-005"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-NA-02.2",
-     "section": "学业要求",
      "text": "能在真实情境中，发现常见数量关系，感悟利用常见数量关系解决问题；能借助计算器进行计算，并解释计算结果的实际意义；形成初步的模型意识、几何直观和应用意识。",
      "pages": [
       25
@@ -619,14 +1090,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D2-AL-006"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-NA-02.3",
-     "section": "学业要求",
      "text": "能在真实情境中，合理利用等量的等量相等进行推理，形成初步的推理意识。",
      "pages": [
       25
@@ -640,10 +1106,7 @@
      "example_refs": [
       15
      ],
-     "legacy_codes": [
-      "MA-D2-AL-007"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -662,7 +1125,7 @@
    "level1": "图形与几何",
    "level2": "图形的认识与测量",
    "title": "图形的认识与测量（3–4 年级）",
-   "statement": "认识线段、射线、直线、角和常见平面图形的特征，会测量和计算长度、角、周长和面积，形成空间观念、量感和初步的几何直观。",
+   "statement": "认识线段、射线、直线、角、三角形和四边形，能进行简单的单位换算，探索并掌握长方形、正方形的周长和面积的计算公式，能辨认从不同角度观察到的简单物体，增强空间观念和量感。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -671,7 +1134,151 @@
    "indicators": [
     {
      "code": "MA-S2-GG-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "结合实例认识线段、射线和直线；体会两点间所有连线中线段最短，知道两点间距离；会用直尺和圆规作一条线段等于已知线段；了解同一平面内两条直线的位置关系。",
+     "pages": [
+      32
+     ],
+     "source_ids": [
+      "math:2025r:0444",
+      "math:2025r:0445",
+      "math:2025r:0446",
+      "math:2025r:0447"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      26
+     ],
+     "legacy_codes": [
+      "MA-D2-GE-001"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-GG-01.2",
+     "section": "内容要求",
+     "text": "结合生活情境认识角，知道角的大小关系；会用量角器量角，会用量角器或三角板画角。",
+     "pages": [
+      32
+     ],
+     "source_ids": [
+      "math:2025r:0448",
+      "math:2025r:0449"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-GE-002"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-GG-01.3",
+     "section": "内容要求",
+     "text": "认识长度单位千米，知道分米、毫米；认识面积单位厘米²、分米²、米²；能进行简单的单位换算；能恰当地选择单位估测一些物体的长度和面积，会进行测量。",
+     "pages": [
+      32
+     ],
+     "source_ids": [
+      "math:2025r:0450",
+      "math:2025r:0451",
+      "math:2025r:0452",
+      "math:2025r:0453"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-GE-005"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-GG-01.4",
+     "section": "内容要求",
+     "text": "认识三角形和四边形，会根据图形特征对三角形和四边形进行分类。",
+     "pages": [
+      32
+     ],
+     "source_ids": [
+      "math:2025r:0454"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-GE-003"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-GG-01.5",
+     "section": "内容要求",
+     "text": "结合实例认识周长和面积；探索并掌握长方形、正方形的周长和面积的计算公式。",
+     "pages": [
+      32
+     ],
+     "source_ids": [
+      "math:2025r:0455",
+      "math:2025r:0456"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-GE-006"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-GG-01.6",
+     "section": "内容要求",
+     "text": "能根据具体事物、照片或直观图辨认从不同角度观察到的简单物体。",
+     "pages": [
+      33
+     ],
+     "source_ids": [
+      "math:2025r:0457"
+     ],
+     "check": {
+      "status": "revised",
+      "type": "replace",
+      "text_2022": "能根据具体事物、照片或直观图辨认从不同角度观察到的简单物体。",
+      "page_2022": 37,
+      "changes": [
+       {
+        "del": "",
+        "ins": "6）"
+       }
+      ]
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-GG-01.7",
+     "section": "内容要求",
+     "text": "在图形认识与测量的过程中，增强空间观念和量感。",
+     "pages": [
+      33
+     ],
+     "source_ids": [
+      "math:2025r:0458"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D2-GE-004"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "能说出线段、射线和直线的共性与区别；知道两点间所有连线中线段最短，能在具体情境中运用“两点之间线段最短”解决简单问题；能辨认同一平面内两条直线是否平行或垂直；能辨认从不同角度观察简单物体所对应的照片或直观图。形成空间观念和初步的几何直观。",
      "pages": [
       33
@@ -686,14 +1293,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D2-GE-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-GG-01.2",
-     "section": "学业要求",
      "text": "会比较角的大小；能说出直角、锐角、钝角的特征，能辨认平角和周角；会用量角器测量角的大小，能用直尺和量角器画出指定度数的角；会用三角板画30°，45°，60°，90°的角。",
      "pages": [
       33
@@ -713,38 +1315,16 @@
        }
       ]
      },
-     "legacy_codes": [
-      "MA-D2-GE-002"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-GG-01.3",
-     "section": "学业要求",
-     "text": "会根据角的特征对三角形分类，认识直角三角形、锐角三角形和钝角三角形；能根据边的相等关系，认识等腰三角形和等边三角形。",
+     "text": "会根据角的特征对三角形分类，认识直角三角形、锐角三角形和钝角三角形；能根据边的相等关系，认识等腰三角形和等边三角形。能说出长方形、正方形、平行四边形、梯形的特征；能说出图形之间的共性与区别。形成空间观念和初步的几何直观。",
      "pages": [
       33
      ],
      "source_ids": [
       "math:2025r:0470",
-      "math:2025r:0471"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "MA-D2-GE-003"
-     ],
-     "examples": []
-    },
-    {
-     "code": "MA-S2-GG-01.4",
-     "section": "学业要求",
-     "text": "能说出长方形、正方形、平行四边形、梯形的特征；能说出图形之间的共性与区别。形成空间观念和初步的几何直观。",
-     "pages": [
-      33
-     ],
-     "source_ids": [
+      "math:2025r:0471",
       "math:2025r:0472",
       "math:2025r:0473",
       "math:2025r:0474"
@@ -755,46 +1335,25 @@
      "example_refs": [
       28
      ],
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-GG-01.5",
-     "section": "学业要求",
-     "text": "能描述长度单位千米、分米、毫米，能进行长度单位之间的换算；能在真实情境中选择合适的长度单位。",
+     "text": "能描述长度单位千米、分米、毫米，能进行长度单位之间的换算；能在真实情境中选择合适的长度单位。能通过具体事例描述面积单位厘米²、分米²、米²，能进行面积单位之间的换算。",
      "pages": [
       33
      ],
      "source_ids": [
       "math:2025r:0475",
-      "math:2025r:0476"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "MA-S2-GG-01.6",
-     "section": "学业要求",
-     "text": "能通过具体事例描述面积单位厘米²、分米²、米²，能进行面积单位之间的换算。",
-     "pages": [
-      33
-     ],
-     "source_ids": [
+      "math:2025r:0476",
       "math:2025r:0477"
      ],
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-GG-01.7",
-     "section": "学业要求",
-     "text": "经历用直尺和圆规将三角形的三条边画到一条直线上的过程，直观感受三角形的周长，知道什么是图形的周长；会测量三角形、长方形和正方形的周长；会计算长方形、正方形的周长和面积。",
+     "text": "经历用直尺和圆规将三角形的三条边画到一条直线上的过程，直观感受三角形的周长，知道什么是图形的周长；会测量三角形、长方形和正方形的周长；会计算长方形、正方形的周长和面积。在解决图形周长、面积的实际问题过程中，逐步积累操作的经验，形成量感和初步的几何直观。",
      "pages": [
       33,
       34
@@ -803,7 +1362,8 @@
       "math:2025r:0478",
       "math:2025r:0479",
       "math:2025r:0480",
-      "math:2025r:0481"
+      "math:2025r:0481",
+      "math:2025r:0482"
      ],
      "check": {
       "status": "verified"
@@ -811,28 +1371,7 @@
      "example_refs": [
       29
      ],
-     "legacy_codes": [
-      "MA-D2-GE-006"
-     ],
-     "examples": []
-    },
-    {
-     "code": "MA-S2-GG-01.8",
-     "section": "学业要求",
-     "text": "在解决图形周长、面积的实际问题过程中，逐步积累操作的经验，形成量感和初步的几何直观。",
-     "pages": [
-      34
-     ],
-     "source_ids": [
-      "math:2025r:0482"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [
-      "MA-D2-GE-007"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -851,7 +1390,7 @@
    "level1": "图形与几何",
    "level2": "图形的位置与运动",
    "title": "图形的位置与运动（3–4 年级）",
-   "statement": "辨认生活中的平移、旋转和轴对称现象，直观感知它们的特征，形成空间观念。",
+   "statement": "结合实例感受平移、旋转、轴对称现象，在感受图形的位置与运动的过程中，形成空间观念和初步的几何直观。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -860,7 +1399,44 @@
    "indicators": [
     {
      "code": "MA-S2-GG-02.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "结合实例，感受平移、旋转、轴对称现象。",
+     "pages": [
+      33
+     ],
+     "source_ids": [
+      "math:2025r:0459"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      27
+     ],
+     "legacy_codes": [
+      "MA-D2-GE-008"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-GG-02.2",
+     "section": "内容要求",
+     "text": "在感受图形的位置与运动的过程中，形成空间观念和初步的几何直观。",
+     "pages": [
+      33
+     ],
+     "source_ids": [
+      "math:2025r:0460"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "能在实际情境中，辨认出生活中的平移、旋转和轴对称现象，直观感知平移、旋转和轴对称的特征，能利用平移或旋转解释现实生活中的现象，形成空间观念。",
      "pages": [
       34
@@ -871,10 +1447,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D2-GE-008"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -902,31 +1475,48 @@
    "indicators": [
     {
      "code": "MA-S2-SP-01.1",
-     "section": "学业要求",
-     "text": "能收集、整理具体实例中的数据，并用合适的方式描述数据，分析与表达数据中蕴含的信息。",
+     "section": "内容要求",
+     "text": "经历简单的数据收集和整理、描述和分析的过程，了解简单的收集数据的方法，会呈现数据整理的结果。",
      "pages": [
       41
      ],
      "source_ids": [
-      "math:2025r:0598"
+      "math:2025r:0592"
      ],
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D2-ST-001"
+     "example_refs": [
+      39
      ],
+     "legacy_codes": [],
      "examples": []
     },
     {
      "code": "MA-S2-SP-01.2",
-     "section": "学业要求",
-     "text": "能用条形统计图合理表示数据，说明数据的现实意义。",
+     "section": "内容要求",
+     "text": "通过对数据的简单分析，感受数据蕴含着信息，体会运用数据进行表达与交流的作用。",
      "pages": [
       41
      ],
      "source_ids": [
-      "math:2025r:0599"
+      "math:2025r:0593"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-SP-01.3",
+     "section": "内容要求",
+     "text": "认识条形统计图，会用条形统计图合理表示和分析数据。",
+     "pages": [
+      41
+     ],
+     "source_ids": [
+      "math:2025r:0594"
      ],
      "check": {
       "status": "verified"
@@ -937,8 +1527,87 @@
      "examples": []
     },
     {
-     "code": "MA-S2-SP-01.3",
-     "section": "学业要求",
+     "code": "MA-S2-SP-01.4",
+     "section": "内容要求",
+     "text": "能读懂报纸、电视、互联网等媒体中的简单统计图表。",
+     "pages": [
+      41
+     ],
+     "source_ids": [
+      "math:2025r:0595"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-SP-01.5",
+     "section": "内容要求",
+     "text": "探索平均数的意义，能解决有关的简单实际问题。",
+     "pages": [
+      41
+     ],
+     "source_ids": [
+      "math:2025r:0596"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      40
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-SP-01.6",
+     "section": "内容要求",
+     "text": "能在简单的实际情境中，合理应用统计图表和平均数，形成初步的数据意识和应用意识。",
+     "pages": [
+      41
+     ],
+     "source_ids": [
+      "math:2025r:0597"
+     ],
+     "check": {
+      "status": "revised",
+      "type": "replace",
+      "text_2022": "6）能在简单的实际情境中，",
+      "page_2022": 45,
+      "changes": [
+       {
+        "del": "6）",
+        "ins": ""
+       }
+      ]
+     },
+     "example_refs": [
+      41
+     ],
+     "legacy_codes": [
+      "MA-D2-ST-003"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能收集、整理具体实例中的数据，并用合适的方式描述数据，分析与表达数据中蕴含的信息。能用条形统计图合理表示数据，说明数据的现实意义。",
+     "pages": [
+      41
+     ],
+     "source_ids": [
+      "math:2025r:0598",
+      "math:2025r:0599"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
      "text": "知道用平均数可以刻画一组数据的集中趋势，知道平均数的统计意义；知道平均数是介于最大数与最小数之间的数，能描述平均数的含义；能用平均数解决有关的简单实际问题，形成初步的数据意识和应用意识。",
      "pages": [
       41,
@@ -956,10 +1625,7 @@
      "example_refs": [
       42
      ],
-     "legacy_codes": [
-      "MA-D2-ST-003"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -978,15 +1644,14 @@
    "level1": "综合与实践",
    "level2": "综合与实践",
    "title": "综合与实践（3–4 年级）",
-   "statement": "能够积极参与活动，在活动中能独立思考问题，主动与他人交流，加深对数学知识以及数学与其他学科关联的理解；经历解决简单实际问题的过程，提高应用意识，积累数学活动经验，感悟数学的价值。",
+   "statement": "第二学段综合与实践的主题活动，涉及“认识年、月、日，认识常用的质量单位，认识方向”等数学知识的学习，在活动中综合运用数学和其他学科知识解决问题。",
    "statement_source": "official",
-   "statement_section": "学业要求",
+   "statement_section": "内容要求",
    "statement_pages": [
-    50
+    49
    ],
    "statement_source_ids": [
-    "math:2025r:0715",
-    "math:2025r:0716"
+    "math:2025r:0706"
    ],
    "statement_check": {
     "status": "verified"
@@ -994,8 +1659,115 @@
    "indicators": [
     {
      "code": "MA-S2-IP-01.1",
-     "section": "学业要求",
-     "text": "知道24时记时法与钟表上刻度的关系，能用24时记时法表示时间；知道年、月、日之间的关系，以及相关的简单历法知识；知道一年四季的重要性，了解中国古代是如何通过土圭之法确定一年四季的，培养家国情怀。",
+     "section": "内容要求",
+     "text": "知道24时记时法；认识年、月、日，知道它们之间的关系；能运用年、月、日的知识解释生活中的问题，提高初步的应用意识。了解中国古代如何认识一年四季，了解中华优秀传统文化。",
+     "pages": [
+      49
+     ],
+     "source_ids": [
+      "math:2025r:0707",
+      "math:2025r:0708",
+      "math:2025r:0709",
+      "math:2025r:0710"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      54,
+      55
+     ],
+     "label": "年、月、日的秘密",
+     "legacy_codes": [
+      "MA-D2-PR-001"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-IP-01.2",
+     "section": "内容要求",
+     "text": "以“曹冲称象”故事为依托，结合现实素材，感受并认识克、千克、吨，以及它们之间的关系，感受等量的等量相等，发展量感和推理意识，积累数学活动经验。",
+     "pages": [
+      49
+     ],
+     "source_ids": [
+      "math:2025r:0711"
+     ],
+     "check": {
+      "status": "ocr_doubt",
+      "changes": [
+       {
+        "del": "",
+        "ins": "为"
+       }
+      ]
+     },
+     "example_refs": [
+      15
+     ],
+     "label": "曹冲称象的故事",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-IP-01.3",
+     "section": "内容要求",
+     "text": "在生活情境中，认识东北、西北、东南、西南四个方向，了解“几点钟方向”，会描绘物体所在的方向，发展空间观念。",
+     "pages": [
+      49
+     ],
+     "source_ids": [
+      "math:2025r:0712",
+      "math:2025r:0713"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      56
+     ],
+     "label": "寻找“宝藏”",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S2-IP-01.4",
+     "section": "内容要求",
+     "text": "知道中国在秦朝统一了度量衡，指导学生查阅资料，理解度量衡的意义，知道最初的度量方法都是借助日常用品，加深对量和计量单位的理解，丰富并发展量感。",
+     "pages": [
+      49
+     ],
+     "source_ids": [
+      "math:2025r:0714"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      57
+     ],
+     "label": "度量衡的故事",
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能够积极参与活动，在活动中能独立思考问题，主动与他人交流，加深对数学知识以及数学与其他学科关联的理解；经历解决简单实际问题的过程，提高应用意识，积累数学活动经验，感悟数学的价值。",
+     "pages": [
+      50
+     ],
+     "source_ids": [
+      "math:2025r:0715",
+      "math:2025r:0716"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "年、月、日的秘密。知道24时记时法与钟表上刻度的关系，能用24时记时法表示时间；知道年、月、日之间的关系，以及相关的简单历法知识；知道一年四季的重要性，了解中国古代是如何通过土圭之法确定一年四季的，培养家国情怀。",
      "pages": [
       50
      ],
@@ -1008,14 +1780,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "年、月、日的秘密",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-IP-01.2",
-     "section": "学业要求",
-     "text": "知道“曹冲称象”的故事，形成问题意识。能结合现实素材，感受并认识克、千克、吨，能进行简单的单位换算；理解“曹冲称象”的基本原理是等量的等量相等，能针对具体问题与他人合作制订称重的实践方案，并能在执行方案的过程中不断反思，丰富度量的活动经验。",
+     "text": "曹冲称象的故事。知道“曹冲称象”的故事，形成问题意识。能结合现实素材，感受并认识克、千克、吨，能进行简单的单位换算；理解“曹冲称象”的基本原理是等量的等量相等，能针对具体问题与他人合作制订称重的实践方案，并能在执行方案的过程中不断反思，丰富度量的活动经验。",
      "pages": [
       50
      ],
@@ -1034,16 +1802,10 @@
        }
       ]
      },
-     "label": "曹冲称象的故事",
-     "legacy_codes": [
-      "MA-D2-PR-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-IP-01.3",
-     "section": "学业要求",
-     "text": "在认识东、南、西、北的基础上，能在平面图上认识东北、西北、东南、西南四个方向；能描绘图上物体所在的方向，判断不同物体所在的方向，以及这些方向之间的关联；能把这样的认识拓展到现实场景中，在简单的实际情境中正确判断方位；进一步理解物体的空间方位及物体之间的位置关系，发展空间观念。了解用“几点钟方向”描述方向的方法及其主要用途，能在现实场景中尝试以站立点为正中心（圆心），以钟表盘12个小时的点位来说明方向。能尝试设计符合要求的藏宝图，能从他人的藏宝图中发现、提取信息并解决问题，提高推理意识。",
+     "text": "寻找“宝藏”。在认识东、南、西、北的基础上，能在平面图上认识东北、西北、东南、西南四个方向；能描绘图上物体所在的方向，判断不同物体所在的方向，以及这些方向之间的关联；能把这样的认识拓展到现实场景中，在简单的实际情境中正确判断方位；进一步理解物体的空间方位及物体之间的位置关系，发展空间观念。",
      "pages": [
       50
      ],
@@ -1052,9 +1814,7 @@
       "math:2025r:0726",
       "math:2025r:0727",
       "math:2025r:0728",
-      "math:2025r:0729",
-      "math:2025r:0730",
-      "math:2025r:0731"
+      "math:2025r:0729"
      ],
      "check": {
       "status": "ocr_doubt",
@@ -1065,14 +1825,36 @@
        }
       ]
      },
-     "label": "寻找“宝藏”",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S2-IP-01.4",
-     "section": "学业要求",
-     "text": "会查找资料，理解度量衡的意义，提升学习的意识与能力；了解最初的度量方法都是借助日常用品，理解度量的本质就是表达量的多少，知道计量单位是人为规定的；了解计量单位的发展历史，知道科学发展与度量精确的关系；在教师指导下，能对不同的量进行分类、整理、比较，丰富并发展量感。",
+     "text": "了解用“几点钟方向”描述方向的方法及其主要用途，能在现实场景中尝试以站立点为正中心（圆心），以钟表盘12个小时的点位来说明方向。",
+     "pages": [
+      50
+     ],
+     "source_ids": [
+      "math:2025r:0730"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "能尝试设计符合要求的藏宝图，能从他人的藏宝图中发现、提取信息并解决问题，提高推理意识。",
+     "pages": [
+      50
+     ],
+     "source_ids": [
+      "math:2025r:0731"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "度量衡的故事。会查找资料，理解度量衡的意义，提升学习的意识与能力；了解最初的度量方法都是借助日常用品，理解度量的本质就是表达量的多少，知道计量单位是人为规定的；了解计量单位的发展历史，知道科学发展与度量精确的关系；在教师指导下，能对不同的量进行分类、整理、比较，丰富并发展量感。",
      "pages": [
       50,
       51
@@ -1088,9 +1870,7 @@
      "check": {
       "status": "verified"
      },
-     "label": "度量衡的故事",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -1109,7 +1889,7 @@
    "level1": "数与代数",
    "level2": "数与运算",
    "title": "数与运算（5–6 年级）",
-   "statement": "认识倍数和因数，能进行小数和分数的转化与四则运算，在实际情境中运用小数和分数解决问题，发展数感、符号意识、运算能力和推理意识。",
+   "statement": "认识倍数和因数，理解小数和分数的意义以及整数除法与分数的关系，会进行小数、分数的转化和四则运算，发展数感、符号意识、运算能力和推理意识。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1118,28 +1898,89 @@
    "indicators": [
     {
      "code": "MA-S3-NA-01.1",
-     "section": "学业要求",
-     "text": "能找出2，3，5的倍数。",
+     "section": "内容要求",
+     "text": "知道2，3，5的倍数的特征，了解公倍数和最小公倍数，了解公因数和最大公因数，了解奇数、偶数、质数（或素数）和合数。",
      "pages": [
-      27
+      26
      ],
      "source_ids": [
-      "math:2025r:0374"
+      "math:2025r:0360"
      ],
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
+     "legacy_codes": [
+      "MA-D3-AL-001"
+     ],
      "examples": []
     },
     {
      "code": "MA-S3-NA-01.2",
-     "section": "学业要求",
-     "text": "在1~100的自然数中：能找出10以内自然数的所有倍数，10以内两个自然数的公倍数和最小公倍数；能找出一个自然数的所有因数，两个自然数的公因数和最大公因数；能判断一个自然数是否是质数或合数。",
+     "section": "内容要求",
+     "text": "结合具体情境探索并理解小数和分数的意义，感悟计数单位；会进行小数、分数的转化，进一步发展数感和符号意识。",
+     "pages": [
+      26,
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0361",
+      "math:2025r:0362",
+      "math:2025r:0363"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-AL-002"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-NA-01.3",
+     "section": "内容要求",
+     "text": "结合具体情境理解整数除法与分数的关系。",
      "pages": [
       27
      ],
      "source_ids": [
+      "math:2025r:0364"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      16
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-NA-01.4",
+     "section": "内容要求",
+     "text": "能进行简单的小数、分数四则运算和混合运算，感悟运算的一致性，发展运算能力和推理意识。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0365"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-AL-003"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能找出2，3，5的倍数。在1~100的自然数中：能找出10以内自然数的所有倍数，10以内两个自然数的公倍数和最小公倍数；能找出一个自然数的所有因数，两个自然数的公因数和最大公因数；能判断一个自然数是否是质数或合数。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0374",
       "math:2025r:0375",
       "math:2025r:0376",
       "math:2025r:0377"
@@ -1147,13 +1988,10 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-NA-01.3",
-     "section": "学业要求",
-     "text": "能用直观的方式表示分数和小数，能比较两个分数的大小和两个小数的大小；会进行小数和分数的转化（不包括将循环小数转化成分数）。",
+     "text": "能用直观的方式表示分数和小数，能比较两个分数的大小和两个小数的大小；会进行小数和分数的转化（不包括将循环小数转化成分数）。能在实际情境中运用小数和分数解决问题，进一步发展符号意识和数感。",
      "pages": [
       27,
       28
@@ -1161,7 +1999,8 @@
      "source_ids": [
       "math:2025r:0378",
       "math:2025r:0379",
-      "math:2025r:0380"
+      "math:2025r:0380",
+      "math:2025r:0381"
      ],
      "check": {
       "status": "revised",
@@ -1175,56 +2014,21 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-NA-01.4",
-     "section": "学业要求",
-     "text": "能在实际情境中运用小数和分数解决问题，进一步发展符号意识和数感。",
+     "text": "能进行简单小数和分数的四则运算和混合运算（不超过三步），并说明运算过程。能在较复杂的真实情境中，选择恰当的运算方法解决问题，形成运算能力和推理意识。",
      "pages": [
       28
      ],
      "source_ids": [
-      "math:2025r:0381"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "MA-S3-NA-01.5",
-     "section": "学业要求",
-     "text": "能进行简单小数和分数的四则运算和混合运算（不超过三步），并说明运算过程。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
-      "math:2025r:0382"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "MA-S3-NA-01.6",
-     "section": "学业要求",
-     "text": "能在较复杂的真实情境中，选择恰当的运算方法解决问题，形成运算能力和推理意识。",
-     "pages": [
-      28
-     ],
-     "source_ids": [
+      "math:2025r:0382",
       "math:2025r:0383"
      ],
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -1243,7 +2047,7 @@
    "level1": "数与代数",
    "level2": "数量关系",
    "title": "数量关系（5–6 年级）",
-   "statement": "用字母、等式、比和成正比的量表示数量关系，能进行估算，解决较复杂的真实问题，形成几何直观和初步的应用意识。",
+   "statement": "理解等式的基本性质，用字母表示事物的关系和规律，理解比和比例，认识成正比的量，会选择合适的方法进行估算，运用常见的数量关系解决实际问题，逐步形成模型意识和几何直观。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1252,7 +2056,174 @@
    "indicators": [
     {
      "code": "MA-S3-NA-02.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "根据具体情境理解等式的基本性质。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0366"
+     ],
+     "check": {
+      "status": "revised",
+      "type": "replace",
+      "text_2022": "根据具体情境理解等式的基本性质（例17）。",
+      "page_2022": 31,
+      "changes": [
+       {
+        "del": "",
+        "ins": "（I）"
+       }
+      ]
+     },
+     "example_refs": [
+      17
+     ],
+     "legacy_codes": [
+      "MA-D3-AL-004"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-NA-02.2",
+     "section": "内容要求",
+     "text": "在解决实际问题的过程中，会选择合适的方法进行估算。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0367"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      18
+     ],
+     "legacy_codes": [
+      "MA-D3-AL-005"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-NA-02.3",
+     "section": "内容要求",
+     "text": "在具体情境中，探索用字母表示事物的关系、性质和规律的方法，感悟用字母表示的一般性。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0368"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      19
+     ],
+     "legacy_codes": [
+      "MA-D3-AL-006"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-NA-02.4",
+     "section": "内容要求",
+     "text": "在实际情境中理解比和比例以及按比例分配的含义，能解决简单的问题。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0369"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-AL-007"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-NA-02.5",
+     "section": "内容要求",
+     "text": "通过具体情境，认识成正比的量（如y/x=5）；能探索规律或变化趋势（如y=5x）。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0370",
+      "math:2025r:0371",
+      "math:2025r:0372"
+     ],
+     "check": {
+      "status": "revised",
+      "type": "replace",
+      "text_2022": "通过具体M培，认识成正比的量（如是一5）（例20；能採察规律或变化趋势（如y5z）（例21）。",
+      "page_2022": 31,
+      "changes": [
+       {
+        "del": "M培",
+        "ins": "情统"
+       },
+       {
+        "del": "比",
+        "ins": "此"
+       },
+       {
+        "del": "量",
+        "ins": "理"
+       },
+       {
+        "del": "是",
+        "ins": "兰2"
+       },
+       {
+        "del": "",
+        "ins": "）"
+       },
+       {
+        "del": "",
+        "ins": "）"
+       },
+       {
+        "del": "採察",
+        "ins": "环素"
+       },
+       {
+        "del": "",
+        "ins": "="
+       }
+      ]
+     },
+     "example_refs": [
+      20,
+      21
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-NA-02.6",
+     "section": "内容要求",
+     "text": "能运用常见的数量关系解决实际问题，能合理解释结果的实际意义，逐步形成模型意识和几何直观，提高解决问题的能力。",
+     "pages": [
+      27
+     ],
+     "source_ids": [
+      "math:2025r:0373"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-AL-008"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "能在具体问题中感受等式的基本性质。",
      "pages": [
       28
@@ -1266,14 +2237,9 @@
      "example_refs": [
       17
      ],
-     "legacy_codes": [
-      "MA-D3-AL-004"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-NA-02.2",
-     "section": "学业要求",
      "text": "能在解决实际问题中运用恰当的方法进行估算，并能描述估算的过程。",
      "pages": [
       28
@@ -1284,14 +2250,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-AL-005"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-NA-02.3",
-     "section": "学业要求",
      "text": "能在具体情境中，用字母或含有字母的式子表示数量之间的关系、性质和规律，感悟用字母表示具有一般性。",
      "pages": [
       28
@@ -1302,14 +2263,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-AL-006"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-NA-02.4",
-     "section": "学业要求",
      "text": "能在具体情境中判断两个量的比，会计算比值，理解比值相同的量，能解决按比例分配的简单问题。",
      "pages": [
       28
@@ -1320,14 +2276,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-AL-007"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-NA-02.5",
-     "section": "学业要求",
      "text": "能在具体情境中描述成正比的量y/x=k（k≠0），能找出生活中成正比的量的实例；能根据给出的成正比关系的数据在方格纸上画图，了解y=kx（k≠0）的形式，能根据其中一个量的值计算另一个量的值。",
      "pages": [
       28
@@ -1360,12 +2311,9 @@
        }
       ]
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-NA-02.6",
-     "section": "学业要求",
      "text": "能解决较复杂的真实问题，形成几何直观和初步的应用意识，提高解决问题的能力。",
      "pages": [
       28
@@ -1376,10 +2324,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-AL-008"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -1398,7 +2343,7 @@
    "level1": "图形与几何",
    "level2": "图形的认识与测量",
    "title": "图形的认识与测量（5–6 年级）",
-   "statement": "探索三角形、圆和常见立体图形的特征，会计算图形的面积、表面积和体积，形成空间观念和初步的应用意识。",
+   "statement": "认识三角形、圆和常见立体图形，探索并掌握平面图形的面积和立体图形的体积、表面积的计算公式，能辨认简单物体不同方向的形状图，进一步形成量感、空间观念和几何直观。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1407,7 +2352,161 @@
    "indicators": [
     {
      "code": "MA-S3-GG-01.1",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "知道三角形任意两边之和大于第三边；知道三角形内角和是180°。",
+     "pages": [
+      35
+     ],
+     "source_ids": [
+      "math:2025r:0503",
+      "math:2025r:0504"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      32
+     ],
+     "legacy_codes": [
+      "MA-D3-GE-001"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-01.2",
+     "section": "内容要求",
+     "text": "认识圆和扇形，会用圆规画圆；认识圆周率；探索圆的周长和面积计算公式，能解决简单的实际问题。",
+     "pages": [
+      35
+     ],
+     "source_ids": [
+      "math:2025r:0505",
+      "math:2025r:0506",
+      "math:2025r:0507"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      22
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-01.3",
+     "section": "内容要求",
+     "text": "知道面积单位千米²、公顷；探索并掌握平行四边形、三角形和梯形的面积计算公式；会估计不规则图形的面积。",
+     "pages": [
+      35
+     ],
+     "source_ids": [
+      "math:2025r:0508",
+      "math:2025r:0509",
+      "math:2025r:0510"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      33
+     ],
+     "legacy_codes": [
+      "MA-D3-GE-002"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-01.4",
+     "section": "内容要求",
+     "text": "通过实例了解体积（或容积）的意义，知道体积（或容积）的度量单位，能进行单位之间的换算；体验不规则物体体积的测量方法。",
+     "pages": [
+      35
+     ],
+     "source_ids": [
+      "math:2025r:0511",
+      "math:2025r:0512",
+      "math:2025r:0513"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-GE-004"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-01.5",
+     "section": "内容要求",
+     "text": "认识长方体、正方体和圆柱，了解这些图形的展开图，探索并掌握这些图形的体积和表面积的计算公式，认识圆锥并探索其体积的计算公式，能用这些公式解决简单的实际问题。",
+     "pages": [
+      35,
+      36
+     ],
+     "source_ids": [
+      "math:2025r:0514",
+      "math:2025r:0515"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-GE-003"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-01.6",
+     "section": "内容要求",
+     "text": "对于简单物体，能辨认不同方向（前面、侧面、上面）的形状图。",
+     "pages": [
+      36
+     ],
+     "source_ids": [
+      "math:2025r:0516"
+     ],
+     "check": {
+      "status": "revised",
+      "type": "replace",
+      "text_2022": "对于简单物体，",
+      "page_2022": 40,
+      "changes": [
+       {
+        "del": "",
+        "ins": "6）"
+       }
+      ]
+     },
+     "example_refs": [
+      34
+     ],
+     "legacy_codes": [
+      "MA-D3-GE-005"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-01.7",
+     "section": "内容要求",
+     "text": "在图形认识与测量的过程中，进一步形成量感、空间观念和几何直观。",
+     "pages": [
+      36
+     ],
+     "source_ids": [
+      "math:2025r:0517"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-GE-006"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
      "text": "探索并说明三角形任意两边之和大于第三边的道理；通过对图形的操作，感知三角形内角和是180°，能根据已知两个角的度数求出第三个角的度数。",
      "pages": [
       36
@@ -1419,14 +2518,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-GE-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-01.2",
-     "section": "学业要求",
      "text": "会计算平行四边形、三角形、梯形的面积，能用相应公式解决实际问题。",
      "pages": [
       36
@@ -1437,14 +2531,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-GE-002"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-01.3",
-     "section": "学业要求",
      "text": "会用圆规画圆，能描述圆和扇形的特征；知道圆的周长、半径和直径，了解圆的周长与其直径之比是一个定值，认识圆周率；会计算圆的周长和面积，能用相应公式解决简单的实际问题。",
      "pages": [
       36,
@@ -1459,12 +2548,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-01.4",
-     "section": "学业要求",
      "text": "认识长方体、正方体和圆柱，能说出这些图形的特征，能辨认这些图形的展开图，会计算这些图形的体积和表面积；认识圆锥，能说出圆锥的特征，会计算圆锥的体积；能用相应公式解决简单的实际问题，形成空间观念和初步的应用意识。",
      "pages": [
       37
@@ -1477,14 +2563,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-GE-003"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-01.5",
-     "section": "学业要求",
      "text": "能说出面积单位千米²、公顷和体积单位米³、分米³、厘米³，以及容积单位升、毫升，能进行单位换算，能选择合适单位描述实际问题。",
      "pages": [
       37
@@ -1495,14 +2576,9 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-GE-004"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-01.6",
-     "section": "学业要求",
      "text": "对于简单物体，能辨认不同方向（前面、侧面、上面）的形状图，能把观察的方向与相应形状图对应起来，形成空间观念。",
      "pages": [
       37
@@ -1516,11 +2592,7 @@
      "example_refs": [
       34
      ],
-     "legacy_codes": [
-      "MA-D3-GE-005",
-      "MA-D3-GE-006"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -1539,7 +2611,7 @@
    "level1": "图形与几何",
    "level2": "图形的位置与运动",
    "title": "图形的位置与运动（5–6 年级）",
-   "statement": "用方向、距离和有序数对确定点的位置，认识比例尺，在方格纸上画出图形平移、旋转、放大或缩小后的图形，补全轴对称图形，形成空间观念、几何直观和推理意识。",
+   "statement": "根据方向和距离确定物体的位置，用有序数对表示点的位置，了解比例尺，在方格纸上进行简单图形的平移、旋转、放大或缩小，补全简单的轴对称图形，欣赏和设计简单图案，形成空间观念。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1548,14 +2620,14 @@
    "indicators": [
     {
      "code": "MA-S3-GG-02.1",
-     "section": "学业要求",
-     "text": "能根据指定参照点的具体方向和距离描述物体所处位置；能在熟悉的情境中，描述简单的路线图，形成几何直观。",
+     "section": "内容要求",
+     "text": "能根据参照点的方向和距离确定物体的位置；会在实际情境中，描述简单的路线图。",
      "pages": [
-      37
+      36
      ],
      "source_ids": [
-      "math:2025r:0537",
-      "math:2025r:0538"
+      "math:2025r:0518",
+      "math:2025r:0519"
      ],
      "check": {
       "status": "verified"
@@ -1570,7 +2642,99 @@
     },
     {
      "code": "MA-S3-GG-02.2",
-     "section": "学业要求",
+     "section": "内容要求",
+     "text": "能用有序数对（限于自然数）表示点的位置，理解有序数对与方格纸上点的对应关系。",
+     "pages": [
+      36
+     ],
+     "source_ids": [
+      "math:2025r:0520"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      36
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-02.3",
+     "section": "内容要求",
+     "text": "了解比例尺，能利用方格纸按比例将简单图形放大或缩小。",
+     "pages": [
+      36
+     ],
+     "source_ids": [
+      "math:2025r:0521"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-GE-009"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-02.4",
+     "section": "内容要求",
+     "text": "能在方格纸上进行简单图形的平移和旋转；认识轴对称图形和对称轴，能在方格纸上补全简单的轴对称图形。",
+     "pages": [
+      36
+     ],
+     "source_ids": [
+      "math:2025r:0522",
+      "math:2025r:0523"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-GE-010"
+     ],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-GG-02.5",
+     "section": "内容要求",
+     "text": "能从平移、旋转和轴对称的角度欣赏生活中的图案，能借助方格纸设计简单图案，感受数学美，形成空间观念。",
+     "pages": [
+      36
+     ],
+     "source_ids": [
+      "math:2025r:0524"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-GE-008",
+      "MA-D3-GE-011"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能根据指定参照点的具体方向和距离描述物体所处位置；能在熟悉的情境中，描述简单的路线图，形成几何直观。",
+     "pages": [
+      37
+     ],
+     "source_ids": [
+      "math:2025r:0537",
+      "math:2025r:0538"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      35
+     ],
+     "section": "学业要求"
+    },
+    {
      "text": "能在方格纸上用有序数对（限于自然数）确定点的位置，理解有序数对与对应点的关系，形成空间观念。",
      "pages": [
       37
@@ -1584,15 +2748,9 @@
      "example_refs": [
       36
      ],
-     "legacy_codes": [
-      "MA-D3-GE-008",
-      "MA-D3-GE-011"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-02.3",
-     "section": "学业要求",
      "text": "认识比例尺，能说出比例尺的意义；在实际情境中，会按给定比例进行图上距离与实际距离的换算；能在方格纸上，按给定比例画出简单图形放大或缩小后的图形，形成空间观念和推理意识。",
      "pages": [
       37
@@ -1605,21 +2763,17 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [
-      "MA-D3-GE-009"
-     ],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-02.4",
-     "section": "学业要求",
-     "text": "能在方格纸上描述图形的位置，能辨别和想象简单图形平移、旋转后的图形，画出简单图形沿水平或垂直方向平移后的图形，以及旋转90°后的图形；能借助方格纸，了解图形平移、旋转的变化特征。",
+     "text": "能在方格纸上描述图形的位置，能辨别和想象简单图形平移、旋转后的图形，画出简单图形沿水平或垂直方向平移后的图形，以及旋转90°后的图形；能借助方格纸，了解图形平移、旋转的变化特征。知道轴对称图形的对称轴，能在方格纸上补全轴对称图形，形成推理意识。",
      "pages": [
       37
      ],
      "source_ids": [
       "math:2025r:0543",
-      "math:2025r:0544"
+      "math:2025r:0544",
+      "math:2025r:0545"
      ],
      "check": {
       "status": "ocr_doubt",
@@ -1631,33 +2785,12 @@
       ]
      },
      "example_refs": [
-      30
-     ],
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "MA-S3-GG-02.5",
-     "section": "学业要求",
-     "text": "知道轴对称图形的对称轴，能在方格纸上补全轴对称图形，形成推理意识。",
-     "pages": [
-      37
-     ],
-     "source_ids": [
-      "math:2025r:0545"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "example_refs": [
+      30,
       31
      ],
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-GG-02.6",
-     "section": "学业要求",
      "text": "对给定的简单图形，能用平移、旋转和轴对称的方法，在方格纸上设计图案，并能说出设计图案与简单图形的关系。",
      "pages": [
       37
@@ -1668,8 +2801,7 @@
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -1697,13 +2829,30 @@
    "indicators": [
     {
      "code": "MA-S3-SP-01.1",
-     "section": "学业要求",
-     "text": "能根据问题的需要，从报纸、杂志、电视、互联网等媒体上获取数据，或者通过其他合适的方式获取数据，能把数据整理成条形统计图、折线统计图，知道条形统计图、折线统计图和扇形统计图的功能，会解释统计图表达的意义，能根据结果作出简单的判断和预测。",
+     "section": "内容要求",
+     "text": "根据实际问题需要，经历数据收集、整理和分析的过程，能合理述说数据分析的结论。",
      "pages": [
-      43
+      42
      ],
      "source_ids": [
-      "math:2025r:0620"
+      "math:2025r:0610"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-SP-01.2",
+     "section": "内容要求",
+     "text": "认识折线统计图、扇形统计图；会用条形统计图、折线统计图呈现相关数据，解释所表达的意义。",
+     "pages": [
+      42
+     ],
+     "source_ids": [
+      "math:2025r:0611",
+      "math:2025r:0612"
      ],
      "check": {
       "status": "verified"
@@ -1714,14 +2863,67 @@
      "examples": []
     },
     {
-     "code": "MA-S3-SP-01.2",
-     "section": "学业要求",
-     "text": "能在真实情境中理解百分数的统计意义，解决与百分数有关的简单问题。",
+     "code": "MA-S3-SP-01.3",
+     "section": "内容要求",
+     "text": "能从各种媒体中获得所需要的数据，读懂其中的简单统计图表。",
      "pages": [
       43
      ],
      "source_ids": [
-      "math:2025r:0621"
+      "math:2025r:0615"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      44
+     ],
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-SP-01.4",
+     "section": "内容要求",
+     "text": "结合具体情境，探索百分数的意义，能解决与百分数有关的简单实际问题，感受百分数的统计意义。",
+     "pages": [
+      43
+     ],
+     "source_ids": [
+      "math:2025r:0616"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-SP-01.5",
+     "section": "内容要求",
+     "text": "在简单的实际情境中，应用统计图表或百分数，形成数据意识和初步的应用意识。",
+     "pages": [
+      43
+     ],
+     "source_ids": [
+      "math:2025r:0617"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能根据问题的需要，从报纸、杂志、电视、互联网等媒体上获取数据，或者通过其他合适的方式获取数据，能把数据整理成条形统计图、折线统计图，知道条形统计图、折线统计图和扇形统计图的功能，会解释统计图表达的意义，能根据结果作出简单的判断和预测。能在真实情境中理解百分数的统计意义，解决与百分数有关的简单问题。能在认识及应用统计图表和百分数的过程中，形成数据意识，发展应用意识。",
+     "pages": [
+      43
+     ],
+     "source_ids": [
+      "math:2025r:0620",
+      "math:2025r:0621",
+      "math:2025r:0622"
      ],
      "check": {
       "status": "verified"
@@ -1729,24 +2931,7 @@
      "example_refs": [
       45
      ],
-     "legacy_codes": [],
-     "examples": []
-    },
-    {
-     "code": "MA-S3-SP-01.3",
-     "section": "学业要求",
-     "text": "能在认识及应用统计图表和百分数的过程中，形成数据意识，发展应用意识。",
-     "pages": [
-      43
-     ],
-     "source_ids": [
-      "math:2025r:0622"
-     ],
-     "check": {
-      "status": "verified"
-     },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -1765,7 +2950,7 @@
    "level1": "统计与概率",
    "level2": "随机现象发生的可能性",
    "title": "随机现象发生的可能性（5–6 年级）",
-   "statement": "列出简单随机现象中所有可能发生的结果，判断随机现象发生可能性的大小。",
+   "statement": "通过实例感受简单的随机现象，对简单随机现象发生可能性的大小作出定性描述。",
    "statement_source": "kebiao_summary",
    "statement_section": null,
    "statement_pages": [],
@@ -1774,13 +2959,13 @@
    "indicators": [
     {
      "code": "MA-S3-SP-02.1",
-     "section": "学业要求",
-     "text": "能列举生活中的随机现象，列出简单随机现象中所有可能发生的结果，判断简单随机现象发生可能性的大小。",
+     "section": "内容要求",
+     "text": "通过实例感受简单的随机现象及其结果发生的可能性。",
      "pages": [
       43
      ],
      "source_ids": [
-      "math:2025r:0623"
+      "math:2025r:0618"
      ],
      "check": {
       "status": "verified"
@@ -1790,19 +2975,37 @@
     },
     {
      "code": "MA-S3-SP-02.2",
-     "section": "学业要求",
-     "text": "对于现实生活中的一些简单问题，能根据数据提供的信息，判断随机现象发生的可能性。",
+     "section": "内容要求",
+     "text": "在实际情境中，对一些简单随机现象发生可能性的大小作出定性描述。",
      "pages": [
       43
      ],
      "source_ids": [
+      "math:2025r:0619"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "legacy_codes": [
+      "MA-D3-ST-003"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能列举生活中的随机现象，列出简单随机现象中所有可能发生的结果，判断简单随机现象发生可能性的大小。对于现实生活中的一些简单问题，能根据数据提供的信息，判断随机现象发生的可能性。",
+     "pages": [
+      43
+     ],
+     "source_ids": [
+      "math:2025r:0623",
       "math:2025r:0624"
      ],
      "check": {
       "status": "verified"
      },
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],
@@ -1821,14 +3024,14 @@
    "level1": "综合与实践",
    "level2": "综合与实践",
    "title": "综合与实践（5–6 年级）",
-   "statement": "能够积极参与活动，在活动中能独立思考问题，主动与他人交流，经历实地测量、收集素材、调查研究、解决问题的过程，提升思考问题的能力，积累根据解决问题的需要合理选择策略和方法的经验，形成模型意识与初步的应用意识和创新意识。",
+   "statement": "第三学段综合与实践包括主题活动和项目学习，涉及“了解负数”等数学知识的学习，在活动中综合运用数学及其他学科知识解决问题，提高应用能力。",
    "statement_source": "official",
-   "statement_section": "学业要求",
+   "statement_section": "内容要求",
    "statement_pages": [
-    53
+    52
    ],
    "statement_source_ids": [
-    "math:2025r:0772"
+    "math:2025r:0760"
    ],
    "statement_check": {
     "status": "verified"
@@ -1836,8 +3039,135 @@
    "indicators": [
     {
      "code": "MA-S3-IP-01.1",
-     "section": "学业要求",
-     "text": "在真实情境中，通过具体事例体会相反意义的量，如温度、海拔等，能表达具体情境中负数的实际意义，能通过对多个事例的归纳、比较，感悟负数可以表达与正数相反意义的量。",
+     "section": "内容要求",
+     "text": "在熟悉的情境中了解具有相反意义的数量，知道负数在情境中表达的具体意义，感悟这些负数可以表达与正数意义相反的量，进一步发展数感。",
+     "pages": [
+      52
+     ],
+     "source_ids": [
+      "math:2025r:0761"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      59
+     ],
+     "label": "如何表达具有相反意义的量",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-IP-01.2",
+     "section": "内容要求",
+     "text": "在实际情境中，综合应用比例尺、方向、位置、测量等知识，绘制校园平面简图，标明重要场所；交流绘制成果，反思绘制过程，形成初步的应用意识和创新意识。",
+     "pages": [
+      53
+     ],
+     "source_ids": [
+      "math:2025r:0762",
+      "math:2025r:0763"
+     ],
+     "check": {
+      "status": "ocr_doubt",
+      "changes": [
+       {
+        "del": "知",
+        "ins": "纽"
+       }
+      ]
+     },
+     "example_refs": [
+      60
+     ],
+     "label": "校园平面图",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-IP-01.3",
+     "section": "内容要求",
+     "text": "收集重大体育赛事的信息、某项体育比赛的规则、某运动员的技术数据等素材，提出数学问题，设计问题解决方案；在问题解决的过程中，形成发现、提出、分析、解决问题的能力。",
+     "pages": [
+      53
+     ],
+     "source_ids": [
+      "math:2025r:0764",
+      "math:2025r:0765"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      61
+     ],
+     "label": "体育中的数学",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-IP-01.4",
+     "section": "内容要求",
+     "text": "调查了解人体每日营养需求，几类主要食物的营养成分，感受合理膳食的重要性；调查学校餐厅或自己家庭一周午餐食谱的营养构成情况，提出建议；开展独立活动或小组活动，设计一周合理的营养午餐食谱；形成重视调查研究、合理设计规划的科学态度。",
+     "pages": [
+      53
+     ],
+     "source_ids": [
+      "math:2025r:0766",
+      "math:2025r:0767",
+      "math:2025r:0768",
+      "math:2025r:0769"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      62
+     ],
+     "label": "营养午餐",
+     "legacy_codes": [],
+     "examples": []
+    },
+    {
+     "code": "MA-S3-IP-01.5",
+     "section": "内容要求",
+     "text": "调查了解生活中人们使用淡水的习惯及用量，结合淡水资源分布、中国人均淡水占有量、城市生活用水的处理等信息，发现、提出并解决问题；制订校园或家庭节水方案，尝试设计节水工具或方法，提高环保意识，形成初步的应用意识和创新意识。",
+     "pages": [
+      53
+     ],
+     "source_ids": [
+      "math:2025r:0770",
+      "math:2025r:0771"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "example_refs": [
+      63
+     ],
+     "label": "水是生命之源",
+     "legacy_codes": [
+      "MA-D3-PR-001"
+     ],
+     "examples": []
+    }
+   ],
+   "requirements": [
+    {
+     "text": "能够积极参与活动，在活动中能独立思考问题，主动与他人交流，经历实地测量、收集素材、调查研究、解决问题的过程，提升思考问题的能力，积累根据解决问题的需要合理选择策略和方法的经验，形成模型意识与初步的应用意识和创新意识。",
+     "pages": [
+      53
+     ],
+     "source_ids": [
+      "math:2025r:0772"
+     ],
+     "check": {
+      "status": "verified"
+     },
+     "section": "学业要求"
+    },
+    {
+     "text": "如何表达具有相反意义的量。在真实情境中，通过具体事例体会相反意义的量，如温度、海拔等，能表达具体情境中负数的实际意义，能通过对多个事例的归纳、比较，感悟负数可以表达与正数相反意义的量。",
      "pages": [
       53
      ],
@@ -1848,14 +3178,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "如何表达具有相反意义的量",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-IP-01.2",
-     "section": "学业要求",
-     "text": "结合本校校园的实际情况，能制订比较合理的测量方案和绘图比例；能理解所需要的数学和其他学科的知识，在教师指导下，积极有序展开测量；能按校园的方位和场所的位置，依据绘图比例绘制简单的校园平面图；能解释绘图的原则，在交流中评价与反思；提升规划能力，积累实践经验。",
+     "text": "校园平面图。结合本校校园的实际情况，能制订比较合理的测量方案和绘图比例；能理解所需要的数学和其他学科的知识，在教师指导下，积极有序展开测量；能按校园的方位和场所的位置，依据绘图比例绘制简单的校园平面图；能解释绘图的原则，在交流中评价与反思；提升规划能力，积累实践经验。",
      "pages": [
       54
      ],
@@ -1870,14 +3196,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "校园平面图",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-IP-01.3",
-     "section": "学业要求",
-     "text": "能结合自己的兴趣，确定所要研究的关于体育的内容与范围；会查找相关资料，提出有价值的数学问题；在教师指导下，能与他人交流合作，运用数学或其他学科的知识解决问题；能积极参与小组间的交流，说明自己小组的问题解决过程，理解其他小组所解决的问题和问题解决的思路；感悟数学在体育中的作用，提高学习数学的兴趣。",
+     "text": "体育中的数学。能结合自己的兴趣，确定所要研究的关于体育的内容与范围；会查找相关资料，提出有价值的数学问题；在教师指导下，能与他人交流合作，运用数学或其他学科的知识解决问题；能积极参与小组间的交流，说明自己小组的问题解决过程，理解其他小组所解决的问题和问题解决的思路；感悟数学在体育中的作用，提高学习数学的兴趣。",
      "pages": [
       54
      ],
@@ -1892,14 +3214,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "体育中的数学",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-IP-01.4",
-     "section": "学业要求",
-     "text": "在对人体营养需求和食物营养物质的调查研究中，进一步理解百分数的意义；会用扇形统计图整理调查结果，分析如何实现营养均衡；经历一周营养午餐食谱的设计过程，感悟在实际情境中方案的形成过程；形成重视调查研究、合理设计规划的科学态度。",
+     "text": "营养午餐。在对人体营养需求和食物营养物质的调查研究中，进一步理解百分数的意义；会用扇形统计图整理调查结果，分析如何实现营养均衡；经历一周营养午餐食谱的设计过程，感悟在实际情境中方案的形成过程；形成重视调查研究、合理设计规划的科学态度。",
      "pages": [
       54
      ],
@@ -1913,14 +3231,10 @@
      "check": {
       "status": "verified"
      },
-     "label": "营养午餐",
-     "legacy_codes": [],
-     "examples": []
+     "section": "学业要求"
     },
     {
-     "code": "MA-S3-IP-01.5",
-     "section": "学业要求",
-     "text": "能合作设计生活中用水情况的调查方案，并展开调查，在调查中进一步优化方案；会查找与淡水资源相关的资料，从资料和实地走访中筛选需要的信息，提出问题，确定解决问题的思路，提高应用意识；根据问题解决中的发现和收获，制订节水方案，尝试设计节水工具或方法，培养创新意识；在问题解决中加深对水资源保护等社会问题的关注与理解。",
+     "text": "水是生命之源。能合作设计生活中用水情况的调查方案，并展开调查，在调查中进一步优化方案；会查找与淡水资源相关的资料，从资料和实地走访中筛选需要的信息，提出问题，确定解决问题的思路，提高应用意识；根据问题解决中的发现和收获，制订节水方案，尝试设计节水工具或方法，培养创新意识；在问题解决中加深对水资源保护等社会问题的关注与理解。",
      "pages": [
       54
      ],
@@ -1940,11 +3254,7 @@
        }
       ]
      },
-     "label": "水是生命之源",
-     "legacy_codes": [
-      "MA-D3-PR-001"
-     ],
-     "examples": []
+     "section": "学业要求"
     }
    ],
    "guidance": [],

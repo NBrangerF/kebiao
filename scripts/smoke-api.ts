@@ -164,7 +164,7 @@ const checks: SmokeCheck[] = [
             const data = expectObject(getData(payload), 'Expected lesson plan context')
             assert(expectObject(data.lesson, 'Expected lesson').title === '分数的基本性质', 'Expected the lesson 分数的基本性质')
             assert(expectArray(data.standards, 'Expected standards').length >= 1, 'Expected the lesson to have standards')
-            assert(expectArray(data.ai_points, 'Expected ai_points').includes('MA-S3-NA-01.3'), 'Expected the pre-judged 要点 MA-S3-NA-01.3')
+            assert(expectArray(data.ai_points, 'Expected ai_points').includes('MA-S3-NA-01.2'), 'Expected the pre-judged 要点 MA-S3-NA-01.2')
         }
     },
     {
