@@ -15,16 +15,32 @@ import { usePageMeta } from '../seo/usePageMeta.js'
 import styles from './StandardV2Page.module.css'
 import { useMyBook } from '../features/mybook/myBook.js'
 import { trackUmamiEvent } from '../observability/umamiTelemetry.js'
+import { standardPdfHref } from '../data/standardPdfs.js'
 
 const pagesLabel = pages => (pages?.length ? `课标第 ${pages.join('、')} 页` : '')
 
-function SourceLine({ section, pages, check, graph, withPages = true }) {
-    const parts = ['课标原文', section, withPages ? pagesLabel(pages) : ''].filter(Boolean)
+// The page as a link into the official PDF when that subject's page offset has been checked (src/data/standardPdfs.js)
+function PdfLink({ code, pages, className, children }) {
+    const href = standardPdfHref(subjectOfCode(code), pages?.[0])
+    if (!href) return children
+    return (
+        <a className={`${styles.pdfLink} ${className || ''}`} href={href} target="_blank" rel="noopener" onClick={() => trackUmamiEvent('standard_pdf_open', { standard_code: standardCodeOf(code) })}>
+            {children}
+        </a>
+    )
+}
+
+function SourceLine({ code, section, pages, check, graph, withPages = true }) {
     const status = statusLabel(check)
+    const pdfStatus = check?.status === 'ocr_doubt' || check?.status === 'table'
+    const page = withPages ? pagesLabel(pages) : ''
     return (
         <p className={styles.source}>
-            {parts.join(' · ')}
-            {status ? <span className={`${styles.flag} ${styles[check.status] || ''}`}>{status}</span> : null}
+            <span>
+                {['课标原文', section].filter(Boolean).join(' · ')}
+                {page ? <>{' · '}<PdfLink code={code} pages={pages}>{page}</PdfLink></> : null}
+            </span>
+            {status ? <span className={`${styles.flag} ${styles[check.status] || ''}`}>{pdfStatus ? <PdfLink code={code} pages={pages}>{status}</PdfLink> : status}</span> : null}
             {graph ? <Link className={styles.graphLink} to={graph}>前后联系 →</Link> : null}
         </p>
     )
@@ -104,7 +120,7 @@ function Indicator({ item, subjectName, dimmed, targeted, checks = 0, presentTo 
             ) : null}
             <p className={styles.indicatorText}><span ref={textRef}>{revised ? withAdditions(item.text, item.check.added) : item.text}</span> <CopyIndicatorButton item={item} subjectName={subjectName} textRef={textRef} /></p>
             {item.official_examples ? <p className={styles.officialExample}>{item.official_examples}</p> : null}
-            <SourceLine section={item.section} pages={item.pages} check={item.check} withPages={false} graph={`/knowledge-graph/${subjectOfCode(item.code)}?focus=${item.code}`} />
+            <SourceLine code={item.code} section={item.section} pages={item.pages} check={item.check} withPages={false} graph={`/knowledge-graph/${subjectOfCode(item.code)}?focus=${item.code}`} />
             {checks && presentTo ? <p className={styles.checkLink}>这条要点有 {checks} 道诊断题 · <Link to={presentTo} onClick={() => trackUmamiEvent('checks_open', { where: 'standard' })}>放映</Link></p> : null}
             {item.examples.length ? (
                 <details className={styles.examples}>
@@ -118,7 +134,7 @@ function Indicator({ item, subjectName, dimmed, targeted, checks = 0, presentTo 
                 </p>
             ) : null}
             </div>
-            <span className={styles.indicatorPage} aria-label={item.pages?.length ? pagesLabel(item.pages) : undefined}>{item.pages?.length ? `p.${pageSpan(item.pages)}` : ''}</span>
+            <span className={styles.indicatorPage} aria-label={item.pages?.length ? pagesLabel(item.pages) : undefined}>{item.pages?.length ? <PdfLink code={item.code} pages={item.pages}>{`p.${pageSpan(item.pages)}`}</PdfLink> : ''}</span>
         </li>
     )
 }
@@ -129,7 +145,7 @@ const sectionOf = (items, fallback) => {
     return sections.length === 1 ? sections[0] : fallback
 }
 
-function OfficialList({ title, items, id }) {
+function OfficialList({ title, items, id, code }) {
     if (!items?.length) return null
     return (
         <Sec id={id} label={<h2>{title}</h2>}>
@@ -137,7 +153,7 @@ function OfficialList({ title, items, id }) {
                 {items.map((item, k) => (
                     <li key={k}>
                         <p>{item.text}</p>
-                        <SourceLine section={item.section} pages={item.pages} check={item.check} />
+                        <SourceLine code={code} section={item.section} pages={item.pages} check={item.check} />
                     </li>
                 ))}
             </ul>
@@ -530,7 +546,8 @@ export default function StandardV2Page() {
                                 <p className={styles.statement}>{standard.statement}</p>
                                 <p className={styles.statementSource}>
                                     {standard.name_source === 'kebiao' ? '标准名为 kebiao 整理 · ' : ''}
-                                    {['标准句为课标原文', standard.statement_section, pagesLabel(standard.statement_pages)].filter(Boolean).join(' · ')}
+                                    {['标准句为课标原文', standard.statement_section].filter(Boolean).join(' · ')}
+                                    {standard.statement_pages?.length ? <>{' · '}<PdfLink code={standard.code} pages={standard.statement_pages}>{pagesLabel(standard.statement_pages)}</PdfLink></> : null}
                                 </p>
                             </>
                         ) : (
@@ -607,9 +624,9 @@ export default function StandardV2Page() {
                     ))}
                 </Sec>
 
-                <OfficialList title={sectionOf(standard.intro, '学习任务群说明')} items={standard.intro} id="standard-intro" />
-                <OfficialList title={sectionOf(standard.requirements, '学业要求')} items={standard.requirements} id="standard-requirements" />
-                <OfficialList title={sectionOf(standard.guidance, '教学提示')} items={standard.guidance} id="standard-guidance" />
+                <OfficialList title={sectionOf(standard.intro, '学习任务群说明')} items={standard.intro} id="standard-intro" code={standard.code} />
+                <OfficialList title={sectionOf(standard.requirements, '学业要求')} items={standard.requirements} id="standard-requirements" code={standard.code} />
+                <OfficialList title={sectionOf(standard.guidance, '教学提示')} items={standard.guidance} id="standard-guidance" code={standard.code} />
 
                 {standard.examples.length ? (
                     <Sec id="standard-examples" label={<><h2>表现示例</h2><p className={styles.labNote}>kebiao 早先整理的条目，概括了本单元的学习表现，不是课标原文</p></>}>
@@ -632,7 +649,7 @@ export default function StandardV2Page() {
 
                 <footer className={styles.footnote}>
                     <p>{subject.source_note}</p>
-                    <p>页码为修订版扫描件页码。标「识别存疑」或「表格重建」的文字由扫描件识别整理，请以官方 PDF 为准。</p>
+                    <p>页码为修订版扫描件页码；点页码可打开 2022 年版官方 PDF 的对应位置（修订版改过的句子以修订版为准，个别页可能差一页）。标「识别存疑」或「表格重建」的文字由扫描件识别整理，请以官方 PDF 为准。</p>
                 </footer>
             </div>
         </article>

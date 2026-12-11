@@ -32,7 +32,9 @@ const EVENT_PROPERTIES = Object.freeze({
     lesson_plan_failed: ['reason'],
     // 12-11: 课堂诊断 demoted; count where its questions still get opened
     checks_open: ['where'],
-    indicator_copy: ['code']
+    indicator_copy: ['code'],
+    home_book_open: ['state'],
+    standard_pdf_open: ['standard_code']
 })
 
 export const UMAMI_EVENTS = Object.freeze(Object.keys(EVENT_PROPERTIES))

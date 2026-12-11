@@ -492,6 +492,18 @@ button.badge:focus-visible {
     font-size: 12px;
 }
 
+.pdfLink {
+    color: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.pdfLink:hover,
+.pdfLink:focus-visible {
+    color: var(--kb-moon);
+    text-decoration-style: solid;
+}
+
 /* 知识图谱: this 要点 in the middle, what it builds on and what builds on it */
 .graphLink {
     color: var(--kb-mist);

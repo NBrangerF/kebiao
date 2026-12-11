@@ -938,7 +938,7 @@ export default function LessonPlanPage() {
 
             <p className="sr-only" role="status">{status}</p>
             {inWeChat() && ((unitPlan && isUnit) || plan?.process) ? <p className={styles.inAppNote}>微信里不能直接下载：点右上角「···」选「在浏览器打开」，或用「复制全文」</p> : null}
-            {unitPlan && isUnit ? <UnitDocument plan={unitPlan} edition={edition} subject={subject} onCopy={async () => setCopied(await copyText(unitToText(unitPlan)))} copied={copied} /> : null}
+            {unitPlan && isUnit ? <UnitDocument plan={unitPlan} edition={edition} subject={subject} unitId={unitId} onCopy={async () => setCopied(await copyText(unitToText(unitPlan)))} copied={copied} /> : null}
             {/* the 说课稿/试讲稿/练习 buttons sit at the plan's head; their errors show right above it */}
             {plan && talkError ? <p className={styles.error} role="alert">{talkError}</p> : null}
             {plan ? <PlanDocument plan={plan} done={!busy && Boolean(plan.process)} writing={busy} onCopy={copy} copied={copied} onTalk={makeTalk} talking={talking} onPractice={retryPractice} onContinue={continuePlan} onEdit={editPlan} latest={latestPlan} /> : null}
@@ -1104,15 +1104,27 @@ function StageLinks({ objectives, assessments }) {
     )
 }
 
+// a typed list goes back to the plan's own list: 「；」 splits 突破难点 and 前置知识
+const splitList = (text, pattern = /[；;]/u) => {
+    const items = text.split(pattern).map(item => item.trim()).filter(Boolean)
+    return items.length ? items : undefined
+}
+// 环节 minutes are stored as numbers (简案 adds them up): the leading whole number, else the old value comes back
+const minutesOf = text => {
+    const value = Number.parseInt(text, 10)
+    return value > 0 && value < 1000 ? value : undefined
+}
+
 // a drafted line the teacher can change in place: saved on leaving it, so 下载 Word and 复制 carry the change. Keyed by
 // its text, a saved change mounts afresh instead of patching what the typing left. Enter ends the line (not while an
-// input method is still choosing characters); in 板书 (`lines`) it starts a new one. Left empty, it goes back.
+// input method is still choosing characters); in 板书 (`lines`) it starts a new one. Left empty, or refused by onSave
+// (it returns false), it goes back.
 function Editable({ text, onSave, lines = false }) {
     if (!onSave || typeof text !== 'string') return text
     const save = event => {
         const value = event.currentTarget.innerText.replace(/\u00a0/gu, ' ').replace(/\n{3,}/gu, '\n\n').trim()
         if (!value) event.currentTarget.textContent = text
-        else if (value !== text.trim()) onSave(lines ? value : value.replace(/\s*\n\s*/gu, ' '))
+        else if (value !== text.trim() && onSave(lines ? value : value.replace(/\s*\n\s*/gu, ' ')) === false) event.currentTarget.textContent = text
     }
     const onKeyDown = event => {
         if (event.key !== 'Enter' || lines || event.nativeEvent.isComposing || event.keyCode === 229) return
@@ -1120,6 +1132,12 @@ function Editable({ text, onSave, lines = false }) {
         event.currentTarget.blur()
     }
     return <span key={text} className={styles.editable} contentEditable suppressContentEditableWarning spellCheck={false} onBlur={save} onKeyDown={onKeyDown}>{text}</span>
+}
+
+// on a touch screen (no hover to show what is editable) each section head carries 「改」, which puts the cursor in the
+// section's first editable line
+function EditJump() {
+    return <button type="button" className={styles.editJump} aria-label="修改这一节" onClick={event => event.currentTarget.closest('section')?.querySelector('[contenteditable]')?.focus()}>改</button>
 }
 
 // 评价任务, numbered 评价 1, 2… as the 环节 heads cite them; on a phone each row stacks as a card with its labels
@@ -1144,7 +1162,7 @@ function AssessmentTable({ assessments, say, edit = () => null }) {
     )
 }
 
-function UnitDocument({ plan, edition, subject, onCopy, copied }) {
+function UnitDocument({ plan, edition, subject, unitId, onCopy, copied }) {
     const { unit, lesson, evidence, checks, unit_lessons: lessons, hours } = plan
     const say = idReader(unit.objectives, unit.assessments, lesson.subject_slug)
     // a unit row may join several textbook lessons (「分数的基本性质、约分」); each opens its own lesson plan
@@ -1163,7 +1181,7 @@ function UnitDocument({ plan, edition, subject, onCopy, copied }) {
             </div>
             <header className={styles.docHead}>
                 <p className={styles.aiBadge}>kebiao 起草 · 需老师修改</p>
-                <h2 id="lp-unit-title">单元整体设计：{unit.title || lesson.title}</h2>
+                <h2 id="lp-unit-title">单元整体设计：{unitId ? <Link to={`/textbook-units/${encodeURIComponent(unitId)}`} target="_blank" rel="noopener">{unit.title || lesson.title}</Link> : unit.title || lesson.title}</h2>
                 <p>{[lesson.subject_name, lesson.grade ? `${lesson.grade} 年级` : '', lesson.textbook_title ? `${lesson.edition_name || ''}${lesson.textbook_title}` : '', `共 ${hours} 课时`].filter(Boolean).join(' · ')}</p>
             </header>
             <section className={styles.checks} aria-label="核验">
@@ -1424,7 +1442,12 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
     }
     const say = idReader(frame?.objectives, frame?.assessments, lesson.subject_slug)
     // once the draft is done its text can be changed in place; `edit(path)` saves one line of it
-    const edit = done && onEdit ? path => text => onEdit(path, text) : () => null
+    // a converter turns the typed text into what the plan stores (a list, a number); undefined refuses the change
+    const edit = done && onEdit ? (path, convert) => text => {
+        const value = convert ? convert(text) : text
+        if (value === undefined) return false
+        onEdit(path, value)
+    } : () => null
     const metaLine = [lesson.subject_name, lesson.grade ? `${lesson.grade} 年级` : '', lesson.textbook_title ? `${lesson.edition_name || ''}${lesson.textbook_title}` : '', meta ? `第 ${meta.lesson_index} 课时（共 ${meta.lesson_count} 课时）· ${meta.period_minutes} 分钟` : '', meta?.class_size ? `约 ${meta.class_size} 人` : '', meta?.lesson_type || ''].filter(Boolean).join(' · ')
     const hasPractice = Boolean(practice?.items?.length || (process && done && onPractice))
     const jump = [
@@ -1481,7 +1504,7 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
                 <p className={styles.aiBadge}>kebiao 起草 · 需老师修改</p>
                 <h2 id="lp-doc-title">{frame?.title || lesson.title}</h2>
                 <p>{metaLine}</p>
-                {done && onEdit ? <p className={styles.editHint}>点文字可直接修改，下载 Word 和复制全文都按改后的内容</p> : null}
+                {done && onEdit ? <p className={styles.editHint}>带虚线的文字都能直接改，点一下就行。改动只存在这台设备上，下载 Word、简案和复制全文都按改后的内容</p> : null}
             </header>
             <JumpRow items={jump} />
 
@@ -1497,7 +1520,7 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
             {frame ? (
                 <>
                     <section id="lp-sec-objectives">
-                        <h3>二、教学目标</h3>
+                        <h3>二、教学目标{done && onEdit ? <EditJump /> : null}</h3>
                         <ol className={styles.objectives}>
                             {frame.objectives.map(item => (
                                 <li key={item.id}>
@@ -1508,26 +1531,26 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
                         </ol>
                     </section>
                     <section id="lp-sec-keys">
-                        <h3>三、教学重点与难点</h3>
+                        <h3>三、教学重点与难点{done && onEdit ? <EditJump /> : null}</h3>
                         <div className={styles.twoCol}>
                             <div><h4>教学重点</h4><ul>{frame.key_points.map((text, index) => <li key={text}><Editable text={say(text)} onSave={edit(['frame', 'key_points', index])} /></li>)}</ul></div>
                             <div><h4>教学难点</h4><ul>{frame.difficult_points.map((text, index) => <li key={text}><Editable text={say(text)} onSave={edit(['frame', 'difficult_points', index])} /></li>)}</ul></div>
                         </div>
-                        {frame.strategies?.length ? <p className={styles.strategies}><b>突破难点：</b>{say(frame.strategies.join('；'))}</p> : null}
+                        {frame.strategies?.length ? <p className={styles.strategies}><b>突破难点：</b><Editable text={say(frame.strategies.join('；'))} onSave={edit(['frame', 'strategies'], splitList)} /></p> : null}
                     </section>
                     <section id="lp-sec-learners">
-                        <h3>四、学情分析</h3>
+                        <h3>四、学情分析{done && onEdit ? <EditJump /> : null}</h3>
                         <p><Editable text={say(frame.learner_analysis)} onSave={edit(['frame', 'learner_analysis'])} /></p>
-                        {frame.prior_knowledge.length ? <p><b>前置知识：</b>{frame.prior_knowledge.join('；')}</p> : null}
+                        {frame.prior_knowledge.length ? <p><b>前置知识：</b><Editable text={frame.prior_knowledge.join('；')} onSave={edit(['frame', 'prior_knowledge'], splitList)} /></p> : null}
                         {frame.misconceptions.length ? (
                             <dl className={styles.misconceptions}>
-                                {frame.misconceptions.map(item => <div key={item.text}><dt>常见误解：{item.text}</dt><dd>应对：{say(item.response)}</dd></div>)}
+                                {frame.misconceptions.map((item, index) => <div key={item.text}><dt>常见误解：<Editable text={item.text} onSave={edit(['frame', 'misconceptions', index, 'text'])} /></dt><dd>应对：<Editable text={say(item.response)} onSave={edit(['frame', 'misconceptions', index, 'response'])} /></dd></div>)}
                             </dl>
                         ) : null}
                         {frame.keywords.length ? <p><b>关键词：</b>{frame.keywords.map(item => `${item.term}（${item.definition}）`).join('；')}</p> : null}
                     </section>
                     <section id="lp-sec-assessments">
-                        <h3>五、评价任务</h3>
+                        <h3>五、评价任务{done && onEdit ? <EditJump /> : null}</h3>
                         <AssessmentTable assessments={frame.assessments} say={say} edit={edit} />
                     </section>
                 </>
@@ -1537,17 +1560,17 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
                 <>
                     {process.materials.length || process.safety.length ? (
                         <section>
-                            <h3>六、教学准备</h3>
-                            {process.materials.length ? <p>{process.materials.join('、')}</p> : null}
+                            <h3>六、教学准备{done && onEdit ? <EditJump /> : null}</h3>
+                            {process.materials.length ? <p><Editable text={process.materials.join('、')} onSave={edit(['process', 'materials'], text => splitList(text, /[、；;]/u))} /></p> : null}
                             {process.safety.length ? <p className={styles.safety}><b>安全提示：</b>{process.safety.join('；')}</p> : null}
                         </section>
                     ) : null}
                     <section id="lp-sec-process">
-                        <h3>七、教学过程</h3>
+                        <h3>七、教学过程{done && onEdit ? <EditJump /> : null}</h3>
                         <ol className={styles.stages}>
                             {process.stages.map((stage, index) => (
                                 <li key={`${stage.name}-${index}`}>
-                                    <div className={styles.stageHead}><b>{stage.name}</b><span>{stage.minutes} 分钟</span>{stage.org ? <span className={styles.org}>{stage.org}</span> : null}<StageLinks objectives={stage.objective_ids} assessments={stage.assessment_ids} /></div>
+                                    <div className={styles.stageHead}><b><Editable text={stage.name} onSave={edit(['process', 'stages', index, 'name'])} /></b><span><Editable text={String(stage.minutes)} onSave={edit(['process', 'stages', index, 'minutes'], minutesOf)} /> 分钟</span>{stage.org ? <span className={styles.org}>{stage.org}</span> : null}<StageLinks objectives={stage.objective_ids} assessments={stage.assessment_ids} /></div>
                                     <dl>
                                         <div><dt>教师活动</dt><dd><Editable text={say(stage.teacher)} onSave={edit(['process', 'stages', index, 'teacher'])} /></dd></div>
                                         <div><dt>学生活动</dt><dd><Editable text={say(stage.students)} onSave={edit(['process', 'stages', index, 'students'])} /></dd></div>
@@ -1574,7 +1597,7 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
                     </section>
                     {practice?.items?.length ? (
                         <section id="lp-sec-practice">
-                            <h3>八、当堂练习与检测</h3>
+                            <h3>八、当堂练习与检测{done && onEdit ? <EditJump /> : null}</h3>
                             <ol className={styles.practice}>
                                 {practice.items.map((item, index) => (
                                     <li key={`${item.question}-${index}`}>
@@ -1592,8 +1615,8 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
                             <p className={styles.small}>这次没写出当堂练习。 <button type="button" className="btn btn-ghost" onClick={onPractice} disabled={Boolean(talking)}>{talking === 'practice' ? '正在写当堂练习…' : '再写一次'}</button></p>
                         </section>
                     ) : null}
-                    {process.board.length ? <section id="lp-sec-board"><h3>九、板书设计</h3><pre className={styles.board}><Editable lines text={process.board.map(say).join('\n')} onSave={done && onEdit ? text => onEdit(['process', 'board'], text.split('\n')) : null} /></pre></section> : null}
-                    {process.homework.length ? <section id="lp-sec-homework"><h3>十、作业设计</h3><ul>{process.homework.map((item, index) => <li key={item.task}><b>【{item.level}】</b><Editable text={say(item.task)} onSave={edit(['process', 'homework', index, 'task'])} />{item.minutes ? <small className={styles.minutes}>约 {item.minutes} 分钟</small> : null}</li>)}</ul></section> : null}
+                    {process.board.length ? <section id="lp-sec-board"><h3>九、板书设计{done && onEdit ? <EditJump /> : null}</h3><pre className={styles.board}><Editable lines text={process.board.map(say).join('\n')} onSave={done && onEdit ? text => onEdit(['process', 'board'], text.split('\n')) : null} /></pre></section> : null}
+                    {process.homework.length ? <section id="lp-sec-homework"><h3>十、作业设计{done && onEdit ? <EditJump /> : null}</h3><ul>{process.homework.map((item, index) => <li key={item.task}><b>【{item.level}】</b><Editable text={say(item.task)} onSave={edit(['process', 'homework', index, 'task'])} />{item.minutes ? <small className={styles.minutes}>约 {item.minutes} 分钟</small> : null}</li>)}</ul></section> : null}
                 </>
             ) : frame ? (writing ? <p className={styles.small}>正在写教学过程和当堂练习…</p> : (
                 <section>

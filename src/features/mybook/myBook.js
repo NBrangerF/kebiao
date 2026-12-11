@@ -5,6 +5,9 @@ import { useMemo, useSyncExternalStore } from 'react'
 // to name the book, plus the last lesson prepared from it.
 const KEY = 'kebiao.lessonPlan.lastBook'
 const EVENT = 'kebiao:mybook'
+// the last few books, most recent first (same device-only storage as 我的书)
+const RECENT_KEY = 'kebiao.lessonPlan.recentBooks'
+const RECENT_MAX = 3
 
 // The star-map's subject colours (public/data/starmap.json), for the book's spine.
 export const SPINE_COLORS = {
@@ -15,6 +18,25 @@ export const SPINE_COLORS = {
 
 function readRaw() {
     try { return window.localStorage.getItem(KEY) || '' } catch { return '' }
+}
+
+function readRecentRaw() {
+    try { return window.localStorage.getItem(RECENT_KEY) || '' } catch { return '' }
+}
+
+function parseRecent(raw) {
+    try {
+        const list = JSON.parse(raw || '[]')
+        return Array.isArray(list) ? list.filter(book => book && typeof book === 'object' && book.edition && book.subject && book.title) : []
+    } catch { return [] }
+}
+
+// put a book at the front of the recent list; a book without a title can't be named, so it is skipped
+function pushRecent(book) {
+    if (!book?.edition || !book?.subject || !book?.title) return
+    const { lesson, ...fields } = book
+    const list = [fields, ...parseRecent(readRecentRaw()).filter(item => item.edition !== fields.edition)].slice(0, RECENT_MAX)
+    try { window.localStorage.setItem(RECENT_KEY, JSON.stringify(list)) } catch { /* storage full or blocked: recents are optional */ }
 }
 
 export function readMyBook() {
@@ -38,6 +60,9 @@ export function saveMyBook(patch) {
     const raw = JSON.stringify(next)
     if (raw === readRaw()) return
     try { window.localStorage.setItem(KEY, raw) } catch { return }
+    // the book she is leaving (kept from before recents existed) and the one she is on
+    if (prev?.edition !== next.edition) pushRecent(prev)
+    pushRecent(next)
     window.dispatchEvent(new Event(EVENT))
 }
 
@@ -77,6 +102,16 @@ export function describeBook(book) {
         href: book.edition.startsWith('pf_') ? `/textbooks/${book.edition}/standards` : `/textbooks/${book.edition}`,
         color: SPINE_COLORS[book.subject_slug] || 'var(--kb-gold)'
     }
+}
+
+/** The books she opened last (at most 3, newest first, the current one included), described like 我的书. */
+export function recentBooks() {
+    return parseRecent(readRecentRaw()).map(describeBook).filter(Boolean)
+}
+
+export function useRecentBooks() {
+    const raw = useSyncExternalStore(subscribe, readRecentRaw, () => '')
+    return useMemo(() => parseRecent(raw).map(describeBook).filter(Boolean), [raw])
 }
 
 export function useMyBook() {

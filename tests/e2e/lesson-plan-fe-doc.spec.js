@@ -10,8 +10,10 @@ test('the plan toolbar: one primary 下载 Word, then 简案 and 复制全文, t
     const primary = plan.locator('.btn-primary')
     await expect(primary).toHaveCount(1)
     await expect(primary).toHaveText('下载 Word（详案）')
-    await expect(plan.getByRole('button', { name: '简案（上课用）' })).toBeVisible()
-    await expect(plan.getByRole('button', { name: '复制全文' })).toBeVisible()
+    // the toolbar and the 带走这份教案 row at the end both offer 简案 and 复制全文
+    await expect(plan.getByRole('button', { name: '简案（上课用）' }).first()).toBeVisible()
+    await expect(plan.getByRole('button', { name: '复制全文' })).toHaveCount(2)
+    await expect(plan.getByRole('button', { name: '复制全文' }).first()).toBeVisible()
     const folded = ['打印', '生成说课稿', '试讲稿 + 答辩', '听课观察表', '课后反思表']
     for (const name of folded) await expect(plan.getByRole('button', { name })).toBeHidden()
 

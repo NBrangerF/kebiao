@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, m } from 'motion/react'
 import { useSky } from '../features/starmap/SkyProvider.jsx'
-import { useMyBook } from '../features/mybook/myBook.js'
+import { useMyBook, useRecentBooks } from '../features/mybook/myBook.js'
 import { COLLECTIONS_EVENT, countSavedStandards } from '../data/collections.js'
 import KebiaoLogo from './KebiaoLogo.jsx'
 import { MINOR_LINKS, NAV_GROUPS, groupOf, isItemActive } from './navGroups.js'
@@ -47,7 +47,8 @@ function Header() {
     const menuButtonRef = useRef(null)
     const { openPalette } = useSky()
     const myBook = useMyBook()
-    // 我的书 on its own page: the chip opens a menu (no list of recent books is kept, so just 换一本)
+    // 我的书 on its own page: the chip opens a menu with her other recent books, then 换一本
+    const otherBooks = useRecentBooks().filter(book => book.edition !== myBook?.edition)
     const onMyBookPage = Boolean(myBook) && (location.pathname === myBook.href || location.pathname === `/textbooks/${myBook.edition}`)
     const [bookMenuOpen, setBookMenuOpen] = useState(false)
     const bookMenuRef = useRef(null)
@@ -158,6 +159,11 @@ function Header() {
                                 </button>
                                 {bookMenuOpen ? (
                                     <div className={styles.bookMenu}>
+                                        {otherBooks.map(book => (
+                                            <Link key={book.edition} to={book.href} title={`${book.title}（${book.edition_name || ''}）`} onClick={() => setBookMenuOpen(false)}>
+                                                {[book.short, book.publisher].filter(Boolean).join(' · ')}
+                                            </Link>
+                                        ))}
                                         <Link to="/textbooks" onClick={() => setBookMenuOpen(false)}>换一本</Link>
                                     </div>
                                 ) : null}
@@ -270,7 +276,8 @@ function Header() {
                 </AnimatePresence>
             </header>
 
-            {current && current.items.length > 1 ? (
+            {/* a group with one page (教资) still gets the row, so the page below doesn't jump when she enters it */}
+            {current ? (
                 <nav className={`${styles.subnav} ${subOpen ? styles.subnavOpen : ''}`} aria-label={`${current.label}栏目`} data-kb-shell="header">
                     <div className={`container ${styles.subnavInner}`} id="kb-subnav">
                         {/* the group name opens the group's main page; on that page it is only a label */}
@@ -291,9 +298,11 @@ function Header() {
                                 </Link>
                             )
                         })}
-                        <button type="button" className={styles.subnavToggle} aria-expanded={subOpen} aria-controls="kb-subnav" onClick={() => setSubOpen(open => !open)}>
-                            {subOpen ? '收起' : `${current.label}的 ${groupItems(current, myBook).length} 页`}<span aria-hidden="true">{subOpen ? '▴' : '▾'}</span>
-                        </button>
+                        {current.items.length > 1 ? (
+                            <button type="button" className={styles.subnavToggle} aria-expanded={subOpen} aria-controls="kb-subnav" onClick={() => setSubOpen(open => !open)}>
+                                {subOpen ? '收起' : `${current.label}的 ${groupItems(current, myBook).length} 页`}<span aria-hidden="true">{subOpen ? '▴' : '▾'}</span>
+                            </button>
+                        ) : null}
                     </div>
                 </nav>
             ) : null}

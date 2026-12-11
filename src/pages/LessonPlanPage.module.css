@@ -725,10 +725,28 @@
     font-size: 12px;
 }
 
-/* drafted text the teacher can change in place */
+/* drafted text the teacher can change in place; a faint dashed underline shows it on screen (not printed) */
 .editable {
     cursor: text;
     border-radius: 2px;
+}
+
+@media screen {
+    .editable {
+        text-decoration: underline dashed;
+        text-decoration-color: rgba(37, 34, 28, 0.32);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+    }
+
+    .editable:focus {
+        text-decoration-color: transparent;
+    }
+}
+
+/* 「改」 beside a section head, only where there is no hover to show what is editable */
+.editJump {
+    display: none;
 }
 
 td > .editable,
@@ -740,6 +758,28 @@ dd > .editable,
 @media (hover: hover) {
     .editable:hover {
         background: rgba(138, 90, 11, 0.06);
+        text-decoration-color: #6b4a10;
+    }
+}
+
+@media (hover: none) {
+    .editJump {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        margin: -10px 0 -10px 0.25rem;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #8a5a0b;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 400;
+        text-decoration: underline dashed;
+        text-underline-offset: 4px;
+        cursor: pointer;
     }
 }
 
@@ -1114,6 +1154,7 @@ dd > .editable,
     .docActions,
     .takeAway,
     .jump,
+    .editJump,
     .editHint {
         display: none !important;
     }
