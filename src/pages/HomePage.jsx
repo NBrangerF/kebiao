@@ -167,7 +167,7 @@ function HomePage() {
                     <div className={styles.booksCopy}>
                         <p className={styles.kicker}>教材 · 逐课对好课标</p>
                         <h2 className={styles.title} id="books-title">从你手上的教材开始</h2>
-                        <p className={styles.lede}>选出你在教的那本书。打开就能看到：这一课对应哪几条课标要点、原书在第几页，还有能直接投影的课堂诊断题。</p>
+                        <p className={styles.lede}>选出你在教的那本书。打开就能看到：这一课对应哪几条课标要点、原书在第几页，还有对应的教学目标。</p>
                         {myBook && !changing
                             ? <MyBookCard book={myBook} onChange={() => setChanging(true)} className={styles.entry} />
                             : <BookPicker inline className={styles.entry} />}

@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-// 课堂诊断: pick questions, project them (keyboard like a clicker), count hands, reveal, download the PPT;
-// 批完就用: tick what was seen while marking and get tomorrow's slides.
+// 课堂诊断: pick questions, project them (keyboard like a clicker), count hands, reveal, download the PPT.
 
 test('pick two questions, project them and count answers', async ({ page }) => {
     await page.goto('/checks?grade=5&term=下')
@@ -65,26 +64,13 @@ test('the PPT download is an editable .pptx', async ({ page }) => {
     expect(download.suggestedFilename()).toMatch(/^分数复习-\d{4}-\d{2}-\d{2}\.pptx$/u)
 })
 
-test('批完就用 turns what was seen into tomorrow\'s slides and keeps a record on this device', async ({ page }) => {
-    await page.goto('/checks/after?grade=5&term=下&unit=分数的意义和性质')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('批完作业')
-    const row = page.getByRole('group', { name: /通分时只改分母/u })
-    await row.getByRole('button', { name: '一大半' }).click()
-    await page.getByRole('button', { name: '生成明天开课 5 分钟' }).click()
-    const plan = page.getByRole('region', { name: '明天开课 5 分钟' })
-    await expect(plan).toContainText('分数的基本性质')
-    await expect(plan.getByRole('link', { name: '投影放映' })).toHaveAttribute('href', /with=contrast%2Cladder%2Cfirst/u)
-    await expect(page.getByRole('heading', { name: '最近的记录' })).toBeVisible()
-    await expect(page.getByRole('link', { name: '回看：再查一次' })).toHaveAttribute('href', /q=ma-5b-05/u)
-})
-
 test('a math 要点 links to its check questions', async ({ page }) => {
     await page.goto('/standards/MA-S3-NA-01')
-    const link = page.getByRole('link', { name: /课堂诊断题 \d+ 道/u }).first()
-    await expect(link).toBeVisible({ timeout: 20_000 })
-    await link.click()
-    await expect(page).toHaveURL(/\/checks\?point=MA-S3-NA-01\.\d/u)
-    await expect(page.getByRole('heading', { level: 2, name: /课标要点 MA-S3-NA-01\.\d 的诊断题/u })).toBeVisible()
+    const line = page.getByText(/这条要点有 \d+ 道诊断题/u).first()
+    await expect(line).toBeVisible({ timeout: 20_000 })
+    await line.getByRole('link', { name: '放映' }).click()
+    await expect(page).toHaveURL(/\/checks\/present\?/u)
+    await expect(page.getByRole('region', { name: /第 1 页/u })).toBeVisible({ timeout: 20_000 })
 })
 
 test('every subject has its own bank: 英语 opens on its book and projects its text as written', async ({ page }) => {

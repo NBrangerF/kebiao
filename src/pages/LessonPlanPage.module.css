@@ -552,7 +552,8 @@
     .doc > section,
     .docHead,
     .jump,
-    .docActions {
+    .docActions,
+    .takeAway {
         position: relative;
         padding-left: calc((100% - 11 * 24px) / 12 * 3 + 3 * 24px);
     }
@@ -601,16 +602,34 @@
 }
 
 .docActions :global(.btn-secondary),
-.docActions :global(.btn-ghost) {
+.docActions :global(.btn-ghost),
+.takeAway :global(.btn-secondary) {
     border-color: rgba(37, 34, 28, 0.35);
     background: transparent;
     color: var(--kb-paper-ink);
 }
 
 .docActions :global(.btn-secondary):hover,
-.docActions :global(.btn-ghost):hover {
+.docActions :global(.btn-ghost):hover,
+.takeAway :global(.btn-secondary):hover {
     border-color: #6b4a10;
     background: rgba(37, 34, 28, 0.05);
+}
+
+/* the same exports again at the end of the plan, where a teacher who has read it all is */
+.takeAway {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    color: var(--kb-paper-ink);
+    font-size: 14px;
+}
+
+.savedNote {
+    color: var(--kb-paper-mute);
+    font-size: 12px;
 }
 
 /* 更多: a small panel under its button, on the paper */
@@ -1093,6 +1112,7 @@ dd > .editable,
     .hero,
     .step,
     .docActions,
+    .takeAway,
     .jump,
     .editHint {
         display: none !important;

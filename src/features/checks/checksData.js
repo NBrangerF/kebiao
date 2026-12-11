@@ -166,7 +166,7 @@ export function workingToCompare(item) {
 
 /**
  * Slides for a set of questions. extras: 'contrast' (two workings side by side), 'ladder' (阶梯练习);
- * 'first' limits the extras to the first question (the 批完就用 plan: one full round, then a quick second check).
+ * 'first' limits the extras to the first question.
  */
 export function buildDeck(items, { extras = [], title = '' } = {}) {
     const slides = []
@@ -189,49 +189,4 @@ export function presentHref(ids, { extras = [], title = '', back = '' } = {}) {
     if (title) params.set('title', title)
     if (back) params.set('back', back)
     return `/checks/present?${params}`
-}
-
-// 批完就用: what a teacher saw while marking, kept on this device only.
-const RECORDS = 'kebiao.checks.records'
-export const LEVELS = [
-    { value: 0, label: '没看到' },
-    { value: 1, label: '几个人' },
-    { value: 2, label: '不少人' },
-    { value: 3, label: '一大半' }
-]
-
-export function readRecords() {
-    try { return JSON.parse(window.localStorage.getItem(RECORDS) || '[]') } catch { return [] }
-}
-
-export function saveRecord(record) {
-    const records = readRecords().filter(entry => entry.id !== record.id)
-    records.unshift(record)
-    try { window.localStorage.setItem(RECORDS, JSON.stringify(records.slice(0, 30))) } catch { /* private mode: the deck still works */ }
-    return records
-}
-
-export function deleteRecord(id) {
-    const records = readRecords().filter(entry => entry.id !== id)
-    try { window.localStorage.setItem(RECORDS, JSON.stringify(records)) } catch { /* ignore */ }
-    return records
-}
-
-/**
- * The next-day plan from what was seen: the misconceptions marked 不少人 or 一大半 first, at most two,
- * each answered by the question that targets it most directly (that misconception on an option), not used yet.
- */
-export function planFromSeen(items, seen) {
-    const ranked = Object.entries(seen).filter(([, level]) => level > 0).sort((a, b) => b[1] - a[1])
-    const picked = []
-    const focus = []
-    for (const [id] of ranked) {
-        if (focus.length >= 2) break
-        const candidates = items.filter(item => !picked.includes(item) && misconceptionsOf(item).includes(id))
-        const direct = candidates.find(item => item.type === 'choice') || candidates[0]
-        if (!direct) continue
-        picked.push(direct)
-        focus.push(id)
-    }
-    return { items: picked, focus }
 }

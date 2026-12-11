@@ -47,6 +47,27 @@ function Header() {
     const menuButtonRef = useRef(null)
     const { openPalette } = useSky()
     const myBook = useMyBook()
+    // 我的书 on its own page: the chip opens a menu (no list of recent books is kept, so just 换一本)
+    const onMyBookPage = Boolean(myBook) && (location.pathname === myBook.href || location.pathname === `/textbooks/${myBook.edition}`)
+    const [bookMenuOpen, setBookMenuOpen] = useState(false)
+    const bookMenuRef = useRef(null)
+    const bookButtonRef = useRef(null)
+    useEffect(() => { setBookMenuOpen(false) }, [location.pathname])
+    useEffect(() => {
+        if (!bookMenuOpen) return undefined
+        const onKey = event => {
+            if (event.key !== 'Escape') return
+            setBookMenuOpen(false)
+            bookButtonRef.current?.focus()
+        }
+        const onPointer = event => { if (!bookMenuRef.current?.contains(event.target)) setBookMenuOpen(false) }
+        document.addEventListener('keydown', onKey)
+        document.addEventListener('pointerdown', onPointer)
+        return () => {
+            document.removeEventListener('keydown', onKey)
+            document.removeEventListener('pointerdown', onPointer)
+        }
+    }, [bookMenuOpen])
     const current = groupOf(location.pathname)
     // 我的清单: how many standards are saved, kept current as the teacher adds or removes them (other tabs too)
     const [saved, setSaved] = useState(0)
@@ -117,17 +138,43 @@ function Header() {
                     </Link>
 
                     {myBook ? (
-                        <Link
-                            to={myBook.href}
-                            className={`${styles.book} ${location.pathname.startsWith(`/textbooks/${myBook.edition}`) ? styles.bookActive : ''}`}
-                            style={{ '--c': myBook.color }}
-                            aria-label={`我的书：${myBook.title}（${myBook.edition_name || ''}）`}
-                            title={`我的书：${myBook.title}（${myBook.edition_name || ''}）`}
-                        >
-                            <i aria-hidden="true" />
-                            <b>{myBook.short}</b>
-                            {myBook.publisher ? <small>{myBook.publisher}</small> : null}
-                        </Link>
+                        onMyBookPage ? (
+                            // on the book's own page the chip opens a small menu instead of linking to where she already is
+                            <span className={styles.bookMenuWrap} ref={bookMenuRef}>
+                                <button
+                                    type="button"
+                                    ref={bookButtonRef}
+                                    className={`${styles.book} ${styles.bookActive}`}
+                                    style={{ '--c': myBook.color }}
+                                    aria-haspopup="true"
+                                    aria-expanded={bookMenuOpen}
+                                    aria-label={`我的书：${myBook.title}（${myBook.edition_name || ''}）`}
+                                    title={`我的书：${myBook.title}（${myBook.edition_name || ''}）`}
+                                    onClick={() => setBookMenuOpen(open => !open)}
+                                >
+                                    <i aria-hidden="true" />
+                                    <b>{myBook.short}</b>
+                                    {myBook.publisher ? <small>{myBook.publisher}</small> : null}
+                                </button>
+                                {bookMenuOpen ? (
+                                    <div className={styles.bookMenu}>
+                                        <Link to="/textbooks" onClick={() => setBookMenuOpen(false)}>换一本</Link>
+                                    </div>
+                                ) : null}
+                            </span>
+                        ) : (
+                            <Link
+                                to={myBook.href}
+                                className={`${styles.book} ${location.pathname.startsWith(`/textbooks/${myBook.edition}`) ? styles.bookActive : ''}`}
+                                style={{ '--c': myBook.color }}
+                                aria-label={`我的书：${myBook.title}（${myBook.edition_name || ''}）`}
+                                title={`我的书：${myBook.title}（${myBook.edition_name || ''}）`}
+                            >
+                                <i aria-hidden="true" />
+                                <b>{myBook.short}</b>
+                                {myBook.publisher ? <small>{myBook.publisher}</small> : null}
+                            </Link>
+                        )
                     ) : null}
 
                     <button type="button" className={styles.searchButton} onClick={() => openPalette('')} aria-label="搜索课程标准" aria-keyshortcuts="Meta+K Control+K">

@@ -14,6 +14,7 @@ import { v2StandardMeta } from '../seo/pageMeta.js'
 import { usePageMeta } from '../seo/usePageMeta.js'
 import styles from './StandardV2Page.module.css'
 import { useMyBook } from '../features/mybook/myBook.js'
+import { trackUmamiEvent } from '../observability/umamiTelemetry.js'
 
 const pagesLabel = pages => (pages?.length ? `课标第 ${pages.join('、')} 页` : '')
 
@@ -56,11 +57,39 @@ function withAdditions(text, added = []) {
     return [...parts, rest]
 }
 
+// 复制这条要点: the sentence verbatim with its code, page and link, ready to paste into a 教案 or a chat
+function CopyIndicatorButton({ item, subjectName, textRef }) {
+    const [copied, setCopied] = useState(false)
+    const timer = useRef(0)
+    useEffect(() => () => window.clearTimeout(timer.current), [])
+    async function copy() {
+        const text = `${item.text}\n——${[item.code, `《义务教育${subjectName || ''}课程标准（2022年版2025年修订）》${item.pages?.length ? `第 ${item.pages.join('、')} 页` : ''}`, `https://www.kebiao.org/standards/${standardCodeOf(item.code)}`].filter(Boolean).join(' · ')}`
+        try {
+            await navigator.clipboard.writeText(text)
+            setCopied(true)
+            window.clearTimeout(timer.current)
+            timer.current = window.setTimeout(() => setCopied(false), 1500)
+            trackUmamiEvent('indicator_copy', { code: item.code })
+        } catch {
+            const node = textRef.current
+            if (node && window.getSelection) {
+                const range = document.createRange()
+                range.selectNodeContents(node)
+                const selection = window.getSelection()
+                selection.removeAllRanges()
+                selection.addRange(range)
+            }
+        }
+    }
+    return <button type="button" className={styles.indicatorCopy} onClick={copy} aria-label={`复制要点 ${item.code}`}><span aria-live="polite">{copied ? '已复制' : '复制'}</span></button>
+}
+
 // One 要点: the official sentence, its place in the 课标 and, folded away, the kebiao 表现示例.
-function Indicator({ item, dimmed, targeted, checks = 0, gradeHeaded = false, labelHeaded = false }) {
+function Indicator({ item, subjectName, dimmed, targeted, checks = 0, presentTo = '', gradeHeaded = false, labelHeaded = false }) {
     const revised = item.check?.status === 'revised'
     const gradeTag = item.grades?.length && !gradeHeaded
     const labelTag = item.label && !labelHeaded
+    const textRef = useRef(null)
     return (
         <li id={item.code} className={`${styles.indicator} ${dimmed ? styles.dimmed : ''} ${targeted ? styles.targeted : ''}`}>
             <a className={styles.indicatorCode} href={`#${item.code}`} aria-label={`要点 ${item.code} 的链接`}>.{item.code.split('.').pop()}</a>
@@ -73,10 +102,10 @@ function Indicator({ item, dimmed, targeted, checks = 0, gradeHeaded = false, la
                     {revised ? <span className={styles.revTag} title={item.check.summary}>2025 修订</span> : null}
                 </div>
             ) : null}
-            <p className={styles.indicatorText}>{revised ? withAdditions(item.text, item.check.added) : item.text}</p>
+            <p className={styles.indicatorText}><span ref={textRef}>{revised ? withAdditions(item.text, item.check.added) : item.text}</span> <CopyIndicatorButton item={item} subjectName={subjectName} textRef={textRef} /></p>
             {item.official_examples ? <p className={styles.officialExample}>{item.official_examples}</p> : null}
             <SourceLine section={item.section} pages={item.pages} check={item.check} withPages={false} graph={`/knowledge-graph/${subjectOfCode(item.code)}?focus=${item.code}`} />
-            {checks ? <a className={styles.checkLink} href={`#checks-${item.code}`} onClick={event => { event.preventDefault(); document.getElementById(`checks-${item.code}`)?.scrollIntoView({ block: 'start' }) }}>课堂诊断题 {checks} 道：上课问一道，看全班怎么想 ↓</a> : null}
+            {checks && presentTo ? <p className={styles.checkLink}>这条要点有 {checks} 道诊断题 · <Link to={presentTo} onClick={() => trackUmamiEvent('checks_open', { where: 'standard' })}>放映</Link></p> : null}
             {item.examples.length ? (
                 <details className={styles.examples}>
                     <summary>表现示例 · {item.examples.length} 条 <span>kebiao 整理</span></summary>
@@ -195,8 +224,7 @@ function booksFor(data, indicators, myBook) {
 // 课堂诊断题 for this standard, one group per 要点. A bank is up to ~2 MB, so it loads when the section comes near.
 const CHECKS_SHOWN = 2
 function StandardChecks({ standard, counts }) {
-    const ref = useRef(null)
-    const [near, setNear] = useState(false)
+    const [open, setOpen] = useState(() => /^#(standard-checks|checks-)/.test(window.location.hash))
     const [banks, setBanks] = useState(null)
     const groups = standard.indicators.filter(item => counts[item.code]?.length)
     const total = groups.reduce((n, item) => n + counts[item.code].length, 0)
@@ -204,29 +232,22 @@ function StandardChecks({ standard, counts }) {
     const slugKey = slugs.join(',')
 
     useEffect(() => {
-        const el = ref.current
-        if (!el || near) return undefined
-        if (!window.IntersectionObserver) { setNear(true); return undefined }
-        const io = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) setNear(true) }, { rootMargin: '600px 0px' })
-        io.observe(el)
-        return () => io.disconnect()
-    }, [near, total])
-    useEffect(() => {
-        if (!near || !slugKey) return undefined
+        if (!open || !slugKey) return undefined
         let cancelled = false
         Promise.all(slugKey.split(',').map(slug => loadBank(slug).then(bank => [slug, bank])))
             .then(entries => { if (!cancelled) setBanks(Object.fromEntries(entries)) })
             .catch(() => { if (!cancelled) setBanks({}) })
         return () => { cancelled = true }
-    }, [near, slugKey])
+    }, [open, slugKey])
 
     if (!total) return null
     const back = `/standards/${standard.code}`
     const allIds = groups.flatMap(item => counts[item.code])
     return (
         <Sec id="standard-checks" labelledBy="checks-title" label={<><h2 id="checks-title">课堂诊断题</h2><p className={styles.labNote}>{total} 道 · 每道题对着这条标准的要点出，错选项对应一种常见错法</p></>}>
-            <div ref={ref} className={styles.checks}>
-                <p className={styles.checksTop}><Link to={presentHref([...new Set(allIds)].slice(0, 30), { title: standard.level2, back })}>放映这些题 →</Link></p>
+            {!open ? <button type="button" className={styles.checksToggle} onClick={() => { setOpen(true); trackUmamiEvent('checks_open', { where: 'standard' }) }}>看诊断题（{total}）</button> : (
+            <div className={styles.checks}>
+                <p className={styles.checksTop}><Link to={presentHref([...new Set(allIds)].slice(0, 30), { title: standard.level2, back })} onClick={() => trackUmamiEvent('checks_open', { where: 'standard' })}>放映这些题 →</Link></p>
                 {groups.map(item => {
                     const ids = counts[item.code]
                     const bank = banks?.[subjectOfPoint(item.code)]
@@ -242,6 +263,7 @@ function StandardChecks({ standard, counts }) {
                     )
                 })}
             </div>
+            )}
         </Sec>
     )
 }
@@ -573,7 +595,9 @@ export default function StandardV2Page() {
                                         item={item}
                                         dimmed={grade > 0 && item.grades?.length > 0 && !item.grades.includes(grade)}
                                         targeted={item.code === target}
+                                        subjectName={subject.subject}
                                         checks={checkCounts[item.code]?.length || 0}
+                                        presentTo={checkCounts[item.code]?.length ? presentHref(checkCounts[item.code].slice(0, 30), { title: standard.level2, back: `/standards/${standard.code}` }) : ''}
                                         gradeHeaded={Boolean(gradeLists)}
                                         labelHeaded={Boolean(labelLists)}
                                     />

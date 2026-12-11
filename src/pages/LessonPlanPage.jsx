@@ -49,6 +49,15 @@ function aiError(errorValue, { drafting = false, kept = false } = {}) {
     return errorText(errorValue)
 }
 
+// why a draft failed, for the analytics event: 'timeout' | 'quota' | 'other'
+function failureReason(errorValue) {
+    const status = Number(errorValue?.status)
+    const text = String(errorValue?.message || '')
+    if (status === 429 || /额度|配额|quota|rate.?limit|too many|太频繁|次数/iu.test(text)) return 'quota'
+    if (errorValue?.name === 'AbortError' || errorValue?.name === 'TimeoutError' || status === 408 || status === 504 || /timeout|timed out|超时/iu.test(text)) return 'timeout'
+    return 'other'
+}
+
 // the server takes at most this many 要点 for one draft; the page says so before a request is refused
 const MAX_POINTS = { lesson: 12, unit: 16 }
 
@@ -422,7 +431,7 @@ export default function LessonPlanPage() {
             setSelected(withEdits(picked))
             const read = ['ok', 'partial'].includes(payload.data?.status)
             setAi({ status: !read ? 'failed' : strict.length ? 'ok' : closest.length ? 'closest' : 'none', reasons })
-        }).catch(() => { if (!controller.signal.aborted && run === runRef.current && !unitFallback()) setAi({ status: 'failed', reasons: {} }) })
+        }).catch(errorValue => { if (!controller.signal.aborted && run === runRef.current && !unitFallback()) { setAi({ status: 'failed', reasons: {} }); trackUmamiEvent('lesson_plan_failed', { reason: failureReason(errorValue) }) } })
         return () => controller.abort()
     }, [base, hint, pickAsked]) // contextQuery changes always replace base first
 
@@ -457,6 +466,7 @@ export default function LessonPlanPage() {
         }
         const base = { lesson: { ...lesson, subject_name: subjectName }, meta: { period_minutes: settings.period, lesson_index: request.lesson_index, lesson_count: settings.count } }
         setPlan(null)
+        trackUmamiEvent('lesson_plan_started', { kind: 'lesson' })
         const release = await keepAwake()
         let kept = false
         try {
@@ -476,6 +486,7 @@ export default function LessonPlanPage() {
         } catch (errorValue) {
             setError(aiError(errorValue, { drafting: true, kept }))
             setStep('')
+            trackUmamiEvent('lesson_plan_failed', { reason: failureReason(errorValue) })
         } finally {
             release()
         }
@@ -512,6 +523,7 @@ export default function LessonPlanPage() {
         } catch (errorValue) {
             setTalkError(aiError(errorValue, { drafting: true, kept: true }))
             setStep('')
+            trackUmamiEvent('lesson_plan_failed', { reason: failureReason(errorValue) })
         } finally {
             release()
         }
@@ -526,6 +538,7 @@ export default function LessonPlanPage() {
         const lessons = context.unit_lessons || []
         const hours = unitHours || defaultUnitHours(lessons)
         const run = ++unitRunRef.current
+        trackUmamiEvent('lesson_plan_started', { kind: 'unit' })
         try {
             setStep('unit')
             const payload = (await postApi('/api/v1/lesson-plans/draft', {
@@ -547,6 +560,7 @@ export default function LessonPlanPage() {
             if (run !== unitRunRef.current) return
             setError(aiError(errorValue, { drafting: true }))
             setStep('')
+            trackUmamiEvent('lesson_plan_failed', { reason: failureReason(errorValue) })
         }
     }
 
@@ -626,10 +640,10 @@ export default function LessonPlanPage() {
         }
     }
 
-    async function copy() {
+    async function copy(where = 'top') {
         const done = await copyText(planToText(latestPlan()))
         setCopied(done)
-        if (done) trackUmamiEvent('lesson_plan_export', { format: 'copy', kind: 'lesson' })
+        if (done) trackUmamiEvent('lesson_plan_export', { format: 'copy', kind: 'lesson', where })
     }
 
     // a draft from 最近的草稿: shown below whatever lesson is picked, brought into view
@@ -1358,11 +1372,12 @@ function LessonChecks({ context, selected }) {
     const items = questionsForLesson(bank, { grade: context.lesson.grade, title: context.lesson.title, chapters: [context.lesson.unit_title || ''], points: [...selected], sameText: ['chinese', 'english'].includes(slug) }).slice(0, 3)
     if (!items.length) return null
     const back = `${window.location.pathname}${window.location.search}`
+    const opened = () => trackUmamiEvent('checks_open', { where: 'lesson_plan' })
     return (
         <p className={styles.sync}>
             <span>课堂诊断题</span>
-            {items.map(item => <Link key={item.id} to={presentHref([item.id], { back })}>{item.topic}</Link>)}
-            <small>上课先问一道，全班手势作答 · <Link to={presentHref(items.map(item => item.id), { title: context.lesson.title, back })}>连着放映</Link></small>
+            {items.map(item => <Link key={item.id} to={presentHref([item.id], { back })} onClick={opened}>{item.topic}</Link>)}
+            <small>上课先问一道，全班手势作答 · <Link to={presentHref(items.map(item => item.id), { title: context.lesson.title, back })} onClick={opened}>连着放映</Link></small>
         </p>
     )
 }
@@ -1396,6 +1411,17 @@ function SyncLessons({ context }) {
 function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, onPractice, onContinue, onEdit, latest = () => plan }) {
     const { lesson, frame, process, practice, reading, evidence, checks, meta } = plan
     const article = useRef(null)
+    // 「已按你改过的内容下载」 for a few seconds after a Word / 简案 download: they are built from latest(), the edited plan
+    const [downloaded, setDownloaded] = useState(false)
+    const noteTimer = useRef(0)
+    useEffect(() => () => clearTimeout(noteTimer.current), [])
+    const download = (save, format, where) => {
+        save(latest())
+        trackUmamiEvent('lesson_plan_export', { format, kind: 'lesson', where })
+        setDownloaded(true)
+        clearTimeout(noteTimer.current)
+        noteTimer.current = setTimeout(() => setDownloaded(false), 4000)
+    }
     const say = idReader(frame?.objectives, frame?.assessments, lesson.subject_slug)
     // once the draft is done its text can be changed in place; `edit(path)` saves one line of it
     const edit = done && onEdit ? path => text => onEdit(path, text) : () => null
@@ -1432,9 +1458,9 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
             {done ? (
                 // each label is one inline span: a flex button would otherwise read 「下载 Word （详案）」 with a space
                 <div className={styles.docActions}>
-                    <button type="button" className="btn btn-primary" onClick={() => { downloadWord(latest()); trackUmamiEvent('lesson_plan_export', { format: 'word', kind: 'lesson' }) }}><span>下载 Word<span className={styles.extra}>（详案）</span></span></button>
-                    <button type="button" className="btn btn-secondary" title="一页纸：环节、时间、关键问题、练习和板书，带进课堂用" onClick={() => { downloadBriefWord(latest()); trackUmamiEvent('lesson_plan_export', { format: 'brief', kind: 'lesson' }) }}><span>简案<span className={styles.extra}>（上课用）</span></span></button>
-                    <button type="button" className="btn btn-secondary" onClick={onCopy}>{copied ? '已复制' : <span>复制<span className={styles.extra}>全文</span></span>}</button>
+                    <button type="button" className="btn btn-primary" onClick={() => download(downloadWord, 'word', 'top')}><span>下载 Word<span className={styles.extra}>（详案）</span></span></button>
+                    <button type="button" className="btn btn-secondary" title="一页纸：环节、时间、关键问题、练习和板书，带进课堂用" onClick={() => download(downloadBriefWord, 'brief', 'top')}><span>简案<span className={styles.extra}>（上课用）</span></span></button>
+                    <button type="button" className="btn btn-secondary" onClick={() => onCopy('top')}>{copied ? '已复制' : <span>复制<span className={styles.extra}>全文</span></span>}</button>
                     <MoreMenu label={<>更多{talking === 'talk' || talking === 'trial' ? ' · 正在写…' : ''}</>}>
                         <button type="button" className="btn btn-ghost" onClick={print}>打印</button>
                         {onTalk ? (
@@ -1448,6 +1474,7 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
                         <button type="button" className="btn btn-ghost" title="按这份教案的目标、评价和环节生成，供听课、评课、磨课时填写" onClick={() => { downloadObservationWord(latest()); trackUmamiEvent('lesson_plan_export', { format: 'observation', kind: 'lesson' }) }}>听课观察表</button>
                         <button type="button" className="btn btn-ghost" title="按这份教案的目标、证据和预设难点生成，上完课填写" onClick={() => { downloadReflectionWord(latest()); trackUmamiEvent('lesson_plan_export', { format: 'reflection', kind: 'lesson' }) }}>课后反思表</button>
                     </MoreMenu>
+                    {downloaded ? <small className={styles.savedNote} role="status">已按你改过的内容下载</small> : null}
                 </div>
             ) : null}
             <header className={styles.docHead}>
@@ -1575,6 +1602,15 @@ function PlanDocument({ plan, done, writing, onCopy, copied, onTalk, talking, on
                     {onContinue ? <button type="button" className="btn btn-primary" onClick={onContinue}>继续写教学过程和当堂练习</button> : null}
                 </section>
             )) : null}
+
+            {done ? (
+                <div className={styles.takeAway}>
+                    <span>带走这份教案：</span>
+                    <button type="button" className="btn btn-secondary" onClick={() => download(downloadWord, 'word', 'bottom')}>下载 Word</button>
+                    <button type="button" className="btn btn-secondary" onClick={() => download(downloadBriefWord, 'brief', 'bottom')}>简案</button>
+                    <button type="button" className="btn btn-secondary" onClick={() => onCopy('bottom')}>{copied ? '已复制' : '复制全文'}</button>
+                </div>
+            ) : null}
 
             <p className={styles.docFoot}>本教案由 kebiao 依据 kebiao.org 收录的《义务教育课程标准（2022年版2025年修订）》要点起草，按常规大班课堂设计：以讲解示范为主线，讲之前让学生先想先试，讲之后练习反馈。课标原文以官方出版物为准；请结合教材和班级实际修改后使用。{plan.privacy?.redacted ? ' 你填写的内容里有可识别的个人信息，发送前已移除。' : ''}</p>
         </article>

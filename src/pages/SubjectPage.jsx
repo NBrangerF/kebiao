@@ -309,6 +309,13 @@ function SubjectPage() {
         setFocus(b)
         document.getElementById('s-table')?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })
     }
+    // the 向下 cue scrolls to the table and moves focus there, as the home page cue does
+    const toTable = () => {
+        const table = document.getElementById('s-table')
+        if (!table) return
+        table.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })
+        table.focus({ preventScroll: true })
+    }
 
     if (error) return <div className="page-content container"><ErrorState title="数据加载失败" message={String(error.message || error)} onRetry={() => window.location.reload()} /></div>
     if (!K) return <PageLoading className="page-content container" message="正在展开学科星图" />
@@ -402,12 +409,12 @@ function SubjectPage() {
                             <Link to={`/knowledge-graph/${slug}`}>知识图谱</Link>
                             <Link to="/lesson-plan">备课助手</Link>
                         </p>
-                        <p className={styles.cue}><i aria-hidden="true" />向下 · 展开</p>
+                        <button type="button" className={styles.cue} onClick={toTable}><i aria-hidden="true" />向下 · 展开</button>
                     </div>
                 </div>
             </section>
 
-            <section id="s-table" className={styles.table} aria-labelledby="s-table-title">
+            <section id="s-table" className={styles.table} aria-labelledby="s-table-title" tabIndex={-1}>
                 <div className={styles.wrap}>
                     <div className={styles.head}>
                         <div>

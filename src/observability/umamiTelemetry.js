@@ -27,7 +27,12 @@ const EVENT_PROPERTIES = Object.freeze({
     // AI 备课: drafts and plans taken away (copy, Word, print) also cite 课标 codes
     lesson_plan_drafted: ['subject', 'indicators', 'risks'],
     unit_plan_drafted: ['subject', 'lessons'],
-    lesson_plan_export: ['format', 'kind']
+    lesson_plan_export: ['format', 'kind', 'where'],
+    lesson_plan_started: ['kind'],
+    lesson_plan_failed: ['reason'],
+    // 12-11: 课堂诊断 demoted; count where its questions still get opened
+    checks_open: ['where'],
+    indicator_copy: ['code']
 })
 
 export const UMAMI_EVENTS = Object.freeze(Object.keys(EVENT_PROPERTIES))

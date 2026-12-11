@@ -109,6 +109,28 @@
 .book small { color: var(--kb-dim); font-size: 12px; }
 .book:hover { border-color: var(--kb-gold); color: var(--kb-moon); }
 .bookActive { border-color: rgba(233, 200, 135, 0.6); }
+button.book { font-family: inherit; cursor: pointer; }
+.bookMenuWrap { position: relative; display: inline-flex; min-width: 0; }
+.bookMenu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 30;
+    min-width: 100%;
+    border: 1px solid var(--kb-line-strong);
+    background: var(--kb-surface);
+}
+.bookMenu a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    color: var(--kb-moon);
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.bookMenu a:hover { color: var(--kb-gold); }
 
 /* 我的清单: its own spot on the right, a star and how many standards are saved */
 .list {

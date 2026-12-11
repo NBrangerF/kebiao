@@ -1,4 +1,10 @@
-/* 课堂诊断 and 批完就用 */
+/* 课堂诊断 */
+.scopeNote {
+    margin: 1.2rem 0 0;
+    color: var(--kb-dim);
+    font-size: 14px;
+}
+
 .how {
     display: flex;
     flex-wrap: wrap;
@@ -16,11 +22,6 @@
     font-weight: 600;
 }
 
-.afterLink {
-    margin: 1rem 0 0;
-}
-
-.afterLink a,
 .unitHead a {
     color: var(--kb-gold);
 }
@@ -40,27 +41,15 @@
     border-top: 0;
 }
 
-.bar button:focus-visible,
-.levels button:focus-visible {
+.bar button:focus-visible {
     outline: 2px solid var(--kb-focus);
     outline-offset: 2px;
-}
-
-.booksInline {
-    padding-top: 0;
 }
 
 .edition {
     margin: 0.6rem 0 0;
     color: var(--kb-dim);
     font-size: 14px;
-}
-
-.seenField {
-    max-width: 52rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
 }
 
 .empty {
@@ -162,8 +151,7 @@
     margin-left: auto;
 }
 
-.bar button,
-.after button {
+.bar button {
     min-height: 38px;
     padding: 0 1rem;
     border: 1px solid var(--kb-line-strong);
@@ -175,30 +163,11 @@
     cursor: pointer;
 }
 
-.bar .primary,
-.after .primary {
+.bar .primary {
     border-color: var(--kb-gold);
     background: var(--kb-gold);
     color: var(--kb-gold-ink);
     font-weight: 700;
-}
-
-.primaryLink {
-    display: inline-flex;
-    align-items: center;
-    min-height: 38px;
-    padding: 0 1rem;
-    border-radius: 0;
-    background: var(--kb-gold);
-    color: var(--kb-gold-ink);
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.primaryLink:focus-visible {
-    outline: 2px solid var(--kb-focus);
-    outline-offset: 2px;
 }
 
 .bar .quiet {
@@ -206,8 +175,7 @@
     color: var(--kb-dim);
 }
 
-.bar button:disabled,
-.after button:disabled {
+.bar button:disabled {
     opacity: 0.6;
     cursor: default;
 }
@@ -221,205 +189,6 @@
 
 .missing a {
     color: var(--kb-gold);
-}
-
-/* 批完就用 */
-.after {
-    display: grid;
-    gap: 1.4rem;
-    padding-top: 1.6rem;
-}
-
-.field {
-    display: grid;
-    gap: 0.45rem;
-    max-width: 40rem;
-}
-
-.field > span,
-.field legend {
-    color: var(--kb-dim);
-    font-size: 14px;
-}
-
-.field select,
-.field textarea {
-    min-height: 40px;
-    padding: 0.4rem 0.6rem;
-    border: 1px solid var(--kb-line-strong);
-    border-radius: 0;
-    background: var(--kb-surface);
-    color: var(--kb-moon);
-    font: inherit;
-}
-
-.field textarea {
-    min-height: 4.5rem;
-    resize: vertical;
-}
-
-.seenList {
-    display: grid;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--kb-line);
-}
-
-.seenRow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.5rem 1.2rem;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--kb-line);
-}
-
-@media (width <= 640px) {
-    .seenRow {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-.seenName {
-    display: grid;
-    gap: 0.15rem;
-    min-width: 0;
-}
-
-.seenName b {
-    color: var(--kb-moon);
-    font-weight: 600;
-}
-
-.seenName > span {
-    color: var(--kb-dim);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.levels {
-    display: inline-flex;
-    flex-wrap: wrap;
-    border: 1px solid var(--kb-line-strong);
-    border-radius: 0;
-    overflow: hidden;
-}
-
-.levels button {
-    min-height: 36px;
-    padding: 0 0.75rem;
-    border: 0;
-    border-right: 1px solid var(--kb-line);
-    border-radius: 0;
-    background: transparent;
-    color: var(--kb-mist);
-    font: inherit;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.levels button:last-child {
-    border-right: 0;
-}
-
-.levels button[aria-pressed="true"] {
-    background: var(--kb-accent-soft);
-    color: var(--kb-gold);
-    font-weight: 700;
-}
-
-.plan {
-    display: grid;
-    gap: 0.9rem;
-    padding: 1.1rem 1.2rem;
-    border: 1px solid var(--kb-gold);
-    border-radius: 0;
-    background: var(--kb-surface);
-}
-
-.plan h2 {
-    margin: 0;
-    color: var(--kb-moon);
-    font-family: var(--font-display);
-    font-size: 20px;
-}
-
-.plan ol {
-    display: grid;
-    gap: 0.45rem;
-    margin: 0;
-    padding-left: 1.3rem;
-    color: var(--kb-mist);
-    line-height: 1.7;
-}
-
-.plan ol b {
-    color: var(--kb-moon);
-}
-
-.planActions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.note {
-    margin: 0;
-    color: var(--kb-dim);
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.history {
-    display: grid;
-    gap: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--kb-line);
-}
-
-.history li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.3rem 1rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--kb-line);
-    color: var(--kb-mist);
-    font-size: 14px;
-}
-
-.history time {
-    color: var(--kb-dim);
-    font-family: var(--font-mono);
-    font-size: 12px;
-}
-
-.history b {
-    color: var(--kb-moon);
-    font-weight: 600;
-}
-
-.history a,
-.history button {
-    color: var(--kb-gold);
-}
-
-.history button {
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    cursor: pointer;
-}
-
-.history .remove {
-    margin-left: auto;
-    color: var(--kb-dim);
 }
 
 /* Keeps the space the books and questions take while the subject's questions load, so nothing below jumps. */

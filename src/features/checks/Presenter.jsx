@@ -74,7 +74,14 @@ function Choices({ item, revealed, tally, showTally, onTally, misconceptions }) 
     const total = choices.reduce((sum, choice) => sum + (tally[choice.key] || 0), 0)
     // the wrong answer most of the class gave, once anyone counted
     const top = total ? choices.filter(choice => !choice.correct).sort((a, b) => (tally[b.key] || 0) - (tally[a.key] || 0))[0] : null
-    const state = choice => (!revealed ? '' : choice.correct ? styles.right : styles.wrong)
+    // the teacher taps an option to mark what the class chose; tap again to clear (marking never reveals anything)
+    const [marked, setMarked] = useState({})
+    const markKey = choice => `${item.id}:${choice.key}`
+    const toggleMark = choice => setMarked(current => ({ ...current, [markKey(choice)]: !current[markKey(choice)] }))
+    const state = choice => `${!revealed ? '' : choice.correct ? styles.right : styles.wrong} ${marked[markKey(choice)] ? styles.marked : ''}`
+    const markButton = (choice, label) => (
+        <button type="button" className={styles.markHit} aria-pressed={Boolean(marked[markKey(choice)])} aria-label={`标出全班的选择：${label}`} onClick={() => toggleMark(choice)} />
+    )
     const caption = choice => (revealed && !choice.correct && choice.misconceptions.length
         ? <span className={`${styles.caption} ${top && top.key === choice.key && tally[choice.key] ? styles.captionTop : ''}`}>可能想的是：{choice.misconceptions.map(id => misconceptions[id]?.name).filter(Boolean).join('；或 ')}</span>
         : null)
@@ -84,6 +91,7 @@ function Choices({ item, revealed, tally, showTally, onTally, misconceptions }) 
             <div className={styles.judge}>
                 {choices.map(choice => (
                     <div key={choice.key} className={`${styles.option} ${styles.judgeOption} ${state(choice)}`}>
+                        {markButton(choice, choice.key === 'agree' ? '同意' : '不同意')}
                         {choice.key === 'agree' ? <ThumbsUpIcon weight="fill" className={styles.thumb} aria-hidden="true" /> : <ThumbsDownIcon weight="fill" className={styles.thumb} aria-hidden="true" />}
                         <span className={styles.optionText}>{choice.text}</span>
                         {revealed ? (choice.correct ? <CheckIcon weight="bold" className={styles.mark} aria-label="正确" /> : <XIcon weight="bold" className={styles.mark} aria-label="错误" />) : null}
@@ -134,7 +142,8 @@ function Choices({ item, revealed, tally, showTally, onTally, misconceptions }) 
         return (
             <ol className={styles.steps}>
                 {choices.map(choice => (
-                    <li key={choice.key} className={`${styles.option} ${styles.stepRow} ${revealed && choice.correct ? styles.stepWrong : ''}`}>
+                    <li key={choice.key} className={`${styles.option} ${styles.stepRow} ${revealed && choice.correct ? styles.stepWrong : ''} ${marked[markKey(choice)] ? styles.marked : ''}`}>
+                        {markButton(choice, choice.label)}
                         <span className={styles.badge}>{choice.label}</span>
                         <MathText className={styles.optionText} text={choice.text} />
                         <Tally value={tally[choice.key] || 0} max={max} show={counting} onChange={delta => onTally(choice.key, delta)} />
@@ -149,6 +158,7 @@ function Choices({ item, revealed, tally, showTally, onTally, misconceptions }) 
         <div className={`${styles.options} ${long ? styles.optionsList : ''}`}>
             {choices.map(choice => (
                 <div key={choice.key} className={`${styles.option} ${state(choice)}`}>
+                    {markButton(choice, choice.label)}
                     <span className={styles.badge}>{choice.label}</span>
                     <MathText className={styles.optionText} text={choice.text} />
                     {revealed ? (choice.correct ? <CheckIcon weight="bold" className={styles.mark} aria-label="正确" /> : <XIcon weight="bold" className={styles.mark} aria-label="错误" />) : null}
@@ -369,6 +379,8 @@ export default function Presenter({ slides, title, misconceptions, onExit, onDow
             if (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/u.test(event.target.tagName)) return
             if (event.metaKey || event.ctrlKey) return
             const key = event.key
+            // on a focused button, Space and Enter press it (mark an option, adjust a count) instead of turning the page
+            if (event.target instanceof HTMLElement && event.target.tagName === 'BUTTON' && (key === ' ' || key === 'Enter')) return
             // number keys count answers: 1–4 (Shift: five at once, Alt: take one back)
             const digit = /^Digit([1-9])$/u.exec(event.code)
             if (digit && keysFor.length && (slide.kind === 'question' || slide.kind === 'reveal')) {

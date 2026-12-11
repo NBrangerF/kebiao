@@ -15,6 +15,7 @@ import { bookHref, loadAllBooks } from '../features/mybook/BookPicker.jsx'
 import { alignmentUnits, pointIndex, v2Slug } from '../features/textbooks/alignmentModel'
 import UnitMap from '../features/textbooks/UnitMap'
 import { loadChecksIndex } from '../features/checks/checksData.js'
+import { trackUmamiEvent } from '../observability/umamiTelemetry.js'
 import { bookKeyOf, subjectByName } from '../features/checks/subjects.js'
 import styles from './TextbookDetailPage.module.css'
 
@@ -30,6 +31,20 @@ const RELATION_LABELS = {
 }
 
 const SCOPE_PREVIEW_LIMIT = 12
+
+// 1上 → 1下 → 2上 …; a 全一册 sits at the start of its grade
+const volumeOrder = book => Number(book.grade) * 2 + (String(book.volume || '').startsWith('下') ? 1 : 0)
+
+// the volume before and after this one, same edition and subject (null when there is none)
+function neighbourVolumes(book, books) {
+    const mine = volumeOrder(book)
+    const shelf = books.filter(item => item.edition_name === book.edition_name && item.subject === book.subject && Number.isFinite(volumeOrder(item)))
+    const nearest = (pick, better) => shelf.filter(item => pick(volumeOrder(item), mine)).reduce((best, item) => (!best || better(volumeOrder(item), volumeOrder(best)) ? item : best), null)
+    return {
+        prev: nearest((a, b) => a < b, (a, b) => a > b),
+        next: nearest((a, b) => a > b, (a, b) => a < b)
+    }
+}
 
 function StandardScopeLinks({ standardCodes }) {
     if (!standardCodes.length) return null
@@ -98,12 +113,17 @@ export default function TextbookDetailPage() {
     const myBook = useMyBook()
     // the same volume in the other editions: 人教版 and 北师大版 数学5上
     const [siblings, setSiblings] = useState(null)
+    // 上一册 / 下一册 of the same edition and subject, from the same book list
+    const [neighbours, setNeighbours] = useState({ prev: null, next: null })
     useEffect(() => {
         if (!book) return undefined
         let active = true
         setSiblings(null)
+        setNeighbours({ prev: null, next: null })
         loadAllBooks().then(books => {
-            if (active) setSiblings(books.filter(item => item.edition_id !== book.edition_id && item.subject === book.subject && item.grade === book.grade && item.volume === book.volume))
+            if (!active) return
+            setSiblings(books.filter(item => item.edition_id !== book.edition_id && item.subject === book.subject && item.grade === book.grade && item.volume === book.volume))
+            setNeighbours(neighbourVolumes(book, books))
         }).catch(() => { if (active) setSiblings([]) })
         return () => { active = false }
     }, [book])
@@ -209,6 +229,12 @@ export default function TextbookDetailPage() {
                                 {siblings.map(item => <Link key={item.edition_id} to={bookHref(item)}>{item.edition_name}{item.platform_only ? '（只有课目录）' : ''}</Link>)}
                             </p>
                         ) : null}
+                        {neighbours.prev || neighbours.next ? (
+                            <p className={styles.volumes}>
+                                {neighbours.prev ? <Link to={bookHref(neighbours.prev)} rel="prev">← 上一册 · {neighbours.prev.grade}年级{String(neighbours.prev.volume).slice(0, 1)}</Link> : null}
+                                {neighbours.next ? <Link to={bookHref(neighbours.next)} rel="next">下一册 · {neighbours.next.grade}年级{String(neighbours.next.volume).slice(0, 1)} →</Link> : null}
+                            </p>
+                        ) : null}
                         {mapUnits.length ? (
                             <ul className={styles.figures}>
                                 <li><b>{mapUnits.length}</b><span>章</span></li>
@@ -219,7 +245,7 @@ export default function TextbookDetailPage() {
                         <div className={styles.actions}>
                             <Link className="btn btn-primary" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}`}>用这本书备课 →</Link>
                             {platformUnits.length ? <Link className={styles.textLink} to={`/textbooks/${book.edition_id}/standards`}>课标对应表</Link> : null}
-                            {checksHref ? <Link className={styles.textLink} to={checksHref}>课堂诊断题</Link> : null}
+                            {checksHref ? <Link className={styles.textLink} to={checksHref} onClick={() => trackUmamiEvent('checks_open', { where: 'textbook' })}>课堂诊断题</Link> : null}
                             <Link className={styles.textLink} to={`/textbooks/${book.edition_id}/read`}>看原书</Link>
                             {myBook && myBook.subject === book.subject && myBook.edition !== book.edition_id ? <button type="button" className={styles.textLink} onClick={() => saveMyBook(bookFields(book))}>设为我的书</button> : null}
                         </div>

@@ -563,10 +563,51 @@ button.badge:focus-visible {
 }
 
 .checkLink {
-    display: inline-block;
-    margin-top: 6px;
-    color: var(--kb-mist);
+    margin: 6px 0 0;
+    color: var(--kb-dim);
     font-size: 14px;
+}
+
+.checkLink a {
+    color: var(--kb-mist);
+}
+
+.indicatorCopy {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--kb-dim);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    vertical-align: baseline;
+}
+
+.indicatorCopy:hover,
+.indicatorCopy:focus-visible {
+    color: var(--kb-moon);
+    text-decoration: underline;
+}
+
+.checksToggle {
+    justify-self: start;
+    min-height: 36px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--kb-line-strong);
+    background: transparent;
+    color: var(--kb-mist);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.checksToggle:hover,
+.checksToggle:focus-visible {
+    border-color: var(--kb-moon);
+    color: var(--kb-moon);
 }
 
 .legacy {

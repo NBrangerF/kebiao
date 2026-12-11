@@ -14,6 +14,18 @@
 
 .notes { scroll-margin-top: 80px; }
 
+/* 核心素养 are names to recall, not links: a plain line of text, no chip, pill or pointer */
+.coreLiteracy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.coreLiteracy li { color: var(--kb-mist); font-size: 14px; line-height: 1.8; }
+
 /* 先读 → 速记 → 试讲 → 词典 */
 .route {
     display: grid;

@@ -11,7 +11,7 @@ const answerText = item => {
 }
 
 /** One question as a small paper slide, with what it can reveal and its answer folded away. */
-export default function QuestionCard({ item, misconceptions, selected, onToggle, back = '/checks', headingLevel = 3 }) {
+export default function QuestionCard({ item, misconceptions, selected, onToggle, onPresent, back = '/checks', headingLevel = 3 }) {
     const Heading = `h${headingLevel}`
     const choices = item.type === 'choice' || item.type === 'step' ? choicesOf(item) : []
     const reveals = misconceptionsOf(item).map(id => misconceptions[id]).filter(Boolean)
@@ -46,7 +46,7 @@ export default function QuestionCard({ item, misconceptions, selected, onToggle,
                         {selected ? '已选' : '选这题'}
                     </button>
                 ) : null}
-                <Link className={styles.present} to={presentHref([item.id], { back })}>放映这一题</Link>
+                <Link className={styles.present} to={presentHref([item.id], { back })} onClick={onPresent}>放映这一题</Link>
                 <span className={styles.points}>{item.points.map(code => <Link key={code} to={`/standards/${code.replace(/\.\d+$/u, '')}#${code}`}>{code}</Link>)}</span>
             </footer>
         </article>

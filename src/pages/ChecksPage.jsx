@@ -5,6 +5,7 @@ import QuestionCard from '../features/checks/QuestionCard.jsx'
 import { MarkupContext } from '../features/checks/markup.js'
 import { bookGroups, bookInGroup, bookOfKey, buildDeck, loadBank, loadChecksIndex, pickBook, pickSubject, presentHref, questionsForBook, questionsForPoint, unitsOf } from '../features/checks/checksData.js'
 import { subjectBySlug } from '../features/checks/subjects.js'
+import { trackUmamiEvent } from '../observability/umamiTelemetry.js'
 import { publisherOf, useMyBook } from '../features/mybook/myBook.js'
 import { STATIC_PAGE_META } from '../seo/pageMeta.js'
 import { usePageMeta } from '../seo/usePageMeta.js'
@@ -63,6 +64,7 @@ export default function ChecksPage() {
     const units = unitsOf(items)
     const total = index.subjects.reduce((sum, entry) => sum + entry.questions, 0)
     const back = `/checks?${point ? `point=${point}` : `subject=${slug}&book=${encodeURIComponent(bookKey)}`}`
+    const trackOpen = () => trackUmamiEvent('checks_open', { where: 'checks_page' })
     const toggle = id => setSelected(current => (current.includes(id) ? current.filter(entry => entry !== id) : [...current, id]))
     const chosen = ready ? selected.map(id => bank.items.find(item => item.id === id)).filter(Boolean) : []
     const deckTitle = chosen.length === 1 ? chosen[0].unit : `${point || `${bank?.subject || ''} ${book?.short || ''}`} · 课堂诊断`
@@ -78,6 +80,7 @@ export default function ChecksPage() {
     return (
         <MarkupContext.Provider value={(ready && bank.markup) || 'math'}>
             <div className={`container ${concepts.page} ${chosen.length ? styles.withBar : ''}`}>
+                <p className={styles.scopeNote}>诊断题现在主要在标准页和备课页里用；这里是全部题目。</p>
                 <header className={concepts.hero}>
                     <p className={concepts.kicker}>课堂诊断 · {index.subjects.length} 个学科 · {total} 题</p>
                     <h1 className={concepts.title}>上课先问一道题，看清全班怎么想</h1>
@@ -89,7 +92,6 @@ export default function ChecksPage() {
                         <li><b>拇指上下</b>同意吗：同意竖起大拇指，不同意拇指朝下</li>
                         <li><b>草稿纸举起</b>写答案：写好后听口令一起举起来</li>
                     </ul>
-                    <p className={styles.afterLink}><Link to={`/checks/after?subject=${slug}${bookKey ? `&book=${encodeURIComponent(bookKey)}` : ''}`}>批完作业了？记下看到的错法，生成明天开课 5 分钟 →</Link></p>
                 </header>
 
                 <nav className={styles.subjects} aria-label="选学科">
@@ -137,11 +139,11 @@ export default function ChecksPage() {
                     <section key={`${unit.items[0].book}-${unit.unit}`} className={styles.unit} aria-labelledby={`unit-${unit.items[0].book}-${unit.unit}`}>
                         <div className={styles.unitHead}>
                             <h2 id={`unit-${unit.items[0].book}-${unit.unit}`}>{point ? `${shortOf(unit.items[0].book)} · ` : ''}{unit.unit}<small>{unit.items.length} 题</small></h2>
-                            <Link to={presentHref(unit.items.map(item => item.id), { title: unit.unit, back })}>整个单元连着放</Link>
+                            <Link to={presentHref(unit.items.map(item => item.id), { title: unit.unit, back })} onClick={trackOpen}>整个单元连着放</Link>
                         </div>
                         <div className={styles.grid}>
                             {unit.items.map(item => (
-                                <QuestionCard key={item.id} item={item} misconceptions={bank.misconceptions} selected={selected.includes(item.id)} onToggle={toggle} back={back} />
+                                <QuestionCard key={item.id} item={item} misconceptions={bank.misconceptions} selected={selected.includes(item.id)} onToggle={toggle} onPresent={trackOpen} back={back} />
                             ))}
                         </div>
                     </section>
@@ -167,7 +169,7 @@ export default function ChecksPage() {
                             ))}
                         </fieldset>
                         <span className={styles.barActions}>
-                            <button type="button" className={styles.primary} onClick={() => navigate(presentHref(selected, { extras, title: deckTitle, back }))}>投影放映</button>
+                            <button type="button" className={styles.primary} onClick={() => { trackOpen(); navigate(presentHref(selected, { extras, title: deckTitle, back })) }}>投影放映</button>
                             <button type="button" onClick={download} disabled={busy}>{busy ? '正在生成 PPT' : '下载 PPT'}</button>
                             <button type="button" className={styles.quiet} onClick={() => setSelected([])}>清空</button>
                         </span>

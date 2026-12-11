@@ -32,6 +32,20 @@
       }
     };
   </script>
+  <script>
+    // Owner opt-out: open any page with ?notrack=1 once to stop Clarity and Umami in this browser (?notrack=0 undoes it).
+    // Umami honours its own localStorage "umami.disabled" switch; Clarity and the engaged tag read window.kebiaoNoTrack.
+    (function() {
+      var off = false;
+      try {
+        var q = new URLSearchParams(location.search).get("notrack");
+        if (q === "1") { localStorage.setItem("kebiao_notrack", "1"); localStorage.setItem("umami.disabled", "1"); }
+        else if (q === "0") { localStorage.removeItem("kebiao_notrack"); localStorage.removeItem("umami.disabled"); }
+        off = localStorage.getItem("kebiao_notrack") === "1";
+      } catch (_) {}
+      window.kebiaoNoTrack = off;
+    })();
+  </script>
   <!-- async, not defer: a deferred script here would hold back the page's own script until it arrives -->
   <script
     async
@@ -46,12 +60,31 @@
   ></script>
   <script>
     (function(c,l,a,r,i,t,y){
+      if (c.kebiaoNoTrack) return;
       if (!["kebiao.org", "www.kebiao.org"].includes(l.location.hostname)) return;
       if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "ygjgrzcti8");
+  </script>
+  <script>
+    // "Engaged" = the visitor actually touched the page once (crawlers don't). Tag it in Clarity, and once per session in Umami.
+    (function() {
+      if (window.kebiaoNoTrack) return;
+      var events = ["pointerdown", "keydown", "scroll", "touchstart"];
+      function fire() {
+        events.forEach(function(e) { window.removeEventListener(e, fire, true); });
+        try { if (typeof window.clarity === "function") window.clarity("set", "engaged", "1"); } catch (_) {}
+        try {
+          if (!sessionStorage.getItem("kebiao_engaged") && window.umami && typeof window.umami.track === "function") {
+            window.umami.track("engaged");
+            sessionStorage.setItem("kebiao_engaged", "1");
+          }
+        } catch (_) {}
+      }
+      events.forEach(function(e) { window.addEventListener(e, fire, { passive: true, capture: true }); });
+    })();
   </script>
 </head>
 

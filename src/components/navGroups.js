@@ -20,7 +20,6 @@ export const NAV_GROUPS = [
         owns: ['/lesson-plan', '/checks', '/guide'],
         items: [
             { to: '/lesson-plan', label: '备课助手' },
-            { to: '/checks', label: '课堂诊断' },
             { to: '/guide', label: '上手指南' }
         ]
     },

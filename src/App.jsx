@@ -66,7 +66,6 @@ const GuidePage = lazyRoute(() => import('./pages/GuidePage'))
 const AiConnectPage = lazyRoute(() => import('./pages/AiConnectPage'))
 const StandardsHubPage = lazyRoute(() => import('./pages/StandardsHubPage'))
 const ChecksPage = lazyRoute(() => import('./pages/ChecksPage'))
-const ChecksAfterPage = lazyRoute(() => import('./pages/ChecksAfterPage'))
 const ChecksPresentPage = lazyRoute(() => import('./pages/ChecksPresentPage'))
 
 // v2 codes (MA-S1-NA-01, MA-S1-NA-01.3) open the standard; old codes move to where their record now lives.
@@ -182,7 +181,7 @@ function App() {
                     <Route path="/guide" element={route('guide', lazyPage(<GuidePage />, '正在打开上手指南'))} />
                     <Route path="/ai" element={route('ai', lazyPage(<AiConnectPage />, '正在打开在智能体里用 kebiao'))} />
                     <Route path="/checks" element={route('checks', lazyPage(<ChecksPage />, '正在打开课堂诊断'))} />
-                    <Route path="/checks/after" element={route('checksAfter', lazyPage(<ChecksAfterPage />, '正在打开批完就用'))} />
+                    <Route path="/checks/after" element={<Navigate to="/checks" replace />} />
                     <Route path="/checks/present" element={route('checksPresent', lazyPage(<ChecksPresentPage />, '正在准备放映'))} />
                     <Route path="/knowledge-graph" element={route('knowledgeGraph', lazyPage(<KnowledgeGraphPage />, '正在展开知识图谱'))} />
                     <Route path="/knowledge-graph/:slug" element={route('knowledgeGraph', lazyPage(<KnowledgeGraphPage />, '正在展开知识图谱'))} />

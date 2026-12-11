@@ -77,7 +77,11 @@ test('a teacher picks a textbook on the home page and it becomes 我的书', asy
     await picker.getByRole('button', { name: /人教版/ }).click()
     await picker.getByRole('link', { name: /打开 数学七上 · 人教版/ }).click()
     await expect(page).toHaveURL(/\/textbooks\/ed_006d5ed61c055eb63857$/)
-    await expect(page.getByRole('banner').getByRole('link', { name: /我的书：数学7年级上册/ })).toBeVisible()
+    // on its own page the 我的书 chip opens a small menu instead of linking to itself
+    const chip = page.getByRole('banner').getByRole('button', { name: /我的书：数学7年级上册/ })
+    await expect(chip).toBeVisible()
+    await chip.click()
+    await expect(page.getByRole('banner').getByRole('link', { name: '换一本' })).toHaveAttribute('href', '/textbooks')
 
     await page.goto('/')
     await expect(page.getByRole('heading', { name: '数学 7 年级上册' })).toBeVisible()

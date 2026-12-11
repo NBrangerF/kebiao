@@ -77,7 +77,7 @@ export default function TeacherExamPage() {
                     <section key={subject.slug} id={`exam-${subject.slug}`} className={styles.examSubject} style={{ '--subject-color': subject.color || 'var(--kb-gold)' }} aria-labelledby={`exam-${subject.slug}-title`}>
                         <h2 id={`exam-${subject.slug}-title`}>{subject.name}<Link to={`/concepts/subjects/${subject.slug}`}>看这门课的骨架</Link></h2>
                         <h3>核心素养</h3>
-                        <ul className={styles.literacy} aria-label={`${subject.name}核心素养`}>
+                        <ul className={exam.coreLiteracy} aria-label={`${subject.name}核心素养`}>
                             {subject.core_literacy.map(name => <li key={name}>{name}</li>)}
                         </ul>
                         <h3>课程理念</h3>

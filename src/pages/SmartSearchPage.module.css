@@ -59,6 +59,9 @@
 .aside { position: sticky; top: 6rem; max-height: calc(100vh - 7rem); overflow-y: auto; }
 .main { min-width: 0; }
 
+/* the reading panel sits above the results on phones; keep the gap to them */
+.understanding { margin-bottom: clamp(24px, 3vw, 40px); }
+
 .understandingTitle {
     margin: 12px 0 0;
     color: var(--kb-moon);

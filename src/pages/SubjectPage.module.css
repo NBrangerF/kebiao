@@ -69,7 +69,13 @@
 .four .sbtn { min-height: 64px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; }
 .four .ct { padding-left: 16px; }
 
-.cue { display: inline-flex; align-items: center; gap: 12px; margin-top: 40px; color: var(--kb-dim); font-size: 14px; letter-spacing: 0.02em; }
+.cue { position: relative; display: inline-flex; align-items: center; gap: 12px; margin-top: 40px; border: 0; background: none; color: var(--kb-dim); font-family: inherit; font-size: 14px; letter-spacing: 0.02em; cursor: pointer; transition: color 0.2s; }
+.cue:hover { color: var(--kb-moon); }
+.cue:focus-visible { outline: 2px solid var(--kb-moon); outline-offset: 4px; }
+/* a taller tap area than the 14px line, without moving anything */
+.cue::after { position: absolute; inset: -6px -8px; content: ''; }
+/* focus lands on the table from the cue; the section itself is not a control */
+.table:focus { outline: none; }
 .cue i { display: block; width: 1px; height: 36px; background: linear-gradient(var(--kb-gold), transparent); transform-origin: top; animation: cue 2.4s var(--kb-ease) infinite; }
 
 @keyframes cue {

@@ -498,11 +498,7 @@ function checksPages() {
 <p class="kbp-kicker">课堂诊断 · ${checkBanks.length} 个学科 · ${total} 题</p>
 <h1>上课先问一道题，看清全班怎么想</h1>
 <p class="kbp-lede">${esc(STATIC_PAGE_META['/checks'].description)}</p>
-<p>${link('/checks/after', '批完就用：批完作业，明天开课 5 分钟补上')}</p>
 ${checkBanks.map(bank => section(`${bank.subject} · ${bank.items.length} 题 · ${Object.keys(bank.misconceptions).length} 种常见错法`, list(bank.books.map(book => bookLine(bank, book))))).join('')}`, { jsonLd: [breadcrumbs(crumbs)] })
-    add(STATIC_PAGE_META['/checks/after'], `${crumbNav([...crumbs, ['批完就用', '/checks/after']])}
-<h1>批完作业，点一下看到的错法，明天开课用 5 分钟补上</h1>
-<p class="kbp-lede">${esc(STATIC_PAGE_META['/checks/after'].description)}</p>`, { jsonLd: [breadcrumbs([...crumbs, ['批完就用', '/checks/after']])] })
 }
 
 function teacherExamPage() {
