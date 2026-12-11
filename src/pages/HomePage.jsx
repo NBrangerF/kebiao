@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useSky, useSkyView, useStarmap } from '../features/starmap/SkyProvider.jsx'
-import { F, searchStarmap, starHref } from '../features/starmap/starmapData.js'
+import { C, F, searchStarmap, starHref, stageRange } from '../features/starmap/starmapData.js'
 import Ignite from '../features/starmap/Ignite.jsx'
-import { useCountUp } from '../features/starmap/motionHooks.js'
+import { useCountUp, useScramble } from '../features/starmap/motionHooks.js'
 import { useMyBook } from '../features/mybook/myBook.js'
 import BookPicker from '../features/mybook/BookPicker.jsx'
-import HomeBookCard from '../features/mybook/HomeBookCard.jsx'
 import MyBookCard from '../features/mybook/MyBookCard.jsx'
 import styles from './HomePage.module.css'
 
+// The star the hero shows before the star map has loaded.
+const FEATURE = { code: 'MA-S2-NA-02.1', title: '在简单的实际情境中，运用四则混合运算解决问题' }
 // Below the first screen, one step of the star map: the 14 subjects, which are also the way in by subject.
 // 并排看 lives on 学科总览 (/standards#compare).
 const CAPTIONS = [
@@ -43,22 +44,66 @@ function RailLink({ to, color, name, count, list, compact, title }) {
     )
 }
 
+// The lit star's caption opens that 要点; while pointer or focus is on it, the sky keeps this star lit.
+function NowBlock({ K, idx, codeRef, dotRef, holdRef }) {
+    const { revealTo } = useSky()
+    const s = K ? K.S[idx] : null
+    const code = s ? s[F.CODE] : FEATURE.code
+    const to = starHref(code)
+    const scrambleRef = useScramble(code)
+    const color = s ? K.subjects[s[F.SUBJ]].color : '#3FA2E0'
+    const setCode = el => { scrambleRef.current = el; codeRef.current = el }
+    const hold = on => () => { holdRef.current = on }
+    return (
+        <Link
+            to={to}
+            className={styles.now}
+            style={{ '--c': color }}
+            data-kb-live="now-star"
+            onPointerEnter={hold(true)}
+            onPointerLeave={hold(false)}
+            onFocus={hold(true)}
+            onBlur={hold(false)}
+            onClick={event => { event.preventDefault(); const r = event.currentTarget.getBoundingClientRect(); revealTo(to, r.left + 12, r.top + 16) }}
+        >
+            <p className={styles.nowMeta}>
+                <i ref={dotRef} />
+                <span>{s ? `${K.subjects[s[F.SUBJ]].name} · ${stageRange(K, s[F.SUBJ], s[F.BAND])} · ${K.cons[s[F.CON]][C.NAME]}` : '数学 · 3–4 年级'}</span>
+                <code ref={setCode} />
+            </p>
+            <Ignite key={code} as="p" className={styles.nowText} text={s ? s[F.TITLE] : FEATURE.title} step={30} />
+        </Link>
+    )
+}
+
 function HomePage() {
     const { K } = useStarmap()
     const { engineRef, revealTo, openPalette } = useSky()
     const storyRef = useRef(null)
     const capRefs = useRef([])
+    const codeRef = useRef(null)
+    const dotRef = useRef(null)
     const pageRef = useRef(null)
     const booksRef = useRef(null)
+    const holdRef = useRef(false)
+    const [nowIdx, setNowIdx] = useState(-1)
     const [query, setQuery] = useState('')
     const count = useCountUp(K ? K.N : 2579, 2200)
     const navigate = useNavigate()
     const myBook = useMyBook()
     const [changing, setChanging] = useState(false)
 
+    useEffect(() => {
+        if (K && nowIdx < 0) setNowIdx(K.codeIndex.get(FEATURE.code) ?? 0)
+    }, [K, nowIdx])
+
     const homeConfig = useMemo(() => ({
         get storyEl() { return storyRef.current },
         get capEls() { return capRefs.current },
+        get nowCodeEl() { return codeRef.current },
+        get nowDotEl() { return dotRef.current },
+        get holdNow() { return holdRef.current },
+        onNow: i => setNowIdx(i),
         onStarClick: (i, x, y) => { if (K) revealTo(starHref(K.S[i][F.CODE]), x, y) }
     }), [K, revealTo])
     useSkyView('home', K ? homeConfig : null, K ? 'ready' : 'waiting')
@@ -68,6 +113,8 @@ function HomePage() {
         engineRef.current?.setRestHighlight(results)
         return () => engineRef.current?.setRestHighlight(null)
     }, [results, engineRef])
+
+    const narrow = typeof window !== 'undefined' && window.innerWidth < 760
 
     // the cue under the search scrolls to the textbook section and moves focus there
     const toBooks = () => {
@@ -103,12 +150,14 @@ function HomePage() {
                             <button className={styles.go} type="submit" data-kb-telemetry-task="search_start"><SearchIcon size={17} />搜索课标</button>
                         </form>
                         <p className={styles.match} aria-live="polite">{results == null ? '' : results.length ? `${results.length} 颗亮起 · 回车看是哪几条` : '星图里没有字面匹配 · 回车用一句话检索'}</p>
+                        <button type="button" className={styles.cue} onClick={toBooks}><i aria-hidden="true" />向下：从你手上的教材开始</button>
                     </div>
-                    {/* 我的教材: right of the copy beside the 课标 glyph on desktop, directly under the search on phones */}
-                    <div className={styles.heroBook}>
-                        <HomeBookCard />
-                    </div>
-                    <button type="button" className={styles.cue} onClick={toBooks}><i aria-hidden="true" />向下：从你手上的教材开始</button>
+                    {/* the star lit in the 课标 glyph, joined to its caption by a gold line; phones show the glyph only */}
+                    {narrow ? null : (
+                        <div className={styles.heroSky}>
+                            <NowBlock K={K} idx={nowIdx < 0 ? 0 : nowIdx} codeRef={codeRef} dotRef={dotRef} holdRef={holdRef} />
+                        </div>
+                    )}
                 </div>
             </section>
 

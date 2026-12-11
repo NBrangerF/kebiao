@@ -48,7 +48,7 @@ test('home keeps the subject entries reachable; 可迁移技能 sits in the 课�
     await page.goto('/')
     await expect(page).toHaveTitle(/kebiao/)
     await expect(page.getByRole('heading', { level: 1, name: /学生该学会什么/ })).toBeVisible()
-    // the first screen is a search and 我的教材, the book picker; 教资 has its own place in the header
+    // the first screen is a search; the book picker sits just below; 教资 has its own place in the header
     await expect(page.getByRole('group', { name: '选一本教材' }).first()).toBeVisible()
     await expect(page.getByRole('heading', { name: '考前把课标读懂' })).toHaveCount(0)
     await expect(page.getByRole('banner').getByRole('link', { name: '教资', exact: true }).first()).toHaveAttribute('href', '/teacher-exam')
@@ -72,12 +72,11 @@ test('home keeps the subject entries reachable; 可迁移技能 sits in the 课�
 
 test('a teacher picks a textbook on the home page and it becomes 我的书', async ({ page }) => {
     await page.goto('/')
-    // the first screen's card: three selects, then open (the 人教版 is the default edition)
-    const picker = page.getByRole('group', { name: '选一本教材' }).first()
-    await picker.getByLabel('学段').selectOption('初中')
-    await picker.getByLabel('学科').selectOption('数学')
-    await picker.getByLabel('年级（册）').selectOption({ label: '7 年级上册' })
-    await picker.getByRole('link', { name: /打开 数学 7 年级上册/ }).click()
+    const picker = page.getByRole('group', { name: '选一本教材' })
+    await picker.getByRole('button', { name: '数学', exact: true }).click()
+    await picker.getByRole('button', { name: '7 年级上册' }).click()
+    await picker.getByRole('button', { name: /人教版/ }).click()
+    await picker.getByRole('link', { name: /打开 数学七上 · 人教版/ }).click()
     await expect(page).toHaveURL(/\/textbooks\/ed_006d5ed61c055eb63857$/)
     // on its own page the 我的书 chip opens a small menu instead of linking to itself
     const chip = page.getByRole('banner').getByRole('button', { name: /我的书：数学7年级上册/ })
@@ -86,10 +85,8 @@ test('a teacher picks a textbook on the home page and it becomes 我的书', asy
     await expect(page.getByRole('banner').getByRole('link', { name: '换一本' })).toHaveAttribute('href', '/textbooks')
 
     await page.goto('/')
-    // the first screen now shows 我的教材 with the way into 备课
-    const mine = page.getByRole('group', { name: '我的教材' })
-    await expect(mine.getByRole('heading', { name: '数学 7 年级上册' })).toBeVisible()
-    await expect(mine.getByRole('link', { name: '用这本书备课 →' })).toHaveAttribute('href', /\/lesson-plan\?subject=.+&edition=ed_006d5ed61c055eb63857/)
+    await expect(page.getByRole('heading', { name: '数学 7 年级上册' })).toBeVisible()
+    await expect(page.getByRole('link', { name: '用这本书备课 →' })).toHaveAttribute('href', /\/lesson-plan\?subject=.+&edition=ed_006d5ed61c055eb63857/)
     await page.goto('/lesson-plan')
     await expect(page).toHaveURL(/edition=ed_006d5ed61c055eb63857/)
 })

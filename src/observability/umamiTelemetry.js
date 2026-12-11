@@ -33,7 +33,6 @@ const EVENT_PROPERTIES = Object.freeze({
     // 12-11: 课堂诊断 demoted; count where its questions still get opened
     checks_open: ['where'],
     indicator_copy: ['code'],
-    home_book_open: ['state'],
     standard_pdf_open: ['standard_code']
 })
 
