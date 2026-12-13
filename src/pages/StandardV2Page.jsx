@@ -184,14 +184,17 @@ function CopyCitationButton({ standard, subjectName, stageLabel }) {
 
 function CopyPromptButton({ standard, subjectName }) {
     const [copied, setCopied] = useState(false)
+    // 数学 1–6 年级 states some limits (「不包括……」) in the 学业要求 rather than the 要点
+    const limits = (standard.requirements || []).filter(item => /不包括|不要求/u.test(item.text))
     const text = [
         `请你作为${subjectName}教研员，依据下面这条课程标准，为（年级、教材、课题）写一份 40 分钟的教案。先告诉我这节课只落实其中哪几条要点。`,
         '',
         `${standard.code} ${standard.level2}（《义务教育课程标准（2022年版2025年修订）》）`,
         standard.statement,
         ...(standard.indicators || []).map(item => `- ${item.code}：${item.text}${item.pages?.length ? `（修订版第 ${item.pages.join('、')} 页）` : ''}`),
+        ...limits.map(item => `- ${item.section || '学业要求'}：${item.text}${item.pages?.length ? `（修订版第 ${item.pages.join('、')} 页）` : ''}`),
         '',
-        '要求：教学目标以「学生能」开头并注明依据的要点编码；先写评价任务再写教学过程；要点里写明「不包括」「不要求」的内容不要出现；不要编造课标编码或原文。',
+        `要求：教学目标以「学生能」开头并注明依据的要点编码；先写评价任务再写教学过程；${limits.length ? '要点和学业要求' : '要点'}里写明「不包括」「不要求」的内容不要出现；不要编造课标编码或原文。`,
         `来源：kebiao.org/standards/${standard.code}`
     ].join('\n')
     async function copy() {
