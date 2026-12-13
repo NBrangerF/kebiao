@@ -222,8 +222,10 @@ export async function objectiveCheckPoints(input: { objectives: string[], slug: 
     for (const code of standardCodes) {
         const found = await ctx.v2.find(code)
         if (!found) continue
+        // as on the web route: a 「不包括……」 can sit in the 学业要求 or 教学提示 rather than the 要点 (数学 1–6 年级)
+        const limits = [...(found.standard.requirements || []), ...(found.standard.guidance || [])].map(item => String(item?.text || '')).filter(Boolean)
         for (const item of found.standard.indicators || []) {
-            if (!lessonCodes.some(c => c.startsWith(`${found.standard.code}.`)) || lessonCodes.includes(item.code)) points.push({ code: item.code, text: String(item.text || ''), header: `${found.standard.level2} · ${stageLabel(found.standard, found.subject)}` })
+            if (!lessonCodes.some(c => c.startsWith(`${found.standard.code}.`)) || lessonCodes.includes(item.code)) points.push({ code: item.code, text: String(item.text || ''), header: `${found.standard.level2} · ${stageLabel(found.standard, found.subject)}`, limits })
         }
     }
     return { points, taught }
@@ -633,8 +635,10 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
                 ...item.flags.map(flag => `   · ${flag.message}`),
                 item.rewrite ? `   可以这样写：${item.rewrite}` : ''
             ].filter(Boolean).join('\n'))
+            // the limits are for the rule check; the answer keeps its old shape instead of repeating them for every 要点
+            const shown = (point: CheckPoint) => ({ code: point.code, text: point.text, header: point.header })
             return {
-                data: { ...run.output, points: points.map(point => ({ ...point, url: standardUrl(point.code.replace(/\.\d+$/u, ''), point.code) })) },
+                data: { ...run.output, uncovered: run.output.uncovered.map(shown), points: points.map(point => ({ ...shown(point), url: standardUrl(point.code.replace(/\.\d+$/u, ''), point.code) })) },
                 text: [...(taught.length && !(Array.isArray(args.codes) && args.codes.length) ? [`「${topic}」这一课主要在教：${taught.join('、')}（kebiao 逐课读教材判断）`] : []), `对照了 ${points.length} 条课标要点（kebiao 体检，引用的课标原词已核对，判断待老师核验）：`, ...lines, ...run.output.uncovered.map(point => `还没有目标落到 ${point.code}：${point.text}`), ...run.output.notes].join('\n')
             }
         }
