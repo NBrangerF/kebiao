@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 课堂学习目标, batch: every lesson with a 主要在教 要点 in public/data/v2/lesson_alignment.json is sent, one unit at a
 // time, to the production route /api/v1/lesson-plans/objectives. Results go to data/v2/lesson_objectives/<edition>.json
-// as they arrive, so a stopped run resumes where it left off.
-// Usage: node scripts/v2/write_lesson_objectives.mjs [--only ed_a,ed_b] [--limit N] [--pause 6500] [--base URL]
+// as they arrive, so a stopped run resumes where it left off. A lesson whose record has no objectives (a fix emptied
+// it) is sent again; --empty sends only those lessons.
+// Usage: node scripts/v2/write_lesson_objectives.mjs [--only ed_a,ed_b] [--empty] [--limit N] [--pause 6500] [--base URL]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -14,6 +15,7 @@ const BASE = option('--base', 'https://www.kebiao.org')
 const PAUSE = Number(option('--pause', 6500))
 const LIMIT = Number(option('--limit', 0))
 const ONLY = new Set(String(option('--only', '')).split(',').filter(Boolean))
+const EMPTY = args.includes('--empty')
 const OUT = join(ROOT, 'data/v2/lesson_objectives')
 mkdirSync(OUT, { recursive: true })
 
@@ -44,7 +46,7 @@ let failed = 0
 for (const { edition, textbook, unit, lessons } of units.values()) {
     const record = load(edition)
     const todo = lessons
-        .filter(lesson => !record.lessons[lesson.id] && lesson.matches.some(match => match[1] === 'T'))
+        .filter(lesson => !record.lessons[lesson.id]?.objectives.length && (!EMPTY || record.lessons[lesson.id]) && lesson.matches.some(match => match[1] === 'T'))
         .map(lesson => ({
             id: lesson.id,
             title: lesson.title.slice(0, 80),
