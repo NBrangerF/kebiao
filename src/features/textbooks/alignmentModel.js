@@ -53,9 +53,11 @@ export function alignmentUnits(record) {
         // a lesson with its own 学习目标 keeps its own row, so 「分一分（二）」's goals are not lost under 「分一分（一）」
         let row = unit.lessons.find(item => item.key === key && !(lesson.goals && item.goals))
         const title = lesson.title.replace(HOUR, '').trim()
-        if (!row) unit.lessons.push(row = { key, id: lesson.id, title, pdf_page: lesson.pdf_page || null, judged: false, rows: [] })
+        if (!row) unit.lessons.push(row = { key, id: lesson.id, ids: [], title, pdf_page: lesson.pdf_page || null, judged: false, rows: [] })
         // the plainest title names the row: 「正数与负数」, not 「正数与负数（一）」
         else if (title.length < row.title.length) row.title = title
+        // every lesson merged into the row: a link to any of them opens at this row
+        row.ids.push(lesson.id)
         if (!row.pdf_page && lesson.pdf_page) row.pdf_page = lesson.pdf_page
         if (Array.isArray(lesson.align)) row.judged = true
         if (!row.goals && lesson.goals) row.goals = lesson.goals

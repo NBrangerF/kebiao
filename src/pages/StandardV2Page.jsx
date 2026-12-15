@@ -121,7 +121,7 @@ function Indicator({ item, subjectName, dimmed, targeted, checks = 0, presentTo 
             <p className={styles.indicatorText}><span ref={textRef}>{revised ? withAdditions(item.text, item.check.added) : item.text}</span> <CopyIndicatorButton item={item} subjectName={subjectName} textRef={textRef} /></p>
             {item.official_examples ? <p className={styles.officialExample}>{item.official_examples}</p> : null}
             <SourceLine code={item.code} section={item.section} pages={item.pages} check={item.check} withPages={false} graph={`/knowledge-graph/${subjectOfCode(item.code)}?focus=${item.code}`} />
-            {checks && presentTo ? <p className={styles.checkLink}>这条要点有 {checks} 道诊断题 · <Link to={presentTo} onClick={() => trackUmamiEvent('checks_open', { where: 'standard' })}>放映</Link></p> : null}
+            {checks && presentTo ? <p className={styles.checkLink}>这条要点有 {checks} 道诊断题 · <Link rel="nofollow" to={presentTo} onClick={() => trackUmamiEvent('checks_open', { where: 'standard' })}>放映</Link></p> : null}
             {item.examples.length ? (
                 <details className={styles.examples}>
                     <summary>表现示例 · {item.examples.length} 条 <span>kebiao 整理</span></summary>
@@ -266,7 +266,7 @@ function StandardChecks({ standard, counts }) {
         <Sec id="standard-checks" labelledBy="checks-title" label={<><h2 id="checks-title">课堂诊断题</h2><p className={styles.labNote}>{total} 道 · 每道题对着这条标准的要点出，错选项对应一种常见错法</p></>}>
             {!open ? <button type="button" className={styles.checksToggle} onClick={() => { setOpen(true); trackUmamiEvent('checks_open', { where: 'standard' }) }}>看诊断题（{total}）</button> : (
             <div className={styles.checks}>
-                <p className={styles.checksTop}><Link to={presentHref([...new Set(allIds)].slice(0, 30), { title: standard.level2, back })} onClick={() => trackUmamiEvent('checks_open', { where: 'standard' })}>放映这些题 →</Link></p>
+                <p className={styles.checksTop}><Link rel="nofollow" to={presentHref([...new Set(allIds)].slice(0, 30), { title: standard.level2, back })} onClick={() => trackUmamiEvent('checks_open', { where: 'standard' })}>放映这些题 →</Link></p>
                 {groups.map(item => {
                     const ids = counts[item.code]
                     const bank = banks?.[subjectOfPoint(item.code)]
@@ -322,7 +322,7 @@ function TextbookLine({ code, data, list }) {
                     <p className={styles.blockNote}>国家中小学智慧教育平台免费提供，观看需登录平台账号。</p>
                 </details>
             ) : null}
-            <p className={styles.blockNote}>点书名看这本书的课标对应表：每一课教哪条、教材原话和这一课的学习目标。哪一条对不上，<Link to={`/feedback?code=${code}&title=${encodeURIComponent('「教材里在哪教」有误')}&message=${encodeURIComponent(`标准 ${code}：\n哪一课、哪一条不对，应该是：`)}`}>告诉我们</Link>。</p>
+            <p className={styles.blockNote}>点书名看这本书的课标对应表：每一课教哪条、教材原话和这一课的学习目标。哪一条对不上，<Link rel="nofollow" to={`/feedback?code=${code}&title=${encodeURIComponent('「教材里在哪教」有误')}&message=${encodeURIComponent(`标准 ${code}：\n哪一课、哪一条不对，应该是：`)}`}>告诉我们</Link>。</p>
         </Sec>
     )
 }
@@ -597,7 +597,7 @@ export default function StandardV2Page() {
                                     <div className={styles.moreMenu}>
                                         <CopyLinkButton url={shareURL} />
                                         <ShareStandardButton code={standard.code} title={standard.level2} />
-                                        <Link className={styles.badge} to={`/lesson-plan?mode=topic&subject=${encodeURIComponent(slug === 'arts' ? '艺术（音乐、美术等）' : subject.subject)}&grade=${(standard.grades || [])[0] || ''}&topic=${encodeURIComponent(standard.level2)}&codes=${standard.code}`}>用这条起草教案</Link>
+                                        <Link className={styles.badge} rel="nofollow" to={`/lesson-plan?mode=topic&subject=${encodeURIComponent(slug === 'arts' ? '艺术（音乐、美术等）' : subject.subject)}&grade=${(standard.grades || [])[0] || ''}&topic=${encodeURIComponent(standard.level2)}&codes=${standard.code}`}>用这条起草教案</Link>
                                         <CopyPromptButton standard={standard} subjectName={subject.subject} />
                                     </div>
                                 </details>

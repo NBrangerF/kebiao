@@ -757,6 +757,22 @@ test('only anonymous successful GETs are marked for the CDN cache', async () => 
     }
 })
 
+test('the site search box asks for a lesson in the request body: the words stay out of the address and the CDN cache', async () => {
+    const headers = { 'x-forwarded-for': '198.51.100.202', 'content-type': 'application/json' }
+    const found = await app.request('/api/v1/plugin/textbook-chapter', { method: 'POST', headers, body: JSON.stringify({ query: '人教版 五年级下册 分数的基本性质' }) })
+    assert.equal(found.status, 200)
+    assert.doesNotMatch(found.headers.get('cache-control') || '', /s-maxage/)
+    const body = await found.json() as any
+    assert.equal(body.mismatch, null)
+    assert.ok(body.lessons.some((item: any) => /人教版/.test(item.textbook) && item.lesson.includes('分数的基本性质')))
+    // the same answer the GET gives plugin platforms
+    const get = await (await app.request(`/api/v1/plugin/textbook-chapter?query=${encodeURIComponent('人教版 五年级下册 分数的基本性质')}`, { headers })).json() as any
+    assert.deepEqual(body.lessons.map((item: any) => item.url), get.lessons.map((item: any) => item.url))
+    const empty = await app.request('/api/v1/plugin/textbook-chapter', { method: 'POST', headers, body: 'not json' })
+    assert.equal(empty.status, 400)
+    assert.equal((await app.request('/api/v1/plugin/subjects', { method: 'POST', headers, body: '{}' })).status, 404)
+})
+
 test('OPTIONS preflight returns CORS headers', async () => {
     const response = await app.request('/api/v1/health', {
         method: 'OPTIONS',
@@ -1864,6 +1880,53 @@ test('MCP tools return cited text and structured data', async () => {
         assert.ok(!other.result.structuredContent.lessons.some((item: any) => item.url.includes(`/textbooks/${pilot[0]}/`)))
     }
 
+    // an edition or volume asked for and not found is said in words, never passed over; one lesson is listed once per book
+    const exact = (await call('find_textbook_chapter', { query: '人教版 五年级下册 分数的基本性质' })).result.structuredContent
+    assert.equal(exact.mismatch, null)
+    assert.equal(exact.lessons.filter((item: any) => /人教版/.test(item.textbook) && item.lesson.includes('分数的基本性质')).length, 1)
+    const otherVolume = await call('find_textbook_chapter', { query: '人教版 五年级上册 分数的基本性质' })
+    assert.match(otherVolume.result.structuredContent.mismatch, /上册/)
+    assert.match(otherVolume.result.content[0].text, /没有找到人教版五年级上册的这一课，下面是其他册次里的/)
+    const otherEdition = await call('find_textbook_chapter', { query: '北师大版 五年级下册 分数的基本性质' })
+    assert.match(otherEdition.result.structuredContent.mismatch, /没有找到北师大版五年级下册的这一课，下面是其他版本里的/)
+    assert.ok(otherEdition.result.structuredContent.lessons.every((item: any) => !/北师大/.test(item.textbook)))
+    // the teacher's own edition comes before the volume they named: 人教版 has 折扣问题 in 六下, 冀教版 has it in 六上
+    const ownEdition = (await call('find_textbook_chapter', { query: '人教版 六年级上册 折扣问题' })).result.structuredContent
+    assert.ok(ownEdition.lessons.length && ownEdition.lessons.every((item: any) => /人教版/.test(item.textbook) && /下册/.test(item.textbook)))
+    assert.match(ownEdition.mismatch, /其他册次里的/)
+    // a chapter of the book asked for with exactly this title is not hidden behind lessons that only share some of its words
+    const chapterFirst = (await call('find_textbook_chapter', { query: '人教版 九年级下册 酸的化学性质' })).result.structuredContent
+    assert.equal(chapterFirst.mismatch, null)
+    assert.equal(chapterFirst.lessons.length, 0)
+    assert.match(chapterFirst.results[0].chapter, /酸的化学性质/)
+    const chapterOfEdition = (await call('find_textbook_chapter', { query: '北师大版 七年级上册 有理数的乘方' })).result.structuredContent
+    assert.equal(chapterOfEdition.mismatch, null)
+    assert.ok(chapterOfEdition.results.some((item: any) => /北师大/.test(item.textbook)))
+    assert.ok(chapterOfEdition.lessons.every((item: any) => /北师大/.test(item.textbook)))
+    // every chapter has its own 「小结」: the one printed in another chapter is another lesson
+    const summary = (await call('find_textbook_chapter', { query: '人教版九年级下册《第二十七单元_相似_小结》' })).result.structuredContent
+    assert.match(summary.lessons[0].unit, /相似/)
+    // quote marks inside a title are part of the title
+    const quotedTitle = (await call('find_textbook_chapter', { query: '“贝”的故事' })).result.structuredContent
+    assert.ok(quotedTitle.lessons.some((item: any) => item.lesson.includes('“贝”的故事')))
+    const quotedPart = (await call('find_textbook_chapter', { query: '《西游记》中的乘法口诀' })).result.structuredContent
+    assert.match(quotedPart.lessons[0].lesson, /乘法口诀/)
+    const inSentence = (await call('find_textbook_chapter', { query: '我想上人教版五下《分数的基本性质》这一课' })).result.structuredContent
+    assert.ok(/人教版/.test(inSentence.lessons[0].textbook) && inSentence.lessons[0].lesson.includes('分数的基本性质'))
+    // the same with words around the quoted title: the chapter of the book asked for is still not hidden
+    const quotedChapter = (await call('find_textbook_chapter', { query: '北师大版 七年级上册《有理数的乘方》这一课' })).result.structuredContent
+    assert.equal(quotedChapter.mismatch, null)
+    assert.ok(quotedChapter.lessons.every((item: any) => /北师大/.test(item.textbook)))
+    // a title that is all the words comes before titles that are only the quoted part, whichever library holds it
+    const wholeFirst = (await call('find_textbook_chapter', { query: '“数量关系”的复习' })).result.structuredContent
+    assert.match(wholeFirst.lessons[0].lesson, /数量关系.*的复习/)
+    // a lesson asked for by the platform's 「单元_课题」 name is the first answer, under that name
+    const platformName = (await call('find_textbook_chapter', { query: '人教版五年级下册《分数的意义和性质_最小公倍数》' })).result.structuredContent
+    assert.match(platformName.lessons[0].lesson, /最小公倍数/)
+    // two platform names that end alike are two lessons, not one lesson listed twice
+    const alike = (await call('find_textbook_chapter', { query: '外研版 五年级下册 Unit 1 Growing up' })).result.structuredContent
+    for (const part of ['Start up_1 Read and answer', 'Speed up_1 Read and answer']) assert.ok(alike.lessons.some((item: any) => item.lesson.includes(part)), part)
+
     const bad = await call('get_standard', { code: 'XX-S9-ZZ-99' })
     assert.equal(bad.result.isError, true)
     // a guessed or partial code comes back with the real codes of that subject and stage
@@ -2050,6 +2113,11 @@ test('find_textbook_chapter reads a lesson the way teachers name it', async () =
     assert.deepEqual(parseLessonQuery('统编版 四年级上册 观潮', words), { publisher: '统编版', grade: 4, volume: '上册', subject: null, title: '观潮', label: '观潮' })
     assert.deepEqual(parseLessonQuery('人教版五下《分数的基本性质》对应哪几条课标？列原文和页码', words), { publisher: '人教版', grade: 5, volume: '下册', subject: null, title: '分数的基本性质', label: '分数的基本性质' })
     assert.equal(parseLessonQuery('人教版数学五年级下册分数的基本性质', words).subject, '数学')
+    assert.equal(parseLessonQuery('“贝”的故事', words).title, '贝的故事')
+    assert.deepEqual(parseLessonQuery('统编版二年级下册《“贝”的故事》', words), { publisher: '统编版', grade: 2, volume: '下册', subject: null, title: '贝的故事', label: '“贝”的故事' })
+    assert.equal(parseLessonQuery('五下 “分数的基本性质”', words).title, '分数的基本性质')
+    assert.equal(parseLessonQuery('《西游记》中的乘法口诀', words).alt, '西游记中的乘法口诀')
+    assert.equal(parseLessonQuery('五下 “分数的基本性质”', words).alt, undefined)
     assert.equal(parseLessonQuery('人教版 三年级上册 数学广角', words).title, '数学广角')
     assert.equal(parseLessonQuery('体育比赛展风采', words).title, '体育比赛展风采')
     assert.equal(parseLessonQuery('分数的基本性质 数学 五下', words).grade, 5)

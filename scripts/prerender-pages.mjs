@@ -29,7 +29,8 @@ writeFileSync(SHELL_PATH, shell.replace('<head>', `<head>${NOINDEX}`))
 
 const esc = value => String(value ?? '').replace(/[&<>"']/gu, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]))
 const scriptJson = value => JSON.stringify(value).replace(/</gu, '\\u003c')
-const link = (href, text) => `<a href="${esc(encodeURI(href))}">${esc(text)}</a>`
+// rel=nofollow on action links that take parameters: robots.txt keeps crawlers off them too
+const link = (href, text) => `<a href="${esc(encodeURI(href))}"${href.includes('?') ? ' rel="nofollow"' : ''}>${esc(text)}</a>`
 const paras = text => String(text || '').split(/\n+/u).map(line => line.trim()).filter(Boolean)
     .map(line => `<p>${esc(line).replace(/【([^】]+)】/gu, '<strong>$1</strong> ')}</p>`).join('')
 const section = (title, html) => (html ? `<section><h2>${esc(title)}</h2>${html}</section>` : '')

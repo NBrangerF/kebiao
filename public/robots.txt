@@ -3,5 +3,10 @@ Allow: /
 Disallow: /api/
 Disallow: /textbooks/*/read
 Disallow: /textbook-resources/*/read
+# Action links that take parameters: one per lesson, standard and question, so there is no end to them
+Disallow: /lesson-plan?
+Disallow: /smart-search?
+Disallow: /feedback
+Disallow: /checks/present
 
 Sitemap: https://www.kebiao.org/sitemap.xml

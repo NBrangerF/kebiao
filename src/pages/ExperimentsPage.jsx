@@ -33,7 +33,7 @@ function Item({ text, source, lessons, plan }) {
             <span className={styles.links}>
                 <span className={styles.source}>{source}</span>
                 {lessons.map(([, id, title, textbook]) => <a key={id} href={NATIONAL_URL(id)} target="_blank" rel="noopener noreferrer">同步课：{textbook}《{title.replace(/^(实验活动\d+|第\d+节|课题\d+)\s*/u, '')}》↗</a>)}
-                <Link to={plan}>用备课助手设计这节课</Link>
+                <Link rel="nofollow" to={plan}>用备课助手设计这节课</Link>
             </span>
         </li>
     )

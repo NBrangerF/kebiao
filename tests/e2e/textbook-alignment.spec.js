@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { lessonKey } from '../../src/features/textbooks/alignmentModel.js'
+import { alignmentUnits, lessonKey } from '../../src/features/textbooks/alignmentModel.js'
 
 // 教材与课标对应: a book's 课标对应表 lists each lesson's 要点 with the textbook's own words and page, and hands a
 // 教研员 the 审校表; 「这张表是怎么做的」, folded under its header, explains the method and the checks.
@@ -30,6 +30,17 @@ test('课标对应表: each lesson with its 要点, the quote and the page; Word
     const text = await readFile(await download.path(), 'utf8')
     expect(text.split('\r\n')[0]).toBe('﻿教材编号,教材,单元,课编号,课,关系,要点编码,要点原文,教材原话,出处,审校结论,改为或补充的要点,备注')
     expect(text).toContain(code)
+})
+
+test('a link to one lesson opens the 对应表 at that lesson, also when copies of the lesson share a row', async ({ page }) => {
+    const record = JSON.parse(await readFile(`public/data/textbooks/national-lessons/${EDITION}.json`, 'utf8'))
+    const rows = alignmentUnits(record).flatMap(unit => unit.lessons)
+    // far down the page; a copy merged into another lesson's row when the book has one
+    const row = rows.findLast(item => item.ids.length > 1) || rows.at(-1)
+    await page.goto(`/textbooks/${EDITION}/standards#lesson-${row.ids.at(-1)}`)
+    const target = page.locator(`[id="lesson-${row.id}"]`)
+    await expect(target).toBeInViewport()
+    await expect(target).toHaveClass(/targeted/)
 })
 
 test('这张表是怎么做的 unfolds the method and the checks; the old overview page and 进度表 send readers to the books', async ({ page }) => {

@@ -46,7 +46,7 @@ export default function QuestionCard({ item, misconceptions, selected, onToggle,
                         {selected ? '已选' : '选这题'}
                     </button>
                 ) : null}
-                <Link className={styles.present} to={presentHref([item.id], { back })} onClick={onPresent}>放映这一题</Link>
+                <Link className={styles.present} rel="nofollow" to={presentHref([item.id], { back })} onClick={onPresent}>放映这一题</Link>
                 <span className={styles.points}>{item.points.map(code => <Link key={code} to={`/standards/${code.replace(/\.\d+$/u, '')}#${code}`}>{code}</Link>)}</span>
             </footer>
         </article>

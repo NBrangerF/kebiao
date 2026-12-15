@@ -164,9 +164,9 @@ function LessonDetail({ book, unit, lesson, points }) {
                 </ul>
             ) : <p className={styles.hint}>{lesson.judged ? '没找到这一课主要在教的要点：可能是复习课、活动课，或课标没有写到的内容。' : '这一课还没有逐课判断。'}</p>}
             <div className={styles.actions}>
-                {book.platform_only ? null : <Link className="btn btn-primary" to={`/lesson-plan?${query}&lesson=${enc(lesson.id)}`}>备这一课 →</Link>}
+                {book.platform_only ? null : <Link className="btn btn-primary" rel="nofollow" to={`/lesson-plan?${query}&lesson=${enc(lesson.id)}`}>备这一课 →</Link>}
                 {!book.platform_only && lesson.pdf_page ? <Link className="btn btn-secondary" to={`/textbooks/${book.edition_id}/read?page=${lesson.pdf_page}`}>看原书第 {lesson.pdf_page} 页</Link> : null}
-                <Link className={styles.report} to={`/feedback?title=${enc('教材课标对应有误')}&message=${enc(`${book.title}（${book.edition_name || ''}）· ${unit.name} · ${lesson.title}\n\n哪一条不对，应该是：`)}`}>报错</Link>
+                <Link className={styles.report} rel="nofollow" to={`/feedback?title=${enc('教材课标对应有误')}&message=${enc(`${book.title}（${book.edition_name || ''}）· ${unit.name} · ${lesson.title}\n\n哪一条不对，应该是：`)}`}>报错</Link>
             </div>
         </>
     )

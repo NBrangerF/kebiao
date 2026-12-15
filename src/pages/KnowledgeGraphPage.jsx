@@ -134,7 +134,7 @@ export default function KnowledgeGraphPage() {
                         <li>「要先会」：学生没掌握前一个要点，很可能学不好后一个；不表示必须先学完。由 kebiao 逐个读要点判断，每个要点最多 3 条，只指向同一年级里先教的或更早年级的要点。{audit?.checked ? `随机抽查 ${audit.checked} 条（也是 kebiao 核对，还没有教研员审过）：对 ${audit.right} 条，部分对 ${audit.partly} 条，不对 ${audit.wrong} 条。` : ''}{seniorAudit?.checked ? `高中部分另抽查 ${seniorAudit.checked} 条：对 ${seniorAudit.right} 条，部分对 ${seniorAudit.partly} 条，不对 ${seniorAudit.wrong} 条（判错的已删）。` : ''}</li>
                         <li>金色的点和「教材里在哪教」：kebiao 逐课读了教材原文（或国家平台的教学设计），判断这一课主要在教这句要点。都待核验。</li>
                         {graph.about.organized_by ? <li>{name}课标怎么组织内容：{graph.about.organized_by}</li> : null}
-                        <li>哪一条不对，<Link to={`/feedback?title=${encodeURIComponent('知识图谱有误')}&message=${encodeURIComponent(`知识图谱 · ${name}：\n哪一条不对，应该是：`)}`}>告诉我们</Link>。</li>
+                        <li>哪一条不对，<Link rel="nofollow" to={`/feedback?title=${encodeURIComponent('知识图谱有误')}&message=${encodeURIComponent(`知识图谱 · ${name}：\n哪一条不对，应该是：`)}`}>告诉我们</Link>。</li>
                     </ul>
                 </details>
             ) : null}

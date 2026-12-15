@@ -155,9 +155,9 @@ export default function GraphFocus({ graph, code, wide, book, onPick, onBack }) 
                         ? <div className={styles.lessons}><h3>教材里在哪教</h3><p className={styles.mainSource}>高中教材的逐课对应还没有做。</p></div>
                         : <Lessons rows={lessons ? lessons[code] : null} counts={point.n} book={book} loading={!lessons} />}
                     <div className={styles.actions}>
-                        {senior ? null : <Link className="btn btn-primary" to={planHref}>用它备课 →</Link>}
+                        {senior ? null : <Link className="btn btn-primary" rel="nofollow" to={planHref}>用它备课 →</Link>}
                         {senior ? null : <Link className="btn btn-secondary" to={standardHref(code)}>打开课标页</Link>}
-                        <Link className={styles.report} to={reportHref}>报错</Link>
+                        <Link className={styles.report} rel="nofollow" to={reportHref}>报错</Link>
                     </div>
                 </article>
                 <div className={`${styles.side} ${styles.after}`} data-side="after">

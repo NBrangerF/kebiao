@@ -938,7 +938,7 @@ export default function LessonPlanPage() {
 
             <p className="sr-only" role="status">{status}</p>
             {inWeChat() && ((unitPlan && isUnit) || plan?.process) ? <p className={styles.inAppNote}>微信里不能直接下载：点右上角「···」选「在浏览器打开」，或用「复制全文」</p> : null}
-            {unitPlan && isUnit ? <UnitDocument plan={unitPlan} edition={edition} subject={subject} unitId={unitId} onCopy={async () => setCopied(await copyText(unitToText(unitPlan)))} copied={copied} /> : null}
+            {unitPlan && isUnit ? <UnitDocument plan={unitPlan} edition={edition} subject={subject} unitId={unitId} onCopy={async () => { const done = await copyText(unitToText(unitPlan)); setCopied(done); if (done) trackUmamiEvent('lesson_plan_export', { format: 'copy', kind: 'unit' }) }} copied={copied} /> : null}
             {/* the 说课稿/试讲稿/练习 buttons sit at the plan's head; their errors show right above it */}
             {plan && talkError ? <p className={styles.error} role="alert">{talkError}</p> : null}
             {plan ? <PlanDocument plan={plan} done={!busy && Boolean(plan.process)} writing={busy} onCopy={copy} copied={copied} onTalk={makeTalk} talking={talking} onPractice={retryPractice} onContinue={continuePlan} onEdit={editPlan} latest={latestPlan} /> : null}
@@ -1227,7 +1227,7 @@ function UnitDocument({ plan, edition, subject, unitId, onCopy, copied }) {
                             <li key={`${item.title}-${index}`}>
                                 <div className={styles.stageHead}><b>{item.title}</b><span>{item.hours} 课时</span><StageLinks objectives={item.objective_ids} assessments={item.assessment_ids} /></div>
                                 <p>{say(item.focus)}</p>
-                                {href ? <Link to={href}>起草这一课的教案 →</Link> : null}
+                                {href ? <Link rel="nofollow" to={href}>起草这一课的教案 →</Link> : null}
                             </li>
                         )
                     })}
@@ -1394,8 +1394,8 @@ function LessonChecks({ context, selected }) {
     return (
         <p className={styles.sync}>
             <span>课堂诊断题</span>
-            {items.map(item => <Link key={item.id} to={presentHref([item.id], { back })} onClick={opened}>{item.topic}</Link>)}
-            <small>上课先问一道，全班手势作答 · <Link to={presentHref(items.map(item => item.id), { title: context.lesson.title, back })} onClick={opened}>连着放映</Link></small>
+            {items.map(item => <Link key={item.id} rel="nofollow" to={presentHref([item.id], { back })} onClick={opened}>{item.topic}</Link>)}
+            <small>上课先问一道，全班手势作答 · <Link rel="nofollow" to={presentHref(items.map(item => item.id), { title: context.lesson.title, back })} onClick={opened}>连着放映</Link></small>
         </p>
     )
 }

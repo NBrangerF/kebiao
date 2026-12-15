@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { STATIC_PAGE_META } from '../seo/pageMeta.js'
 import { usePageMeta } from '../seo/usePageMeta.js'
 import { Chip, kb, PageHero, Pill, SectionHead, Stat } from '../components/kb'
@@ -183,6 +183,8 @@ function SmartSearchPage() {
     usePageMeta(STATIC_PAGE_META['/smart-search'])
     const [searchParams, setSearchParams] = useSearchParams()
     const urlQuery = (searchParams.get('q') || '').trim()
+    // set by the site's own search boxes and by 「检索」 here: a person asked for this search
+    const asked = useLocation().state?.run === true
     const [query, setQuery] = useState(urlQuery)
     const [result, setResult] = useState(null)
     const [base, setBase] = useState(null)
@@ -226,7 +228,8 @@ function SmartSearchPage() {
                 interpreter_status: normalizeInterpreterStatus(payload.data?.query_interpretation?.status)
             })
         } catch (searchError) {
-            if (searchError.name !== 'AbortError') {
+            // a request cancelled while its error was still being read fails like any other: it is not this page's error any more
+            if (!controller.signal.aborted && searchError.name !== 'AbortError') {
                 setError(searchError)
                 trackUmamiEvent('smart_search_error', { error_kind: classifySearchError(searchError) })
             }
@@ -235,12 +238,27 @@ function SmartSearchPage() {
         }
     }, [])
 
-    // ?q= drives the search, so a link, a reload or the back button repeats it.
+    // ?q= with `run` in the navigation state drives the search, so a reload or the back button repeats it. A link opened
+    // cold only fills the box: crawlers follow these links by the thousand, and each search is a paid AI call.
     useEffect(() => {
-        if (urlQuery.length < 2) return
-        setQuery(urlQuery)
-        runSearch(urlQuery, NO_IGNORED, false)
-    }, [urlQuery, runSearch])
+        const words = urlQuery.length >= 2
+        if (words) setQuery(urlQuery)
+        if (words && asked) {
+            runSearch(urlQuery, NO_IGNORED, false)
+            return
+        }
+        // an entry that asked for nothing, perhaps reached by the back button from a search: what that one found is no
+        // answer here
+        controllerRef.current?.abort()
+        setLoading(false)
+        setResult(null)
+        setBase(null)
+        setError(null)
+        setIgnored(NO_IGNORED)
+        setBatchMessage('')
+        setPreview(null)
+        if (words) setHint('点「检索」开始查找。')
+    }, [urlQuery, asked, runSearch])
 
     useEffect(() => () => controllerRef.current?.abort(), [])
 
@@ -254,8 +272,8 @@ function SmartSearchPage() {
         }
         setHint('')
         setQuery(trimmed)
-        if (trimmed === urlQuery) runSearch(trimmed, NO_IGNORED, false)
-        else setSearchParams({ q: trimmed })
+        if (trimmed === urlQuery && asked) runSearch(trimmed, NO_IGNORED, false)
+        else setSearchParams({ q: trimmed }, { state: { run: true }, replace: trimmed === urlQuery })
     }
 
     function onKeyDown(event) {
@@ -326,7 +344,7 @@ function SmartSearchPage() {
             <PageHero
                 kicker="一句话检索 · 用一句话描述"
                 title={'用教学语言\n查找课程标准'}
-                lede={<>说出学段、学科、要排除的学科和主题。kebiao 先读懂你的问题，再逐条读候选课标的要点原文，判断是否切题；通常需要 10–20 秒。已经写好学习目标，可以去备课助手做<Link to="/lesson-plan?check=1">目标体检</Link>。</>}
+                lede={<>说出学段、学科、要排除的学科和主题。kebiao 先读懂你的问题，再逐条读候选课标的要点原文，判断是否切题；通常需要 10–20 秒。已经写好学习目标，可以去备课助手做<Link rel="nofollow" to="/lesson-plan?check=1">目标体检</Link>。</>}
             >
                 <form className={styles.form} role="search" onSubmit={event => { event.preventDefault(); submit(query) }}>
                     <label className={kb.label} htmlFor="smart-query">描述你的教学目标或使用情境</label>

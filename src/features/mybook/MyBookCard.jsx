@@ -30,7 +30,7 @@ export default function MyBookCard({ book, onChange, className = '' }) {
                     <Link className="btn btn-primary" to={`/textbooks/${book.edition}/standards`}>每一课教哪几条课标 →</Link>
                 ) : (
                     <>
-                        <Link className="btn btn-primary" to={`/lesson-plan?${query}${lesson?.id ? `&lesson=${enc(lesson.id)}` : ''}`}>
+                        <Link className="btn btn-primary" rel="nofollow" to={`/lesson-plan?${query}${lesson?.id ? `&lesson=${enc(lesson.id)}` : ''}`}>
                             {lesson?.title ? `接着备「${lesson.title}」` : '用这本书备课'} →
                         </Link>
                         <Link className="btn btn-secondary" to={`/textbooks/${book.edition}/standards`}>课标对应表</Link>

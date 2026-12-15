@@ -69,19 +69,37 @@
     })(window, document, "clarity", "script", "ygjgrzcti8");
   </script>
   <script>
-    // "Engaged" = the visitor actually touched the page once (crawlers don't). Tag it in Clarity, and once per session in Umami.
+    // "Engaged" = the visitor pressed, tapped or typed once: a real input event, which crawlers that only load and scroll
+    // don't send. Tagged in Clarity, and once a day per tab in Umami (engaged2, plus engaged2_return for a visitor back
+    // within four weeks). Named engaged2 because the first version (12-11 to 12-13) also counted scrolling, which crawlers do.
     (function() {
       if (window.kebiaoNoTrack) return;
-      var events = ["pointerdown", "keydown", "scroll", "touchstart"];
-      function fire() {
-        events.forEach(function(e) { window.removeEventListener(e, fire, true); });
-        try { if (typeof window.clarity === "function") window.clarity("set", "engaged", "1"); } catch (_) {}
+      var events = ["pointerdown", "keydown", "touchstart"];
+      // A browser that refuses storage still counts as a visitor: it is then counted on every page load.
+      function read(store, key) { try { return window[store].getItem(key); } catch (_) { return null; } }
+      function write(store, key, value) { try { window[store].setItem(key, value); } catch (_) {} }
+      // The Umami script loads async, so the first press can come before it: keep trying for ten seconds.
+      function send(tries) {
         try {
-          if (!sessionStorage.getItem("kebiao_engaged") && window.umami && typeof window.umami.track === "function") {
-            window.umami.track("engaged");
-            sessionStorage.setItem("kebiao_engaged", "1");
-          }
+          // the day number: a tab left open counts again the next day, and that is when a return is seen
+          var now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 864e5);
+          if (read("sessionStorage", "kebiao_engaged2") === String(day)) return;
+          if (window.umami && typeof window.umami.track === "function") {
+            window.umami.track("engaged2");
+            write("sessionStorage", "kebiao_engaged2", String(day));
+            // Back within four weeks: the device keeps the day of its last visit (a number, nothing else), and a visit on
+            // a later day sends one more event.
+            var last = Number(read("localStorage", "kebiao_engaged_day"));
+            if (last && day > last && day - last <= 28) window.umami.track("engaged2_return");
+            write("localStorage", "kebiao_engaged_day", String(day));
+          } else if (tries > 0) setTimeout(function() { send(tries - 1); }, 1000);
         } catch (_) {}
+      }
+      function fire(event) {
+        if (!event || !event.isTrusted) return;
+        events.forEach(function(e) { window.removeEventListener(e, fire, true); });
+        try { if (typeof window.clarity === "function") window.clarity("set", "engaged2", "1"); } catch (_) {}
+        send(10);
       }
       events.forEach(function(e) { window.addEventListener(e, fire, { passive: true, capture: true }); });
     })();

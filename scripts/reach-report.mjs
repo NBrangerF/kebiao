@@ -3,7 +3,7 @@
 //   - page loads from the last N days of Vercel request logs: people vs bots, phones, WeChat, countries
 //   - which search engines and AI crawlers fetched which pages (indexing progress)
 //   - share-card fetches by link-preview bots (a stand-in for shares)
-//   - Umami page views and "课标引用" events, when UMAMI_API_KEY is set (env or ~/.config/kebiao/umami.env)
+//   - the five weekly numbers, Umami page views and "课标引用" events, when UMAMI_API_KEY is set (env or ~/.config/kebiao/umami.env)
 //   - time to first byte from probes in mainland China (Globalping)
 // Usage: node scripts/reach-report.mjs [--days 7] [--out output/reach-reports]
 // Needs the Vercel CLI signed in to the team that owns the project.
@@ -98,9 +98,19 @@ function umamiKey() {
     return readFileSync(file, 'utf8').match(/^UMAMI_API_KEY=(.+)$/mu)?.[1].trim() || null
 }
 
+// The five numbers to read each week. Every one is an event sent on a real press, tap or key, so crawlers, which only
+// load and scroll, are not in them.
+const FIVE = [
+    ['真实访问', ['engaged2'], '按过、点过或敲过键的访问'],
+    ['到达课页', ['lesson_page_used'], '在逐课对应表、教材单元页或备课页上动过手'],
+    ['带走', ['lesson_plan_export', 'checks_export', 'standard_code_copy', 'indicator_copy', 'share_poster_save', 'share_link_copy'], '复制编码或要点，导出教案，下载诊断题 PPT，保存海报或复制链接'],
+    ['起草', ['lesson_plan_drafted', 'unit_plan_drafted'], '起草出一份教案或单元设计'],
+    ['四周内回访', ['engaged2_return'], '真实访问里，这台设备四周内的另一天也来过（清过浏览器数据的算不到，是下限）']
+]
+
 async function umamiSection(startAt, endAt) {
     const key = umamiKey()
-    if (!key) return '没有找到 Umami API key（UMAMI_API_KEY 或 ~/.config/kebiao/umami.env），这一节跳过。'
+    if (!key) return `没有找到 Umami API key（UMAMI_API_KEY 或 ~/.config/kebiao/umami.env），这一节跳过。五个数可以在 Umami 后台的 Events 里按事件名看：${FIVE.map(([label, names]) => `${label} = ${names.join(' + ')}`).join('；')}。`
     const websiteId = readFileSync('index.html', 'utf8').match(/data-website-id="([^"]+)"/u)?.[1]
     const get = async path => {
         const response = await fetch(`https://api.umami.is/v1/websites/${websiteId}/${path}${path.includes('?') ? '&' : '?'}startAt=${startAt}&endAt=${endAt}`, { headers: { 'x-umami-api-key': key, accept: 'application/json' } })
@@ -113,8 +123,11 @@ async function umamiSection(startAt, endAt) {
         const events = await get('metrics?type=event')
         const cite = ['standard_code_copy', 'share_open', 'share_poster_save', 'share_link_copy']
         const citeTotal = events.filter(item => cite.includes(item.x)).reduce((sum, item) => sum + item.y, 0)
+        const total = names => events.filter(item => names.includes(item.x)).reduce((sum, item) => sum + item.y, 0)
         return [
-            `浏览量 ${value('pageviews')}，访客 ${value('visitors')}，访问 ${value('visits')}。`,
+            table(['五个数', '这一周', '算的是'], FIVE.map(([label, names, note]) => [label, total(names), note])),
+            '',
+            `浏览量 ${value('pageviews')}，访客 ${value('visitors')}，访问 ${value('visits')}（这三个数含爬虫）。`,
             `**课标引用 ${citeTotal} 次**（复制编码、打开分享、保存海报、复制链接）。`,
             '',
             table(['事件', '次数'], events.map(item => [item.x, item.y]))
@@ -200,7 +213,7 @@ ${table(['来源', '次数'], count(cards, row => (row.who.kind === 'preview' ? 
 
 共 ${api.length} 次请求。${table(['接口', '次数'], count(api, row => row.requestPath.replace(/^\/api\/v1\/([^/]+)(\/[^/]+)?(\/[^/]+)?.*$/u, (_, a, b, c) => `/${a}${b ? '/:id' : ''}${c || ''}`)).slice(0, 10).map(([path, hits]) => [path, hits]))}
 
-## 课标引用（Umami）
+## 每周五个数和事件（Umami）
 
 ${await umamiSection(startAt, endAt)}
 

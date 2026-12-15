@@ -5,6 +5,7 @@ import Presenter from '../features/checks/Presenter.jsx'
 import { MarkupContext } from '../features/checks/markup.js'
 import { buildDeck, loadBank } from '../features/checks/checksData.js'
 import { subjectOfId } from '../features/checks/subjects.js'
+import { trackUmamiEvent } from '../observability/umamiTelemetry.js'
 import { STATIC_PAGE_META } from '../seo/pageMeta.js'
 import { usePageMeta } from '../seo/usePageMeta.js'
 import styles from './ChecksPage.module.css'
@@ -52,6 +53,7 @@ export default function ChecksPresentPage() {
     const download = async tallies => {
         const { downloadPptx } = await import('../features/checks/exportPptx.js')
         await downloadPptx(slides, { title: title || items[0].unit, misconceptions: bank.misconceptions, tallies, markup: bank.markup })
+        trackUmamiEvent('checks_export', { format: 'pptx', where: 'present' })
     }
     return (
         <MarkupContext.Provider value={bank.markup || 'math'}>

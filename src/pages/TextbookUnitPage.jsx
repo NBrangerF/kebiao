@@ -86,8 +86,8 @@ function PrepPanel({ unit, book, prep, showStandards }) {
             <div className={styles.prepHead}>
                 <h2 id="unit-prep-heading">备这一课</h2>
                 <span className={styles.prepActions}>
-                    <Link className="btn btn-primary" to={planUrl}>用备课助手起草这一课的教案 <ArrowRightIcon size={16} aria-hidden="true" /></Link>
-                    {chapter ? <Link className="btn btn-secondary" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || unit.subject || '')}&edition=${unit.edition_id}&chapter=${encodeURIComponent(chapter)}`}>做「{chapter.replace(/^\d+\s*/u, '')}」的单元整体设计</Link> : null}
+                    <Link className="btn btn-primary" rel="nofollow" to={planUrl}>用备课助手起草这一课的教案 <ArrowRightIcon size={16} aria-hidden="true" /></Link>
+                    {chapter ? <Link className="btn btn-secondary" rel="nofollow" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || unit.subject || '')}&edition=${unit.edition_id}&chapter=${encodeURIComponent(chapter)}`}>做「{chapter.replace(/^\d+\s*/u, '')}」的单元整体设计</Link> : null}
                 </span>
             </div>
             <div className={styles.prepGrid}>

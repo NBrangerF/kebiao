@@ -74,6 +74,7 @@ export default function ChecksPage() {
         try {
             const { downloadPptx } = await import('../features/checks/exportPptx.js')
             await downloadPptx(buildDeck(chosen, { extras, title: deckTitle }), { title: deckTitle, misconceptions: bank.misconceptions, markup: bank.markup })
+            trackUmamiEvent('checks_export', { format: 'pptx', where: 'checks_page' })
         } finally { setBusy(false) }
     }
 
@@ -139,7 +140,7 @@ export default function ChecksPage() {
                     <section key={`${unit.items[0].book}-${unit.unit}`} className={styles.unit} aria-labelledby={`unit-${unit.items[0].book}-${unit.unit}`}>
                         <div className={styles.unitHead}>
                             <h2 id={`unit-${unit.items[0].book}-${unit.unit}`}>{point ? `${shortOf(unit.items[0].book)} · ` : ''}{unit.unit}<small>{unit.items.length} 题</small></h2>
-                            <Link to={presentHref(unit.items.map(item => item.id), { title: unit.unit, back })} onClick={trackOpen}>整个单元连着放</Link>
+                            <Link rel="nofollow" to={presentHref(unit.items.map(item => item.id), { title: unit.unit, back })} onClick={trackOpen}>整个单元连着放</Link>
                         </div>
                         <div className={styles.grid}>
                             {unit.items.map(item => (

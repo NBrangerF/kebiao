@@ -65,7 +65,7 @@ export default function TeacherExamPage() {
                         <a href="#exam-notes"><span className={exam.n}>2</span><span><b>课标速记{chosen ? `：${chosen.name}` : ''}</b><small>课程理念和核心素养，遮住自测</small></span><em>就在下面</em></a>
                     </li>
                     <li>
-                        <Link to="/lesson-plan?for=trial"><span className={exam.n}>3</span><span><b>试讲稿与答辩</b><small>选一课起草教案，再生成 10 分钟试讲和 3 道答辩</small></span><em>约 1 分钟</em></Link>
+                        <Link rel="nofollow" to="/lesson-plan?for=trial"><span className={exam.n}>3</span><span><b>试讲稿与答辩</b><small>选一课起草教案，再生成 10 分钟试讲和 3 道答辩</small></span><em>约 1 分钟</em></Link>
                     </li>
                     <li>
                         <Link to="/concepts"><span className={exam.n}>4</span><span><b>概念词典</b><small>大单元、任务群、教—学—评一致性</small></span><em>{data.terms.length} 个词</em></Link>

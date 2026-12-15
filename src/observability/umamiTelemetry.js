@@ -32,8 +32,15 @@ const EVENT_PROPERTIES = Object.freeze({
     lesson_plan_failed: ['reason'],
     // 12-11: 课堂诊断 demoted; count where its questions still get opened
     checks_open: ['where'],
+    // 12-13: a deck of questions taken away as PowerPoint
+    checks_export: ['format', 'where'],
     indicator_copy: ['code'],
-    standard_pdf_open: ['standard_code']
+    standard_pdf_open: ['standard_code'],
+    // 12-13: one site search (home box or ⌘K) once the textbooks have been looked through: what it found, never the words
+    site_search: ['where', 'kind', 'count_bucket'],
+    site_search_pick: ['kind'],
+    // 12-13: a lesson page a person pressed, tapped or typed on (page loads can't count them: crawlers load these pages)
+    lesson_page_used: ['where']
 })
 
 export const UMAMI_EVENTS = Object.freeze(Object.keys(EVENT_PROPERTIES))

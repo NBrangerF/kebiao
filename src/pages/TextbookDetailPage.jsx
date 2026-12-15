@@ -243,7 +243,7 @@ export default function TextbookDetailPage() {
                             </ul>
                         ) : null}
                         <div className={styles.actions}>
-                            <Link className="btn btn-primary" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}`}>用这本书备课 →</Link>
+                            <Link className="btn btn-primary" rel="nofollow" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}`}>用这本书备课 →</Link>
                             {platformUnits.length ? <Link className={styles.textLink} to={`/textbooks/${book.edition_id}/standards`}>课标对应表</Link> : null}
                             {checksHref ? <Link className={styles.textLink} to={checksHref} onClick={() => trackUmamiEvent('checks_open', { where: 'textbook' })}>课堂诊断题</Link> : null}
                             <Link className={styles.textLink} to={`/textbooks/${book.edition_id}/read`}>看原书</Link>
@@ -271,7 +271,7 @@ export default function TextbookDetailPage() {
                         <div className={styles.mapMain}>
                             <div className={styles.mapUnitHead}>
                                 <h3>{mapUnit.name}</h3>
-                                <Link to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&chapter=${encodeURIComponent(mapUnit.chapter)}`}>备这个单元</Link>
+                                <Link rel="nofollow" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&chapter=${encodeURIComponent(mapUnit.chapter)}`}>备这个单元</Link>
                             </div>
                             {points ? <UnitMap book={book} unit={mapUnit} points={points} /> : <p className={styles.muted}>正在载入课标要点…</p>}
                         </div>
@@ -296,7 +296,7 @@ export default function TextbookDetailPage() {
                                             <Link className={styles.unitLink} to={`/textbook-units/${entry.entry_id}`}>关联页</Link>
                                         </div>
                                         {!mapUnits.length && aiPoints.get(entry.entry_id)?.length ? (
-                                            <p className={styles.aiPoints}><span>kebiao 判断的要点</span>{aiPoints.get(entry.entry_id).slice(0, 3).map(code => <Link key={code} to={`/standards/${code.replace(/\.\d+$/u, '')}#${code}`}>{code}</Link>)}<Link className={styles.report} to={`/feedback?code=${aiPoints.get(entry.entry_id)[0]}&title=${encodeURIComponent('教材单元的课标要点有误')}&message=${encodeURIComponent(`${book.title} · ${entry.title}\nAI 判断的要点：${aiPoints.get(entry.entry_id).slice(0, 3).join('、')}\n\n哪一条不对，应该是：`)}`}>报错</Link></p>
+                                            <p className={styles.aiPoints}><span>kebiao 判断的要点</span>{aiPoints.get(entry.entry_id).slice(0, 3).map(code => <Link key={code} to={`/standards/${code.replace(/\.\d+$/u, '')}#${code}`}>{code}</Link>)}<Link className={styles.report} rel="nofollow" to={`/feedback?code=${aiPoints.get(entry.entry_id)[0]}&title=${encodeURIComponent('教材单元的课标要点有误')}&message=${encodeURIComponent(`${book.title} · ${entry.title}\nAI 判断的要点：${aiPoints.get(entry.entry_id).slice(0, 3).join('、')}\n\n哪一条不对，应该是：`)}`}>报错</Link></p>
                                         ) : null}
                                     </li>
                                 ))}
@@ -314,7 +314,7 @@ export default function TextbookDetailPage() {
                                         <p className={styles.unitLessons}>{unit.lessons.map(item => item.title).join('、')}</p>
                                         <p className={styles.unitActions}>
                                             {unit.points.slice(0, 3).map(code => <Link key={code} className={styles.unitCode} to={`/standards/${code.replace(/\.\d+$/u, '')}#${code}`}>{code}</Link>)}
-                                            <Link to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&chapter=${encodeURIComponent(unit.chapter)}`}>备这个单元</Link>
+                                            <Link rel="nofollow" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&chapter=${encodeURIComponent(unit.chapter)}`}>备这个单元</Link>
                                         </p>
                                     </li>
                                 ))}

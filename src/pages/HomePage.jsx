@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useSky, useSkyView, useStarmap } from '../features/starmap/SkyProvider.jsx'
 import { C, F, searchStarmap, starHref, stageRange } from '../features/starmap/starmapData.js'
 import Ignite from '../features/starmap/Ignite.jsx'
@@ -89,7 +89,6 @@ function HomePage() {
     const [nowIdx, setNowIdx] = useState(-1)
     const [query, setQuery] = useState('')
     const count = useCountUp(K ? K.N : 2587, 2200)
-    const navigate = useNavigate()
     const myBook = useMyBook()
     const [changing, setChanging] = useState(false)
 
@@ -134,22 +133,20 @@ function HomePage() {
                         <h1 className={styles.title} id="hero-title">学生该学会什么，<br />课标里逐条查得到</h1>
                         <p className={styles.lede}>十四门学科、一到九年级的课程标准，按学段和主题排好。每条要点都是课标原文，注明出处页码。</p>
 
-                        {/* typing lights the matching stars; Enter shows them in the search box (⌘K), or asks AI when nothing matches */}
+                        {/* typing lights the matching stars; Enter opens the search box (⌘K) on them and looks the words up in the textbooks */}
                         <form className={styles.search} role="search" onSubmit={event => {
                             event.preventDefault()
                             const text = query.trim()
-                            if (!text) return
-                            if (results?.length) openPalette(text)
-                            else if (text.length >= 2) navigate(`/smart-search?q=${encodeURIComponent(text)}`)
+                            if (text) openPalette(text, { find: true })
                         }}>
-                            <label className="sr-only" htmlFor="hero-q">搜索课标：编码、关键词或一句话</label>
+                            <label className="sr-only" htmlFor="hero-q">搜课名或课标：课题、课标编码或关键词</label>
                             <div className={styles.field}>
                                 <SearchIcon />
-                                <input id="hero-q" type="search" autoComplete="off" placeholder="编码、关键词，或者一句话：三年级科学里讲植物生长的" value={query} onChange={event => setQuery(event.target.value)} />
+                                <input id="hero-q" type="search" autoComplete="off" placeholder="搜课名或课标：分数的基本性质、浮力、MA-S3-NA-01" value={query} onChange={event => setQuery(event.target.value)} />
                             </div>
-                            <button className={styles.go} type="submit" data-kb-telemetry-task="search_start"><SearchIcon size={17} />搜索课标</button>
+                            <button className={styles.go} type="submit" data-kb-telemetry-task="search_start"><SearchIcon size={17} />搜课名或课标</button>
                         </form>
-                        <p className={styles.match} aria-live="polite">{results == null ? '' : results.length ? `${results.length} 颗亮起 · 回车看是哪几条` : '星图里没有字面匹配 · 回车用一句话检索'}</p>
+                        <p className={styles.match} aria-live="polite">{results == null ? '' : results.length ? `${results.length} 颗亮起 · 回车看是哪几条，也到教材里找这一课` : '课标里没有字面匹配 · 回车到教材里找这一课'}</p>
                         <button type="button" className={styles.cue} onClick={toBooks}><i aria-hidden="true" />向下：从你手上的教材开始</button>
                     </div>
                     {/* the star lit in the 课标 glyph, joined to its caption by a gold line; phones show the glyph only */}

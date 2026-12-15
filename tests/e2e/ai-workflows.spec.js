@@ -1,6 +1,25 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
+// A search link opened cold only fills the box (crawlers follow these links, and each search is an AI call); 「检索」 runs it.
+async function openSearch(page, query) {
+    await page.goto(`/smart-search?q=${query}`)
+    await page.getByRole('button', { name: '检索', exact: true }).click()
+}
+
+// what /api/v1/plugin/textbook-chapter answers for a lesson name
+const LESSON_ID = '9158d483-13f0-49b7-89ea-1aeddfb25f65'
+const lessonAnswer = {
+    query: '分数的基本性质',
+    understood: { edition: null, grade: null, volume: null, subject: null, title: '分数的基本性质' },
+    mismatch: null,
+    lessons: [{ textbook: '人教版数学5年级下册', unit: '4 分数的意义和性质', lesson: '分数的基本性质', pdf_page: 62, url: `https://www.kebiao.org/textbooks/ed_1bb9d396d4d884aee79e/standards#lesson-${LESSON_ID}`, points: [], objectives: [] }],
+    results: [],
+    other_editions: [],
+    elsewhere: [],
+    answer: ''
+}
+
 const plan = {
     title: '三年级科学植物观察计划',
     subject_slug: 'science',
@@ -197,7 +216,7 @@ test('smart search shows the AI relevance check: its reason and the closest 要�
             warnings: []
         }))
     }))
-    await page.goto('/smart-search?q=%E7%A7%91%E5%AD%A6%E9%87%8C%E8%B7%9F%E9%98%85%E8%AF%BB%E6%9C%89%E5%85%B3%E7%9A%84')
+    await openSearch(page, '%E7%A7%91%E5%AD%A6%E9%87%8C%E8%B7%9F%E9%98%85%E8%AF%BB%E6%9C%89%E5%85%B3%E7%9A%84')
     const direct = page.locator('[data-search-result="direct"]')
     await expect(direct.getByText('kebiao 判断')).toBeVisible()
     await expect(direct.getByText('要求阅读科普材料获取信息')).toBeVisible()
@@ -208,37 +227,186 @@ test('smart search shows the AI relevance check: its reason and the closest 要�
     await expect(page.getByText(/没能及时核对/)).toHaveCount(0)
 })
 
-test('the home page search box asks AI only when no 要点 matches the words', async ({ page }) => {
+test('the home page search box finds a lesson by its name and opens the 对应表 at that lesson', async ({ page }) => {
     test.setTimeout(60_000)
-    await page.route('**/api/v1/standards/semantic-search', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse('三年级科学里讲植物生长的')) }))
+    const asked = []
+    const addresses = []
+    await page.route('**/api/v1/plugin/textbook-chapter**', route => {
+        asked.push(route.request().postDataJSON()?.query)
+        addresses.push(new URL(route.request().url()).search)
+        return route.fulfill({ contentType: 'application/json', body: JSON.stringify(lessonAnswer) })
+    })
     await page.goto('/')
-    const box = page.getByLabel('搜索课标：编码、关键词或一句话')
-    // a word with literal matches opens the search box on them, with AI as the last row
+    const box = page.getByLabel('搜课名或课标：课题、课标编码或关键词')
     await box.fill('分数')
     await expect(page.getByText(/颗亮起 · 回车看是哪几条/)).toBeVisible()
-    await page.getByRole('button', { name: '搜索', exact: true }).click()
-    const palette = page.getByRole('dialog', { name: '搜索课程标准' })
-    await expect(palette.getByRole('option').first()).toContainText('分数')
-    await expect(palette.getByRole('option').last()).toContainText('用一句话找：分数')
-    await page.keyboard.press('Escape')
-    // a sentence with no literal match goes straight to AI search
-    await box.fill('三年级科学里讲植物生长的')
-    await expect(page.getByText('星图里没有字面匹配 · 回车用一句话检索')).toBeVisible()
-    await page.getByRole('button', { name: '搜索', exact: true }).click()
-    await expect(page).toHaveURL(/\/smart-search\?q=%E4%B8%89%E5%B9%B4%E7%BA%A7/)
-    await expect(page.getByLabel('描述你的教学目标或使用情境')).toHaveValue('三年级科学里讲植物生长的')
+    await box.fill('分数的基本性质')
+    // typing asks nothing of the textbooks; submitting does, once
+    expect(asked).toEqual([])
+    await box.press('Enter')
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
+    await expect(palette.getByText('教材里的课')).toBeVisible()
+    await expect(palette.getByRole('option').first()).toContainText('人教版数学5年级下册 · 4 分数的意义和性质')
+    await expect(palette.getByRole('option').last()).toContainText('用一句话找：分数的基本性质')
+    // only the words submitted, once (the dev server's StrictMode mounts the box twice, so here it may ask twice)
+    expect([...new Set(asked)]).toEqual(['分数的基本性质'])
+    expect(asked.length).toBeLessThanOrEqual(2)
+    // the words travel in the request body, never in the address
+    expect([...new Set(addresses)]).toEqual([''])
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(new RegExp(`/textbooks/ed_1bb9d396d4d884aee79e/standards#lesson-${LESSON_ID}$`))
+    const row = page.locator(`[id="lesson-${LESSON_ID}"]`)
+    await expect(row).toBeInViewport()
+    await expect(row).toHaveClass(/targeted/)
 })
 
-test('the search box hands a sentence with no literal match to AI search', async ({ page }) => {
+test('in the search box Enter asks the textbooks; a failed lookup says so and can be retried; AI search is the last row', async ({ page }) => {
+    let failing = true
+    await page.route('**/api/v1/plugin/textbook-chapter', route => (failing
+        ? route.fulfill({ status: 500, contentType: 'application/json', body: '{}' })
+        : route.fulfill({ contentType: 'application/json', body: JSON.stringify(lessonAnswer) })))
     await page.route('**/api/v1/standards/semantic-search', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse('三年级科学里讲植物生长的')) }))
     await page.goto('/concepts')
     await page.keyboard.press('ControlOrMeta+k')
-    const palette = page.getByRole('dialog', { name: '搜索课程标准' })
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
     await palette.getByRole('combobox').fill('三年级科学里讲植物生长的')
-    await expect(palette.getByText('没有字面匹配')).toBeVisible()
-    await expect(palette.getByRole('option')).toHaveCount(1)
+    await expect(palette.getByText('课标里没有字面匹配')).toBeVisible()
+    await expect(palette.getByRole('option')).toHaveText([/在教材里找这一课：三年级科学里讲植物生长的/, /用一句话找：三年级科学里讲植物生长的/])
+    await page.keyboard.press('Enter')
+    await expect(palette.getByRole('option').first()).toContainText('没查到课，重试')
+    failing = false
+    await page.keyboard.press('Enter')
+    await expect(palette.getByRole('option').first()).toContainText('人教版数学5年级下册')
+    // the arrows cross the groups: up from the first lesson is the last row, the hand-off to AI, which runs the search it was asked for
+    await page.keyboard.press('ArrowUp')
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/\/smart-search\?q=%E4%B8%89%E5%B9%B4%E7%BA%A7/)
+    await expect(page.getByText('已理解：三年级科学里讲植物生长的')).toBeVisible()
+})
+
+test('a row the teacher moved to while the textbooks were asked stays highlighted when the lessons arrive', async ({ page }) => {
+    let release
+    const held = new Promise(resolve => { release = resolve })
+    await page.route('**/api/v1/plugin/textbook-chapter', async route => {
+        await held
+        return route.fulfill({ contentType: 'application/json', body: JSON.stringify(lessonAnswer) })
+    })
+    await page.goto('/concepts')
+    await page.keyboard.press('ControlOrMeta+k')
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
+    await palette.getByRole('combobox').fill('三年级科学里讲植物生长的')
+    await page.keyboard.press('Enter')
+    await expect(palette.getByRole('option').first()).toContainText('正在教材里找这一课')
+    await page.keyboard.press('ArrowDown')
+    await expect(palette.getByRole('option', { selected: true })).toContainText('用一句话找')
+    release()
+    await expect(palette.getByRole('option').first()).toContainText('人教版数学5年级下册')
+    await expect(palette.getByRole('option', { selected: true })).toContainText('用一句话找')
+})
+
+test('the search box lists each place once, adds a chapter that is not a lesson already listed, and the arrows reach every row', async ({ page }) => {
+    const book = '统编版历史9年级上册'
+    const lesson = (title, id) => ({ textbook: book, unit: '第一单元 古代亚非文明', lesson: title, pdf_page: 8, url: `https://www.kebiao.org/textbooks/ed_x/standards#lesson-${id}`, points: [], objectives: [] })
+    const answer = {
+        ...lessonAnswer,
+        // two rows that open the same place, as when one lesson is filed under two titles
+        lessons: [lesson('古代两河流域和古代印度', 'a'), lesson('古代两河流域和古代印度整理', 'a'), lesson('古代埃及', 'b')],
+        // one chapter repeats a lesson but for its number, one is new
+        results: [{ textbook: book, chapter: '第1课 古代埃及', url: 'https://www.kebiao.org/textbook-units/tcu_1' }, { textbook: book, chapter: '第2课古代两河流域', url: 'https://www.kebiao.org/textbook-units/tcu_2' }]
+    }
+    await page.route('**/api/v1/plugin/textbook-chapter', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(answer) }))
+    await page.goto('/concepts')
+    await page.keyboard.press('ControlOrMeta+k')
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
+    await palette.getByRole('combobox').fill('这里没有字面匹配的两河流域课')
+    await page.keyboard.press('Enter')
+    await expect(palette.getByRole('option')).toHaveText([/^古代两河流域和古代印度统编版/, /^古代埃及/, /^第2课古代两河流域/, /用一句话找/])
+    for (const title of [/^古代埃及/, /^第2课古代两河流域/, /用一句话找/, /^古代两河流域和古代印度统编版/]) {
+        await page.keyboard.press('ArrowDown')
+        await expect(palette.getByRole('option', { selected: true })).toHaveText(title)
+    }
+})
+
+test('the 课标 loading late do not take the highlight from the row the teacher chose', async ({ page }) => {
+    let release
+    const held = new Promise(resolve => { release = resolve })
+    await page.route('**/data/starmap.json', async route => {
+        await held
+        return route.continue()
+    })
+    await page.goto('/concepts')
+    await page.keyboard.press('ControlOrMeta+k')
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
+    await palette.getByRole('combobox').fill('分数')
+    await expect(palette.getByRole('option')).toHaveCount(2)
+    await page.keyboard.press('ArrowDown')
+    await expect(palette.getByRole('option', { selected: true })).toContainText('用一句话找')
+    release()
+    await expect(palette.getByText('课标', { exact: true })).toBeVisible()
+    expect(await palette.getByRole('option').count()).toBeGreaterThan(2)
+    await expect(palette.getByRole('option', { selected: true })).toContainText('用一句话找')
+})
+
+test('a 课标 code, a pasted paragraph or a long number in the search box is not looked up in the textbooks', async ({ page }) => {
+    let asked = 0
+    await page.route('**/api/v1/plugin/textbook-chapter**', route => { asked += 1; return route.fulfill({ contentType: 'application/json', body: JSON.stringify(lessonAnswer) }) })
+    await page.goto('/concepts')
+    await page.keyboard.press('ControlOrMeta+k')
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
+    // what goes to the textbooks travels in a request address: only something the length of a lesson name, with no long number
+    for (const words of ['今天第三节课上有个学生一直说听不懂分数为什么可以约分，我想知道这部分内容在课标里是怎么要求的，应该讲到什么程度才算合适，有没有配套的课堂诊断题可以用', '家长电话 13800001111']) {
+        await palette.getByRole('combobox').fill(words)
+        await expect(palette.getByRole('option').last()).toContainText('用一句话找')
+        await expect(palette.getByText('教材里的课')).toHaveCount(0)
+        await expect(palette.getByRole('option', { name: /在教材里找这一课/ })).toHaveCount(0)
+    }
+    await palette.getByRole('combobox').fill('MA-S2-NA-02.1')
+    await expect(palette.getByRole('option').first()).toContainText('MA-S2-NA-02.1')
+    await expect(palette.getByText('教材里的课')).toHaveCount(0)
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/standards\/MA-S2-NA-02/)
+    expect(asked).toBe(0)
+})
+
+test('a search link opened cold fills the box and waits for 「检索」: no AI call until a person asks', async ({ page }) => {
+    let calls = 0
+    await page.route('**/api/v1/standards/semantic-search', route => { calls += 1; return route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse('科学观察')) }) })
+    await page.goto('/smart-search?q=科学观察')
+    await expect(page.getByLabel('描述你的教学目标或使用情境')).toHaveValue('科学观察')
+    await expect(page.getByText('点「检索」开始查找。')).toBeVisible()
+    expect(calls).toBe(0)
+    await page.getByRole('button', { name: '检索', exact: true }).click()
+    await expect(page.getByText('已理解：科学观察')).toBeVisible()
+    expect(calls).toBe(1)
+    // the search a person asked for is repeated by a reload
+    await page.reload()
+    await expect(page.getByText('已理解：科学观察')).toBeVisible()
+    expect(calls).toBe(2)
+})
+
+test('back at the empty search page, the last search is no longer shown', async ({ page }) => {
+    await page.route('**/api/v1/standards/semantic-search', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse(route.request().postDataJSON().query)) }))
+    await page.goto('/smart-search')
+    await page.getByLabel('描述你的教学目标或使用情境').fill('七年级几何')
+    await page.getByRole('button', { name: '检索', exact: true }).click()
+    await expect(page.getByText('已理解：七年级几何')).toBeVisible()
+    await page.goBack()
+    await expect(page).toHaveURL(/\/smart-search$/)
+    await expect(page.getByText('已理解：七年级几何')).toHaveCount(0)
+})
+
+test('back at a search link opened cold, the last search is not shown as the answer to its words', async ({ page }) => {
+    await page.route('**/api/v1/standards/semantic-search', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse(route.request().postDataJSON().query)) }))
+    await page.goto('/smart-search?q=科学观察')
+    const box = page.getByLabel('描述你的教学目标或使用情境')
+    await expect(box).toHaveValue('科学观察')
+    await box.fill('七年级几何')
+    await page.getByRole('button', { name: '检索', exact: true }).click()
+    await expect(page.getByText('已理解：七年级几何')).toBeVisible()
+    await page.goBack()
+    await expect(box).toHaveValue('科学观察')
+    await expect(page.getByText('点「检索」开始查找。')).toBeVisible()
+    await expect(page.getByText('已理解：七年级几何')).toHaveCount(0)
 })
 
 function searchResponse(query, overrides = {}) {
@@ -272,7 +440,7 @@ test('smart search runs from the URL and examples, shows staged progress and let
         if (request.query.startsWith('七年级')) await new Promise(resolve => { release = resolve })
         return route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse(request.query)) })
     })
-    await page.goto('/smart-search?q=三四年级科学观察')
+    await openSearch(page, '三四年级科学观察')
     await expect(page.getByLabel('描述你的教学目标或使用情境')).toHaveValue('三四年级科学观察')
     await expect(page.getByText('已理解：三四年级科学观察')).toBeVisible()
     await expect(page.locator('[data-search-result="direct"] dt').getByText('教学提示')).toBeVisible()
@@ -306,7 +474,7 @@ test('smart search explains failures without exposing server messages', async ({
         }
         return route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse('科学观察')) })
     })
-    await page.goto('/smart-search?q=科学观察')
+    await openSearch(page, '科学观察')
     const alert = page.getByRole('alert')
     await expect(alert.getByRole('heading', { name: '检索服务暂时没有响应' })).toBeVisible()
     await expect(page.getByText(/TypeError/)).toHaveCount(0)
@@ -325,7 +493,7 @@ test('the old alignment workbench opens 目标体检 in 备课助手', async ({ 
 test('smart search results say which textbook units teach the standard', async ({ page }) => {
     const history = { ...candidate, code: 'HI-S4-MC-02', standard: { ...candidate.standard, code: 'HI-S4-MC-02', subject: '历史', subject_slug: 'history', grade: '7–9 年级', standard_title: '辛亥革命与中华民国的建立' }, matched_fields: [] }
     await page.route('**/api/v1/standards/semantic-search', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(searchResponse('辛亥革命', { results: [history] })) }))
-    await page.goto('/smart-search?q=辛亥革命')
+    await openSearch(page, '辛亥革命')
     const result = page.locator('[data-search-result]').first()
     await expect(result.getByText('教材里在哪教')).toBeVisible()
     await expect(result.getByRole('link', { name: /历史8年级上册 · 第三单元/ })).toHaveAttribute('href', /\/textbook-units\//)
@@ -374,7 +542,7 @@ test('smart search groups a checked answer across subjects and names the subject
             warnings: []
         }))
     }))
-    await page.goto('/smart-search?q=3–4 年级非语言类学科跟阅读有关的课程标准')
+    await openSearch(page, '3–4 年级非语言类学科跟阅读有关的课程标准')
     // one section per subject, the one with the most direct matches first
     const headings = page.getByRole('heading', { level: 2 }).filter({ hasText: /^(艺术|数学|劳动)$/u })
     await expect(headings).toHaveText(['数学', '艺术', '劳动'])

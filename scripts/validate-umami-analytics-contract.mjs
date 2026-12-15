@@ -41,8 +41,12 @@ assert.deepEqual(UMAMI_EVENTS, [
     'lesson_plan_started',
     'lesson_plan_failed',
     'checks_open',
+    'checks_export',
     'indicator_copy',
-    'standard_pdf_open'
+    'standard_pdf_open',
+    'site_search',
+    'site_search_pick',
+    'lesson_page_used'
 ])
 
 assert.equal(isKebiaoProductionHost('kebiao.org'), true)

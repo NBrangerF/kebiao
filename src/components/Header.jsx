@@ -183,7 +183,7 @@ function Header() {
                         )
                     ) : null}
 
-                    <button type="button" className={styles.searchButton} onClick={() => openPalette('')} aria-label="搜索课程标准" aria-keyshortcuts="Meta+K Control+K">
+                    <button type="button" className={styles.searchButton} onClick={() => openPalette('')} aria-label="搜课名或课标" aria-keyshortcuts="Meta+K Control+K">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
                         <span className={styles.searchLabel}>搜索</span>
                         <kbd className={styles.kbd}>⌘K</kbd>

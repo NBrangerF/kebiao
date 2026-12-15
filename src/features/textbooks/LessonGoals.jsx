@@ -43,7 +43,7 @@ export default function LessonGoals({ goals, lessonHref, focus = null, compact =
             </ol>
             {!compact && goals.later ? <p className={styles.later}><b>留给后面</b>{goals.later}</p> : null}
             <footer className={styles.foot}>
-                {lessonHref ? <Link to={lessonHref}>从这些目标开始备课 →</Link> : null}
+                {lessonHref ? <Link rel="nofollow" to={lessonHref}>从这些目标开始备课 →</Link> : null}
                 <button type="button" onClick={copy}>{copied ? '已复制' : '复制目标'}</button>
                 <span>kebiao 依据课标原文起草，待老师核验</span>
             </footer>

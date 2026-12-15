@@ -145,7 +145,7 @@ function titleScore(title: string, asked: string) {
     return 0
 }
 
-export type LessonQuery = { publisher: string | null, grade: number | null, volume: string | null, subject: string | null, title: string, label: string }
+export type LessonQuery = { publisher: string | null, grade: number | null, volume: string | null, subject: string | null, title: string, label: string, alt?: string }
 export function parseLessonQuery(raw: string, subjectWords: string[]): LessonQuery {
     const q: LessonQuery = { publisher: null, grade: null, volume: null, subject: null, title: '', label: '' }
     let s = raw.normalize('NFKC').replace(/[（(]?\s*第?[一二三四五六七八九十\d]+\s*课时\s*[)）]?/gu, ' ')
@@ -160,28 +160,31 @@ export function parseLessonQuery(raw: string, subjectWords: string[]): LessonQue
         // a subject word counts only when it stands apart from the title: 「数学 五年级」, not 「数学广角」
         ...[...subjectWords].sort((a, b) => b.length - a.length).map(word => [`${word}(?=$|[\\s,，、·:：/|《]|[1-9${GRADE_CN}]\\s*(?:年级|上|下)|初[一二三]|上册|下册|全一册|${PUBLISHERS.map(([p]) => p).join('|')})`, () => { q.subject = word }, `(?<=^|[\\s,，、·:：/|》]|年级|上册|下册|全一册|版)${word}`] as [string, (m: RegExpMatchArray) => void, string?])
     ]
-    const quoted = s.match(/[《〈「“"]([^》〉」”"]+)[》〉」”"]/u)
-    if (quoted) {
-        // 《title》 is the title; the rest only says which book
+    // book words sit before or after the title: peel them off both ends
+    const SEP = '[\\s,，、·:：/|\\-—]*'
+    for (const edge of ['start', 'end'] as const) {
+        for (let guard = 0; guard < 8; guard += 1) {
+            s = s.trim()
+            const hit = tokens.map(([source, apply, endSource]) => [s.match(new RegExp(edge === 'start' ? `^${SEP}(?:${source})${SEP}` : `${SEP}(?:${endSource || source})${SEP}$`, 'iu')), apply] as const).find(([m]) => m)
+            if (!hit) break
+            hit[1](hit[0]!)
+            s = edge === 'start' ? s.slice(hit[0]![0].length) : s.slice(0, s.length - hit[0]![0].length)
+        }
+    }
+    q.title = s.trim()
+    // 《title》 is the title, and so is a quoted “title”: the rest only says which book, wherever it stands. Quote marks can
+    // also sit inside a longer title (「“贝”的故事」「《西游记》中的乘法口诀」), so the words around them are kept as a second
+    // reading, and are the only one when a single character is quoted.
+    const quoted = s.match(/[《〈]([^》〉]+)[》〉]/u) || s.match(/[「“"]([^」”"]+)[」”"]/u)
+    if (quoted && normTitle(quoted[1]).length >= 2) {
+        const whole = normTitle(q.title)
         q.title = quoted[1]
         const rest = s.replace(quoted[0], ' ')
         for (const [source, apply] of tokens) {
             const m = rest.match(new RegExp(source, 'iu'))
             if (m) apply(m)
         }
-    } else {
-        // book words sit before or after the title: peel them off both ends
-        const SEP = '[\\s,，、·:：/|\\-—]*'
-        for (const edge of ['start', 'end'] as const) {
-            for (let guard = 0; guard < 8; guard += 1) {
-                s = s.trim()
-                const hit = tokens.map(([source, apply, endSource]) => [s.match(new RegExp(edge === 'start' ? `^${SEP}(?:${source})${SEP}` : `${SEP}(?:${endSource || source})${SEP}$`, 'iu')), apply] as const).find(([m]) => m)
-                if (!hit) break
-                hit[1](hit[0]!)
-                s = edge === 'start' ? s.slice(hit[0]![0].length) : s.slice(0, s.length - hit[0]![0].length)
-            }
-        }
-        q.title = s.trim()
+        if (whole !== normTitle(q.title)) q.alt = whole
     }
     // label: the title as the teacher wrote it; title: the form compared with lesson titles
     q.label = q.title.trim()
@@ -499,31 +502,46 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
                 return (!slug || v2Slug(book[1]) === slug) && (!bookSubject || book[1] === bookSubject) && (!asked.grade || book[2] === asked.grade)
                     && (!withVolume || !asked.volume || book[3].split('·')[0] === asked.volume)
             }
-            // best title first, then the edition asked for, then the library's own books; a volume asked for is dropped if nothing has it
+            // best title first, then the edition asked for, then the library's own books. A volume asked for is dropped when nothing
+            // has it, or when the edition asked for has the lesson only in its other volume: a teacher's own edition comes before
+            // the volume they named. Rows of another volume are marked offVolume so the answer can say so.
             const rank = <T>(rows: T[], edition: (row: T) => string, score: (row: T) => number, strict = true) => {
-                for (const withVolume of [true, false]) {
-                    const scored = rows.map(row => ({ row, edition: edition(row), score: score(row) }))
-                        .filter(x => x.score > 0 && fits(x.edition, withVolume, strict))
-                        .map(x => {
-                            const publisher = publisherOf(bookOf(x.edition)?.[0] || '')
-                            return { ...x, publisher, score: x.score + (asked.publisher && publisher === asked.publisher ? 30 : 0) + (x.edition.startsWith('ed_') ? 3 : 0) }
-                        })
-                        .sort((a, b) => b.score - a.score)
-                    if (scored.length || !asked.volume || !strict) return scored
-                }
-                return []
+                const pass = (withVolume: boolean) => rows.map(row => ({ row, edition: edition(row), score: score(row) }))
+                    .filter(x => x.score > 0 && fits(x.edition, withVolume, strict))
+                    .map(x => {
+                        const book = bookOf(x.edition)
+                        const publisher = publisherOf(book?.[0] || '')
+                        const offVolume = strict && !!asked.volume && !!book && book[3].split('·')[0] !== asked.volume
+                        return { ...x, title: x.score, publisher, offVolume, score: x.score + (asked.publisher && publisher === asked.publisher ? 30 : 0) + (x.edition.startsWith('ed_') ? 3 : 0) }
+                    })
+                    .sort((a, b) => b.score - a.score)
+                const exact = pass(true)
+                if (!asked.volume || !strict) return exact
+                const ofEdition = (items: { publisher: string | null }[]) => !!asked.publisher && items.some(x => x.publisher === asked.publisher)
+                if (exact.length && (!asked.publisher || ofEdition(exact))) return exact
+                const loose = pass(false)
+                return exact.length && !ofEdition(loose) ? exact : loose
             }
-            // with the edition asked for found, other editions only get a mention
+            // with the edition asked for found, other editions only get a mention; with none of it found, `missed` says so
             const focus = <T extends { publisher: string | null, edition: string }>(items: T[]) => {
-                if (!asked.publisher || !items.some(x => x.publisher === asked.publisher)) return { items, others: [] as string[] }
+                if (!asked.publisher) return { items, others: [] as string[], missed: false }
+                if (!items.some(x => x.publisher === asked.publisher)) return { items, others: [] as string[], missed: items.length > 0 }
                 const others = [...new Set(items.filter(x => x.publisher !== asked.publisher).map(x => bookOf(x.edition)?.[0]).filter(Boolean) as string[])]
-                return { items: items.filter(x => x.publisher === asked.publisher), others }
+                return { items: items.filter(x => x.publisher === asked.publisher), others, missed: false }
             }
 
             // first the lessons judged one by one on their own pages, with the textbook's own words; a unit title brings its first lessons
+            // A quoted title with words around it has two readings, and the better one counts. A title that is all the words
+            // comes before one that is only the quoted part: by 5, more than the 3 a book of the library's own adds below.
+            const scoreOf = (title: string) => {
+                const quoted = titleScore(title, asked.title)
+                if (!asked.alt) return quoted
+                const whole = titleScore(title, asked.alt)
+                return Math.max(quoted, whole) + (whole === 100 ? 5 : 0)
+            }
             const lessonScore = ([, , unit, title]: LessonAlignRow) => {
-                const own = titleScore(title, asked.title)
-                const byUnit = title !== unit ? titleScore(unit, asked.title) : 0
+                const own = scoreOf(title)
+                const byUnit = title !== unit ? scoreOf(unit) : 0
                 return Math.max(own, byUnit >= 60 ? byUnit - 30 : 0)
             }
             const perUnit = new Map<string, number>()
@@ -532,10 +550,37 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
                 perUnit.set(key, (perUnit.get(key) || 0) + 1)
                 return perUnit.get(key)! <= 3
             }))
-            const lessonHits = rankedLessons.items.slice(0, asked.publisher ? 4 : 6).map(x => x.row)
-            const rankedChapters = focus(rank(index.chapters, row => row[0], ([, title]) => titleScore(title, asked.title)))
-            const hits = rankedChapters.items.slice(0, lessonHits.length ? 3 : 8).map(x => x.row)
+            const rankedChapters = focus(rank(index.chapters, row => row[0], ([, title]) => scoreOf(title)))
+            // A chapter of the book asked for that has exactly this title comes before lessons that only resemble it: a lesson
+            // of another edition or volume, or one whose title is a part of the words asked (「化学性质」 for 「酸的化学性质」).
+            const fitsAsked = (x: { publisher: string | null, offVolume: boolean }) => (!asked.publisher || x.publisher === asked.publisher) && !x.offVolume
+            const exactChapter = rankedChapters.items.some(x => x.title >= 100 && fitsAsked(x))
+            // One lesson can be in a book twice: under its printed title, and as 「单元_课题」 from the platform's lesson list.
+            // The better match of the two is kept. The same title in another unit (every chapter has a 「小结」) is another lesson,
+            // and so are two platform names that end alike (「Start up_1 Read and answer」, 「Speed up_1 Read and answer」).
+            const listed = new Map<string, boolean>()
+            const lessonItems = rankedLessons.items
+                .filter(x => !exactChapter || (x.title >= 60 && fitsAsked(x)))
+                .filter(x => {
+                    const platform = x.row[3].includes('_')
+                    const key = `${x.edition}|${x.row[2]}|${normTitle(x.row[3].split('_').pop()!)}`
+                    const first = listed.get(key)
+                    if (first === undefined) listed.set(key, platform)
+                    return first === undefined || first === platform
+                })
+                .slice(0, asked.publisher ? 4 : 6)
+            const lessonHits = lessonItems.map(x => x.row)
+            // the lesson was found in the edition asked for: chapters of other editions would only blur it
+            const chapterItems = lessonHits.length && !rankedLessons.missed && rankedChapters.missed ? [] : rankedChapters.items.slice(0, lessonHits.length ? 3 : 8)
+            const hits = chapterItems.map(x => x.row)
             const otherEditions = [...new Set([...rankedLessons.others, ...rankedChapters.others])].slice(0, 5)
+            // what was asked for and not found, said in words: the lessons below are then from another edition or volume
+            const shown = lessonItems.length ? lessonItems : chapterItems
+            const missedEdition = shown.length > 0 && (lessonItems.length ? rankedLessons.missed : rankedChapters.missed)
+            const missedVolume = shown.some(x => x.offVolume)
+            const mismatch = missedEdition || missedVolume
+                ? `没有找到${[asked.publisher, asked.grade ? `${GRADE_CN[asked.grade - 1]}年级` : '', asked.volume].filter(Boolean).join('')}的这一课，下面是其他${[missedEdition ? '版本' : '', missedVolume ? '册次' : ''].filter(Boolean).join('或')}里的，请先核对。`
+                : null
 
             const indicatorOf = async (point: string) => {
                 const found = await ctx.v2.find(point)
@@ -581,12 +626,13 @@ export const KEBIAO_TOOLS: KebiaoTool[] = [
             const elsewhere = !lessons.length && !results.length && filtered
                 ? [...new Set(rank(alignment.lessons, row => row[0], lessonScore, false).slice(0, 12).map(x => bookOf(x.edition)?.[0]).filter(Boolean) as string[])].slice(0, 4)
                 : []
-            const data = { query: raw, understood: { edition: asked.publisher, grade: asked.grade, volume: asked.volume, subject: subjectWord || null, title: asked.title }, lessons, results, other_editions: otherEditions, elsewhere }
+            const data = { query: raw, understood: { edition: asked.publisher, grade: asked.grade, volume: asked.volume, subject: subjectWord || null, title: asked.title }, mismatch, lessons, results, other_editions: otherEditions, elsewhere }
             return {
                 data,
                 text: lessons.length || results.length
                     ? [
                         `按「${understood}」查找。`,
+                        ...(mismatch ? [mismatch] : []),
                         ...(lessons.length ? [`找到 ${lessons.length} 节课（kebiao 逐课读了教材原文判断，附原话，待核验）：`, ...lessonText] : []),
                         ...(otherEditions.length ? [`其他版本也有这一课：${otherEditions.join('、')}。`] : []),
                         ...(results.length ? [`${lessons.length ? '另外，' : ''}找到 ${results.length} 个教材章节（对应关系为机器对齐，待核验）：`, ...chapterText] : []),

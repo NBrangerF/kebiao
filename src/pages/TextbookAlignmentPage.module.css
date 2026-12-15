@@ -167,6 +167,14 @@
 .lesson {
     padding: 0.9rem 0;
     border-bottom: 1px solid var(--kb-line);
+    scroll-margin-top: 128px;
+}
+
+/* the lesson a link pointed at */
+.lesson.targeted {
+    padding-left: 0.9rem;
+    box-shadow: inset 2px 0 0 var(--kb-gold);
+    background: rgba(233, 200, 135, 0.05);
 }
 
 .lessonHead {

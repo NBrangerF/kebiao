@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { bookFields, viewMyBook } from '../features/mybook/myBook.js'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { PageLoading, ErrorState } from '../components/StateComponents'
 import { loadTextbookDetail } from '../features/textbooks/textbookApi'
 import { RELATION_LABELS, alignmentUnits, bookCoverage, pointIndex, reviewSheet, sourceLabel, v2Slug } from '../features/textbooks/alignmentModel'
@@ -84,6 +84,7 @@ function Evidence({ book, row, points }) {
 
 export default function TextbookAlignmentPage() {
     const { editionId } = useParams()
+    const { hash } = useLocation()
     const navigate = useNavigate()
     const [data, setData] = useState(null)
     const [error, setError] = useState('')
@@ -116,6 +117,27 @@ export default function TextbookAlignmentPage() {
         const points = pointIndex(data.subject)
         return { units, points, coverage: bookCoverage(units, data.subject, data.book, data.record.edition_grades) }
     }, [data])
+
+    // Open at the lesson named in the hash: the rows are drawn after the data loads, when the browser has given up on the
+    // anchor. Copies of one lesson share a row, so the row is found by any of their ids.
+    const target = useMemo(() => {
+        const id = hash.startsWith('#lesson-') ? hash.slice(8) : ''
+        const row = id ? view?.units.flatMap(unit => unit.lessons).find(lesson => lesson.ids.includes(id)) : null
+        return row ? `lesson-${row.id}` : ''
+    }, [view, hash])
+    useEffect(() => {
+        if (!view || !target) return undefined
+        const frame = requestAnimationFrame(() => {
+            const row = document.getElementById(target)
+            if (!row) return
+            // straight there: the site's smooth scrolling would spend two seconds crossing a whole book
+            const root = document.documentElement
+            root.style.scrollBehavior = 'auto'
+            row.scrollIntoView({ block: 'start' })
+            root.style.scrollBehavior = ''
+        })
+        return () => cancelAnimationFrame(frame)
+    }, [view, target])
 
     if (error) return <ErrorState title="课标对应表加载失败" message={error} />
     if (!data || !view) return <PageLoading message="正在整理课标对应表" />
@@ -166,7 +188,7 @@ export default function TextbookAlignmentPage() {
                 <section key={unit.name} className={styles.unit} aria-labelledby={`unit-${unit.lessons[0].id}`}>
                     <div className={styles.unitHead}>
                         <h2 id={`unit-${unit.lessons[0].id}`}>{unit.name}</h2>
-                        {book.platform_only ? null : <Link to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&${unit.chapter ? `chapter=${encodeURIComponent(unit.chapter)}` : `lesson=${unit.lessons[0].id}`}`}>{unit.chapter ? '备这个单元' : '备这一课'}</Link>}
+                        {book.platform_only ? null : <Link rel="nofollow" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&${unit.chapter ? `chapter=${encodeURIComponent(unit.chapter)}` : `lesson=${unit.lessons[0].id}`}`}>{unit.chapter ? '备这个单元' : '备这一课'}</Link>}
                     </div>
                     {(() => {
                         // the unit as a whole: every 要点 one of its lessons mainly teaches, for 单元整体设计
@@ -178,12 +200,12 @@ export default function TextbookAlignmentPage() {
                             const taught = lesson.rows.filter(row => row[1] === 'T')
                             const touched = lesson.rows.filter(row => row[1] === 'P')
                             return (
-                                <li key={lesson.id} id={`lesson-${lesson.id}`} className={styles.lesson}>
+                                <li key={lesson.id} id={`lesson-${lesson.id}`} className={`${styles.lesson} ${target === `lesson-${lesson.id}` ? styles.targeted : ''}`}>
                                     <div className={styles.lessonHead}>
                                         <strong>{lesson.title}</strong>
                                         {lesson.pdf_page ? <Link to={`/textbooks/${book.edition_id}/read?page=${lesson.pdf_page}`}>看原书</Link> : null}
-                                        {unit.chapter && !book.platform_only ? <Link to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&lesson=${lesson.id}`}>备这一课</Link> : null}
-                                        {lesson.judged ? <Link className={styles.report} to={`/feedback?${taught[0] ? `code=${taught[0][0]}&` : ''}title=${encodeURIComponent('教材课标对应有误')}&message=${encodeURIComponent(`${book.title}（${book.edition_name}）· ${unit.name} · ${lesson.title}\n主要在教：${taught.map(row => row[0]).join('、') || '无'}\n也涉及：${touched.map(row => row[0]).join('、') || '无'}\n\n哪一条不对，应该是：`)}`}>报错</Link> : null}
+                                        {unit.chapter && !book.platform_only ? <Link rel="nofollow" to={`/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&lesson=${lesson.id}`}>备这一课</Link> : null}
+                                        {lesson.judged ? <Link className={styles.report} rel="nofollow" to={`/feedback?${taught[0] ? `code=${taught[0][0]}&` : ''}title=${encodeURIComponent('教材课标对应有误')}&message=${encodeURIComponent(`${book.title}（${book.edition_name}）· ${unit.name} · ${lesson.title}\n主要在教：${taught.map(row => row[0]).join('、') || '无'}\n也涉及：${touched.map(row => row[0]).join('、') || '无'}\n\n哪一条不对，应该是：`)}`}>报错</Link> : null}
                                     </div>
                                     <LessonGoals goals={lesson.goals} compact lessonHref={unit.chapter && !book.platform_only ? `/lesson-plan?subject=${encodeURIComponent(book.subject || '')}&edition=${book.edition_id}&lesson=${lesson.id}` : null} />
                                     {taught.length ? <ul className={styles.points}>{taught.map(row => <Evidence key={row[0]} book={book} row={row} points={points} />)}</ul> : null}
@@ -219,7 +241,7 @@ export default function TextbookAlignmentPage() {
                 ))}
             </section>
             <p className={concepts.footnote}>请教研员审校：点「下载审校表」，用 Excel 或 WPS 打开，在「审校结论」一栏写 对、错、改为 或 补充（改为、补充的，在下一栏写要点编码），存成 CSV 发回 kebiao。审校过的条目会标「教研员已核验」。</p>
-            <p className={concepts.footnote}>课目来自国家中小学智慧教育平台「{record.platform_title}」，同一课的几个课时已合并。哪一条对不上，<Link to={`/feedback?title=${encodeURIComponent('教材课标对应有误')}&message=${encodeURIComponent(`${book.title}（${book.edition_name}）\n哪一课、哪一条不对，应该是：`)}`}>告诉我们</Link>。</p>
+            <p className={concepts.footnote}>课目来自国家中小学智慧教育平台「{record.platform_title}」，同一课的几个课时已合并。哪一条对不上，<Link rel="nofollow" to={`/feedback?title=${encodeURIComponent('教材课标对应有误')}&message=${encodeURIComponent(`${book.title}（${book.edition_name}）\n哪一课、哪一条不对，应该是：`)}`}>告诉我们</Link>。</p>
         </div>
     )
 }

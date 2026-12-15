@@ -18,8 +18,9 @@ export function SkyProvider({ children }) {
     const [data, setData] = useState(null)
     const navigate = useNavigate()
     const veilRef = useRef(null)
-    const [palette, setPalette] = useState({ open: false, q: '' })
-    const openPalette = useCallback((q = '') => setPalette({ open: true, q }), [])
+    const [palette, setPalette] = useState({ open: false, q: '', find: false })
+    // find: the words were submitted (the home page's box), so the textbooks are asked for the lesson at once
+    const openPalette = useCallback((q = '', { find = false } = {}) => setPalette({ open: true, q, find }), [])
     const closePalette = useCallback(() => setPalette(p => ({ ...p, open: false })), [])
 
     useEffect(() => {
@@ -78,7 +79,7 @@ export function SkyProvider({ children }) {
             <div ref={tipRef} className={styles.tip} hidden />
             <div ref={veilRef} className={styles.veil} aria-hidden="true" hidden />
             {children}
-            {palette.open ? <Suspense fallback={null}><CommandPalette open initialQuery={palette.q} onClose={closePalette} /></Suspense> : null}
+            {palette.open ? <Suspense fallback={null}><CommandPalette open initialQuery={palette.q} findOnOpen={palette.find} onClose={closePalette} /></Suspense> : null}
         </SkyContext.Provider>
     )
 }

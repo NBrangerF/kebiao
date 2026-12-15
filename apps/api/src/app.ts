@@ -312,10 +312,9 @@ export function createApp(repository: FileCurriculumRepository, options: Curricu
         c.header('content-type', 'application/yaml; charset=utf-8')
         return c.body(await readFile(resolvePluginOpenApiPath(), 'utf8'))
     })
-    app.get('/api/v1/plugin/:name', async c => {
-        const tool = findTool(PLUGIN_ROUTES[c.req.param('name')] || '')
+    const pluginAnswer = async (c: Context<ApiBindings>, name: string, args: Record<string, unknown>) => {
+        const tool = findTool(PLUGIN_ROUTES[name] || '')
         if (!tool) return c.json({ error: '没有这个接口。' }, 404)
-        const args: Record<string, unknown> = { ...c.req.query() }
         if (args.limit) args.limit = Number(args.limit)
         if (args.grade) args.grade = Number(args.grade)
         // codes arrive as one query value: 「MA-S3-NA-01.3,MA-S3-NA-01.4」
@@ -328,6 +327,13 @@ export function createApp(repository: FileCurriculumRepository, options: Curricu
             if (error instanceof ToolInputError) return c.json({ error: error.message }, 400)
             throw error
         }
+    }
+    app.get('/api/v1/plugin/:name', c => pluginAnswer(c, c.req.param('name'), { ...c.req.query() }))
+    // The site's own search box. What a teacher types goes in the request body: in a GET it would sit in the address,
+    // which request logs keep and the CDN cache stores the answer under.
+    app.post('/api/v1/plugin/textbook-chapter', async c => {
+        const body = await parseJson(c)
+        return pluginAnswer(c, 'textbook-chapter', { query: typeof body?.query === 'string' ? body.query : '' })
     })
 
     app.get('/api/v1/health', async c => {

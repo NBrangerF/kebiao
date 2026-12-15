@@ -107,7 +107,7 @@ test('an unknown standard code is reported without downloading every subject', a
 test('a keyword on the comparison page opens the search box; filters stay on the comparison', async ({ page }) => {
     await page.goto('/search?q=%E5%88%86%E6%95%B0')
     await expect(page).toHaveURL(/\/$/)
-    const palette = page.getByRole('dialog', { name: '搜索课程标准' })
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
     await expect(palette.getByRole('combobox')).toHaveValue('分数')
     await expect(palette.getByRole('option').first()).toContainText('分数')
     await page.goto('/search?subjects=math&bands=H1')
@@ -145,7 +145,7 @@ test('an old home 并排看 link opens 并排看 on 学科总览 on the requeste
 test('the command palette searches every standard and opens a result', async ({ page }) => {
     await page.goto('/concepts')
     await page.keyboard.press('ControlOrMeta+k')
-    const palette = page.getByRole('dialog', { name: '搜索课程标准' })
+    const palette = page.getByRole('dialog', { name: '搜课名或课标' })
     await expect(palette).toBeVisible()
     await palette.getByRole('combobox').fill('MA-S2-NA-02.1')
     await expect(palette.getByRole('option').first()).toContainText('MA-S2-NA-02.1')
