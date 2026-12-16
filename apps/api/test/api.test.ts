@@ -18,7 +18,8 @@ import {
 import { redactSensitiveText } from '../src/ai-privacy.js'
 import { judgeSearchCandidates, searchJudgeCache } from '../src/search-judge.js'
 import { parsePlanWithLlm } from '../src/plan-llm.js'
-import { normTitle, objectiveCheckPoints, parseLessonQuery } from '../src/ai-tools.js'
+import { checkWithinBudget, normTitle, objectiveCheckPoints, parseLessonQuery } from '../src/ai-tools.js'
+import { checkObjectives } from '../src/objectives-check.js'
 import { createV2Store } from '../src/v2-store.js'
 import { createCheckStore } from '../src/checks.js'
 import { resolveDataRoot } from '../src/config.js'
@@ -1828,27 +1829,48 @@ test('MCP server answers initialize, ping and tools/list', async () => {
     for (const tool of list.result.tools) {
         assert.equal(tool.inputSchema.type, 'object')
         assert.equal(tool.annotations.readOnlyHint, true)
+        // 目标体检 sends the teacher's objectives to the AI model; every other tool only reads kebiao's own data
+        assert.equal(tool.annotations.openWorldHint, tool.name === 'check_objectives', tool.name)
+        assert.equal(tool.annotations.idempotentHint, tool.name !== 'check_objectives', tool.name)
     }
 })
 
-test('MCP tools return cited text and structured data', async () => {
+// The data behind an answer. An MCP answer is text only, written to be quoted; the plugin API serves the same tool's
+// data as JSON next to that text.
+const PLUGIN_ROUTE: Record<string, string> = {
+    list_subjects: 'subjects', search_standards: 'search', get_standard: 'standard', list_standards: 'standards', get_stage_goals: 'stage-goals',
+    get_textbook_links: 'textbooks', find_textbook_chapter: 'textbook-chapter', compare_versions: 'changes', get_check_questions: 'checks', check_objectives: 'objectives-check'
+}
+async function toolData(name: string, args: Record<string, unknown>) {
+    const query = new URLSearchParams(Object.entries(args).map(([key, value]) => [key, Array.isArray(value) ? value.join(',') : String(value)]))
+    return json(await publicApp.request(`/api/v1/plugin/${PLUGIN_ROUTE[name]}?${query}`))
+}
+
+test('MCP tools answer in text an assistant can quote, and nothing else', async () => {
     const call = async (name: string, args: Record<string, unknown>) => json(await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }))
     const search = await call('search_standards', { query: '浮力', subject: '物理', stage: '初中' })
+    const searchData = await toolData('search_standards', { query: '浮力', subject: '物理', stage: '初中' })
     assert.equal(search.result.isError, false)
-    assert.ok(search.result.structuredContent.results.length > 0)
-    assert.match(search.result.structuredContent.results[0].code, /^PH-S4-/)
+    // one answer, not two: a client that prefers structured content would otherwise show the model raw data
+    // without the 待核验 and source notes the text carries
+    assert.equal(search.result.structuredContent, undefined)
+    assert.ok(searchData.results.length > 0)
+    assert.match(searchData.results[0].code, /^PH-S4-/)
     assert.match(search.result.content[0].text, /https:\/\/www\.kebiao\.org\/standards\/PH-S4-/)
 
     const standard = await call('get_standard', { code: 'MA-S2-NA-02' })
-    assert.equal(standard.result.structuredContent.code, 'MA-S2-NA-02')
-    assert.ok(standard.result.structuredContent.indicators.every((item: any) => item.code.startsWith('MA-S2-NA-02.') && item.text))
+    const standardData = await toolData('get_standard', { code: 'MA-S2-NA-02' })
+    assert.equal(standardData.code, 'MA-S2-NA-02')
+    assert.ok(standardData.indicators.every((item: any) => item.code.startsWith('MA-S2-NA-02.') && item.text))
     // an old code says where it moved
     const moved = await call('get_standard', { code: 'MA-D2-AL-005' })
-    assert.equal(moved.result.structuredContent.moved_from, 'MA-D2-AL-005')
-    assert.equal(moved.result.structuredContent.code, 'MA-S2-NA-02')
+    const movedData = await toolData('get_standard', { code: 'MA-D2-AL-005' })
+    assert.equal(movedData.moved_from, 'MA-D2-AL-005')
+    assert.equal(movedData.code, 'MA-S2-NA-02')
 
     const chapter = await call('find_textbook_chapter', { query: '分数的基本性质' })
-    const hit = chapter.result.structuredContent.results[0]
+    const chapterData = await toolData('find_textbook_chapter', { query: '分数的基本性质' })
+    const hit = chapterData.results[0]
     assert.match(hit.textbook, /数学5年级下册/)
     assert.ok(hit.standards.some((s: any) => s.code.startsWith('MA-S3-')))
 
@@ -1857,13 +1879,16 @@ test('MCP tools return cited text and structured data', async () => {
     const judged = index.lessons.find((row: any) => row[6].some((m: any) => m[1] === 'T') && row[3].replace(/\s+/gu, '').length >= 3)
     if (judged) {
         const lesson = await call('find_textbook_chapter', { query: judged[3] })
-        const first = lesson.result.structuredContent.lessons.find((item: any) => item.lesson === judged[3])
+        const lessonData = await toolData('find_textbook_chapter', { query: judged[3] })
+        const first = lessonData.lessons.find((item: any) => item.lesson === judged[3])
         assert.ok(first, judged[3])
         assert.equal(first.points[0].point, judged[6][0][0])
-        assert.match(lesson.result.content[0].text, /kebiao 逐课读了教材原文/)
+        assert.match(lesson.result.content[0].text, /kebiao 逐课判断，每条注明依据的原话和出处，待核验/)
+        assert.doesNotMatch(lesson.result.content[0].text, /逐课读了教材原文/)
         const point = judged[6].find((m: any) => m[1] === 'T')
         const links = await call('get_textbook_links', { code: point[0] })
-        assert.ok(links.result.structuredContent.lessons.some((item: any) => item.quote === point[2] && item.relation === '主要在教'))
+        const linksData = await toolData('get_textbook_links', { code: point[0] })
+        assert.ok(linksData.lessons.some((item: any) => item.quote === point[2] && item.relation === '主要在教'))
         assert.match(links.result.content[0].text, new RegExp(`教材里写着“`))
     }
     // the editions judged on lesson titles (pf_) come after the library's books, and a grade asked for holds for them too
@@ -1871,60 +1896,64 @@ test('MCP tools return cited text and structured data', async () => {
     const pilot = index.lessons.find((row: any) => row[0].startsWith('pf_') && row[6].some((m: any) => m[1] === 'T') && titleOf(row).length >= 4 && index.lessons.filter((other: any) => titleOf(other).includes(titleOf(row))).length === 1)
     if (pilot) {
         const point = pilot[6].find((m: any) => m[1] === 'T')[0]
-        const teaches = (await call('get_textbook_links', { code: point })).result.structuredContent.lessons.filter((item: any) => item.relation === '主要在教').map((item: any) => Number(item.edition_id.startsWith('pf_')))
+        const teaches = (await toolData('get_textbook_links', { code: point })).lessons.filter((item: any) => item.relation === '主要在教').map((item: any) => Number(item.edition_id.startsWith('pf_')))
         assert.deepEqual(teaches, [...teaches].sort((a, b) => a - b))
         const [, , grade] = index.platform_books[pilot[0]]
         const same = await call('find_textbook_chapter', { query: pilot[3], grade: `${grade}年级` })
-        assert.ok(same.result.structuredContent.lessons.some((item: any) => item.url.includes(`/textbooks/${pilot[0]}/`)), pilot[3])
+        const sameData = await toolData('find_textbook_chapter', { query: pilot[3], grade: `${grade}年级` })
+        assert.ok(sameData.lessons.some((item: any) => item.url.includes(`/textbooks/${pilot[0]}/`)), pilot[3])
         const other = await call('find_textbook_chapter', { query: pilot[3], grade: `${grade === 1 ? 2 : 1}年级` })
-        assert.ok(!other.result.structuredContent.lessons.some((item: any) => item.url.includes(`/textbooks/${pilot[0]}/`)))
+        const otherData = await toolData('find_textbook_chapter', { query: pilot[3], grade: `${grade === 1 ? 2 : 1}年级` })
+        assert.ok(!otherData.lessons.some((item: any) => item.url.includes(`/textbooks/${pilot[0]}/`)))
     }
 
     // an edition or volume asked for and not found is said in words, never passed over; one lesson is listed once per book
-    const exact = (await call('find_textbook_chapter', { query: '人教版 五年级下册 分数的基本性质' })).result.structuredContent
+    const exact = (await toolData('find_textbook_chapter', { query: '人教版 五年级下册 分数的基本性质' }))
     assert.equal(exact.mismatch, null)
     assert.equal(exact.lessons.filter((item: any) => /人教版/.test(item.textbook) && item.lesson.includes('分数的基本性质')).length, 1)
     const otherVolume = await call('find_textbook_chapter', { query: '人教版 五年级上册 分数的基本性质' })
-    assert.match(otherVolume.result.structuredContent.mismatch, /上册/)
+    const otherVolumeData = await toolData('find_textbook_chapter', { query: '人教版 五年级上册 分数的基本性质' })
+    assert.match(otherVolumeData.mismatch, /上册/)
     assert.match(otherVolume.result.content[0].text, /没有找到人教版五年级上册的这一课，下面是其他册次里的/)
     const otherEdition = await call('find_textbook_chapter', { query: '北师大版 五年级下册 分数的基本性质' })
-    assert.match(otherEdition.result.structuredContent.mismatch, /没有找到北师大版五年级下册的这一课，下面是其他版本里的/)
-    assert.ok(otherEdition.result.structuredContent.lessons.every((item: any) => !/北师大/.test(item.textbook)))
+    const otherEditionData = await toolData('find_textbook_chapter', { query: '北师大版 五年级下册 分数的基本性质' })
+    assert.match(otherEditionData.mismatch, /没有找到北师大版五年级下册的这一课，下面是其他版本里的/)
+    assert.ok(otherEditionData.lessons.every((item: any) => !/北师大/.test(item.textbook)))
     // the teacher's own edition comes before the volume they named: 人教版 has 折扣问题 in 六下, 冀教版 has it in 六上
-    const ownEdition = (await call('find_textbook_chapter', { query: '人教版 六年级上册 折扣问题' })).result.structuredContent
+    const ownEdition = (await toolData('find_textbook_chapter', { query: '人教版 六年级上册 折扣问题' }))
     assert.ok(ownEdition.lessons.length && ownEdition.lessons.every((item: any) => /人教版/.test(item.textbook) && /下册/.test(item.textbook)))
     assert.match(ownEdition.mismatch, /其他册次里的/)
     // a chapter of the book asked for with exactly this title is not hidden behind lessons that only share some of its words
-    const chapterFirst = (await call('find_textbook_chapter', { query: '人教版 九年级下册 酸的化学性质' })).result.structuredContent
+    const chapterFirst = (await toolData('find_textbook_chapter', { query: '人教版 九年级下册 酸的化学性质' }))
     assert.equal(chapterFirst.mismatch, null)
     assert.equal(chapterFirst.lessons.length, 0)
     assert.match(chapterFirst.results[0].chapter, /酸的化学性质/)
-    const chapterOfEdition = (await call('find_textbook_chapter', { query: '北师大版 七年级上册 有理数的乘方' })).result.structuredContent
+    const chapterOfEdition = (await toolData('find_textbook_chapter', { query: '北师大版 七年级上册 有理数的乘方' }))
     assert.equal(chapterOfEdition.mismatch, null)
     assert.ok(chapterOfEdition.results.some((item: any) => /北师大/.test(item.textbook)))
     assert.ok(chapterOfEdition.lessons.every((item: any) => /北师大/.test(item.textbook)))
     // every chapter has its own 「小结」: the one printed in another chapter is another lesson
-    const summary = (await call('find_textbook_chapter', { query: '人教版九年级下册《第二十七单元_相似_小结》' })).result.structuredContent
+    const summary = (await toolData('find_textbook_chapter', { query: '人教版九年级下册《第二十七单元_相似_小结》' }))
     assert.match(summary.lessons[0].unit, /相似/)
     // quote marks inside a title are part of the title
-    const quotedTitle = (await call('find_textbook_chapter', { query: '“贝”的故事' })).result.structuredContent
+    const quotedTitle = (await toolData('find_textbook_chapter', { query: '“贝”的故事' }))
     assert.ok(quotedTitle.lessons.some((item: any) => item.lesson.includes('“贝”的故事')))
-    const quotedPart = (await call('find_textbook_chapter', { query: '《西游记》中的乘法口诀' })).result.structuredContent
+    const quotedPart = (await toolData('find_textbook_chapter', { query: '《西游记》中的乘法口诀' }))
     assert.match(quotedPart.lessons[0].lesson, /乘法口诀/)
-    const inSentence = (await call('find_textbook_chapter', { query: '我想上人教版五下《分数的基本性质》这一课' })).result.structuredContent
+    const inSentence = (await toolData('find_textbook_chapter', { query: '我想上人教版五下《分数的基本性质》这一课' }))
     assert.ok(/人教版/.test(inSentence.lessons[0].textbook) && inSentence.lessons[0].lesson.includes('分数的基本性质'))
     // the same with words around the quoted title: the chapter of the book asked for is still not hidden
-    const quotedChapter = (await call('find_textbook_chapter', { query: '北师大版 七年级上册《有理数的乘方》这一课' })).result.structuredContent
+    const quotedChapter = (await toolData('find_textbook_chapter', { query: '北师大版 七年级上册《有理数的乘方》这一课' }))
     assert.equal(quotedChapter.mismatch, null)
     assert.ok(quotedChapter.lessons.every((item: any) => /北师大/.test(item.textbook)))
     // a title that is all the words comes before titles that are only the quoted part, whichever library holds it
-    const wholeFirst = (await call('find_textbook_chapter', { query: '“数量关系”的复习' })).result.structuredContent
+    const wholeFirst = (await toolData('find_textbook_chapter', { query: '“数量关系”的复习' }))
     assert.match(wholeFirst.lessons[0].lesson, /数量关系.*的复习/)
     // a lesson asked for by the platform's 「单元_课题」 name is the first answer, under that name
-    const platformName = (await call('find_textbook_chapter', { query: '人教版五年级下册《分数的意义和性质_最小公倍数》' })).result.structuredContent
+    const platformName = (await toolData('find_textbook_chapter', { query: '人教版五年级下册《分数的意义和性质_最小公倍数》' }))
     assert.match(platformName.lessons[0].lesson, /最小公倍数/)
     // two platform names that end alike are two lessons, not one lesson listed twice
-    const alike = (await call('find_textbook_chapter', { query: '外研版 五年级下册 Unit 1 Growing up' })).result.structuredContent
+    const alike = (await toolData('find_textbook_chapter', { query: '外研版 五年级下册 Unit 1 Growing up' }))
     for (const part of ['Start up_1 Read and answer', 'Speed up_1 Read and answer']) assert.ok(alike.lessons.some((item: any) => item.lesson.includes(part)), part)
 
     const bad = await call('get_standard', { code: 'XX-S9-ZZ-99' })
@@ -1934,7 +1963,7 @@ test('MCP tools return cited text and structured data', async () => {
     assert.equal(guessed.result.isError, true)
     assert.match(guessed.result.content[0].text, /CN-S3-RA-01/)
     assert.match((await call('get_standard', { code: 'MA-S3' })).result.content[0].text, /MA-S3-NA-01 数与运算/)
-    assert.equal((await call('get_standard', { code: 'ma-s3-na-01.3' })).result.structuredContent.focus_indicator, 'MA-S3-NA-01.3')
+    assert.equal((await toolData('get_standard', { code: 'ma-s3-na-01.3' })).focus_indicator, 'MA-S3-NA-01.3')
     const unknown = await json(await mcp({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'no_such_tool', arguments: {} } }))
     assert.equal(unknown.error.code, -32602)
 })
@@ -1971,12 +2000,13 @@ test('课堂诊断题: /api/v1/checks and the get_check_questions tool', async (
     const call = async (args: Record<string, unknown>) => json(await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_check_questions', arguments: args } }))
     const tool = await call({ topic: '一元一次方程', limit: 2 })
     assert.equal(tool.result.isError, false)
-    assert.equal(tool.result.structuredContent.questions.length, 2)
+    assert.equal((await toolData('get_check_questions', { topic: '一元一次方程', limit: 2 })).questions.length, 2)
     assert.match(tool.result.content[0].text, /放映：https:\/\/www\.kebiao\.org\/checks\/present/)
     assert.equal((await call({})).result.isError, true)
     const other = await call({ subject: '物理', topic: '惯性', limit: 2 })
     assert.equal(other.result.isError, false)
-    assert.ok(other.result.structuredContent.questions.length > 0 && other.result.structuredContent.questions.every((item: any) => item.subject === '物理'))
+    const otherData = await toolData('get_check_questions', { subject: '物理', topic: '惯性', limit: 2 })
+    assert.ok(otherData.questions.length > 0 && otherData.questions.every((item: any) => item.subject === '物理'))
     assert.equal((await call({ subject: '舞蹈', topic: '节奏' })).result.isError, true)
 })
 
@@ -2026,7 +2056,8 @@ test('MCP 2026-07-28 requests are served statelessly, with discover and cache hi
     const call = await json(await modern('tools/call', { name: 'get_standard', arguments: { code: 'MA-S3-NA-01.3' } }))
     assert.equal(call.result.resultType, 'complete')
     assert.equal(call.result.isError, false)
-    assert.equal(call.result.structuredContent.focus_indicator, 'MA-S3-NA-01.3')
+    assert.match(call.result.content[0].text, /^→ MA-S3-NA-01\.3 /mu)
+    assert.equal(call.result.structuredContent, undefined)
     // Mcp-Name may come base64-encoded
     const encoded = await modern('tools/call', { name: 'list_subjects', arguments: {} }, { headers: { 'mcp-name': `=?base64?${Buffer.from('list_subjects').toString('base64')}?=` } })
     assert.equal(encoded.status, 200)
@@ -2098,7 +2129,7 @@ test('a 要点 code the standard does not have is not found', async () => {
 })
 
 test('search_standards keeps to the asked grade: 艺术 学段 are 1–2, 3–5, 6–7, 8–9', async () => {
-    const call = async (args: Record<string, unknown>) => (await json(await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search_standards', arguments: args } }))).result.structuredContent
+    const call = (args: Record<string, unknown>) => toolData('search_standards', args)
     const five = await call({ query: '五年级 音乐 欣赏' })
     assert.ok(five.results.length > 0)
     for (const item of five.results) assert.ok(!item.code.startsWith('AR-S3'), item.code)
@@ -2106,6 +2137,351 @@ test('search_standards keeps to the asked grade: 艺术 学段 are 1–2, 3–5,
     assert.match(five.understood, /5 年级/u)
     const stage = await call({ query: '音乐 欣赏', stage: '七年级' })
     for (const item of stage.results.filter((r: { code: string }) => r.code.startsWith('AR-'))) assert.ok(item.code.startsWith('AR-S3'), item.code)
+    // the same grade written as a number is the same 学段
+    for (const grade of ['5', 5, '五年级', '5年级']) {
+        const found = await call({ query: '欣赏', subject: '艺术', stage: grade })
+        assert.ok(found.results.length > 0, String(grade))
+        for (const item of found.results) assert.ok(item.code.startsWith('AR-S2'), `${grade}: ${item.code}`)
+    }
+})
+
+// What an assistant reads from a tool: the answer text, and whether it is an error.
+async function toolText(name: string, args: Record<string, unknown>) {
+    const { result } = await json(await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }))
+    return { text: String(result.content[0].text), isError: Boolean(result.isError) }
+}
+const stagesListed = (text: string) => [...text.matchAll(/【([^】]+)】/gu)].map(m => m[1])
+const codesListed = (text: string) => [...text.matchAll(/^\d+\. ([A-Z]{2}-S\d-\S+)/gmu)].map(m => m[1])
+
+test('a 学段 named the way its own subject names it is that 学段: 英语 二级, 艺术 第三学段, 体育 水平二', async () => {
+    const stages = async (subject: string, stage: string) => stagesListed((await toolText('list_standards', { subject, stage })).text)
+    assert.deepEqual(await stages('英语', '一级'), ['一级（3–4 年级）'])
+    assert.deepEqual(await stages('英语', '二级'), ['二级（5–6 年级）'])
+    assert.deepEqual(await stages('英语', '三级'), ['三级（7–9 年级）'])
+    assert.deepEqual(await stages('艺术', '第三学段'), ['第三学段（6–7 年级）'])
+    assert.deepEqual(await stages('艺术', '第四学段'), ['第四学段（8–9 年级）'])
+    assert.deepEqual(await stages('体育', '水平二'), ['水平二（3–4 年级）'])
+    assert.deepEqual(await stages('数学', '第3学段'), ['第三学段（5–6 年级）'])
+    // a grade still finds the 学段 that holds it
+    assert.deepEqual(await stages('英语', '五年级'), ['二级（5–6 年级）'])
+    assert.deepEqual(await stages('艺术', '5'), ['第二学段（3–5 年级）'])
+    // search keeps to the named 学段 too
+    const english = await toolText('search_standards', { query: '购物 对话', subject: '英语', stage: '二级' })
+    assert.ok(codesListed(english.text).length > 0, english.text)
+    for (const code of codesListed(english.text)) assert.match(code, /^EN-S2-/u)
+    const arts = await toolText('search_standards', { query: '音乐 欣赏', subject: '艺术', stage: '第三学段' })
+    assert.ok(codesListed(arts.text).length > 0, arts.text)
+    for (const code of codesListed(arts.text)) assert.match(code, /^AR-S3-/u)
+    assert.match(arts.text, /第三学段（6–7 年级）/u)
+})
+
+test('高中 is outside 义务教育: the tools say so instead of answering with 小学 or 初中 standards', async () => {
+    for (const [name, args] of [
+        ['search_standards', { query: '高中物理 牛顿第二定律' }],
+        ['search_standards', { query: '牛顿第二定律', stage: '高一' }],
+        ['search_standards', { query: '高一年级 函数的单调性', subject: '数学' }],
+        ['list_standards', { subject: '数学', stage: '高二' }],
+        ['get_stage_goals', { subject: '语文', stage: '高中' }],
+        ['find_textbook_chapter', { query: '人教版 高一物理 必修一 牛顿第二定律' }],
+        ['check_objectives', { objectives: '学生能说出牛顿第二定律', subject: '物理', grade: '高一' }],
+        // written with digits, as 10–12 年级, or by an edition only 高中 uses
+        ['search_standards', { query: '高1数学 函数的单调性' }],
+        ['search_standards', { query: '函数的单调性', subject: '数学', stage: '10年级' }],
+        ['list_standards', { subject: '数学', stage: '10年级' }],
+        ['list_standards', { subject: '数学', stage: '11' }],
+        ['get_stage_goals', { subject: '数学', stage: '十一年级' }],
+        ['find_textbook_chapter', { query: '人教A版 函数的概念' }],
+        ['find_textbook_chapter', { query: '函数的概念', edition: '人教B版' }],
+        ['get_check_questions', { subject: '数学', grade: '高一', topic: '加法' }],
+        ['get_check_questions', { subject: '数学', grade: 11, topic: '加法' }],
+        ['search_standards', { query: '高一函数的单调性' }],
+        ['get_check_questions', { subject: '数学', grade: '高 一年级', topic: '加法' }],
+        ['find_textbook_chapter', { query: '11上册《认识加法》' }],
+        ['find_textbook_chapter', { query: '人民教育出版社A版《函数的概念》' }],
+        ['find_textbook_chapter', { query: '函数的概念', edition: '人民教育出版社A版' }]
+    ] as Array<[string, Record<string, unknown>]>) {
+        const answer = await toolText(name, args)
+        assert.equal(answer.isError, true, `${name} ${JSON.stringify(args)}`)
+        assert.match(answer.text, /只收录义务教育/u, name)
+    }
+    // 「高一」 inside other words is not a grade, and 初高中衔接 is a question about 初中
+    for (const query of ['提高一些运算速度', '初高中衔接 函数', '找初中数学的函数课标，用于初中和高中衔接', '九年级 二次函数（为高中做准备）', '高二氧化碳浓度对光合作用的影响', '比原来高一些']) {
+        const plain = await toolText('search_standards', { query, subject: '数学' })
+        assert.equal(plain.isError, false, query)
+        assert.doesNotMatch(plain.text, /只收录义务教育/u, query)
+    }
+    // a number that is not one grade is not read as its first digit
+    assert.deepEqual(stagesListed((await toolText('list_standards', { subject: '数学', stage: '2022' })).text).length, 4)
+})
+
+test('目标体检 as a tool keeps inside its time budget: a model call that hangs is dropped and sent once more', async () => {
+    const points = [{ code: 'MA-S3-NA-01.3', text: '能比较分数的大小', header: '数与运算 · 第三学段（5–6 年级）' }]
+    const input = { line: '5年级math', subject_slug: 'math', points, taught: [], unitLessons: [] }
+    const answer: typeof fetch = async () => new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ objectives: [{ n: 1, basis: ['MA-S3-NA-01.3'], from: '比较分数的大小', level: 'match', level_note: '', missing: [], rewrite: '' }], notes: [] }) } }], usage: { prompt_tokens: 300, completion_tokens: 60, total_tokens: 360 } }), { status: 200, headers: { 'content-type': 'application/json' } })
+    let calls = 0
+    const ask = (model: typeof fetch) => checkWithinBudget(timeoutMs => checkObjectives(['学生能比较两个分数的大小'], input, { timeoutMs, env: { KEBIAO_LLM_API_KEY: 'test-secret' }, fetchImpl: (...args) => { calls += 1; return model(...args) } }), { firstMs: 600, totalMs: 1500, minMs: 200 })
+    const recovered = await ask((...args) => (calls === 1 ? hangUntilAborted()(...args) : answer(...args)))
+    assert.equal(calls, 2)
+    assert.deepEqual(recovered?.output?.objectives[0].basis, ['MA-S3-NA-01.3'])
+    // a model that never answers costs the whole budget and no more: two calls, then it gives up
+    calls = 0
+    const started = Date.now()
+    const gaveUp = await ask(hangUntilAborted())
+    assert.equal(calls, 2)
+    assert.equal(gaveUp?.output, null)
+    assert.ok(Date.now() - started < 1750, String(Date.now() - started))
+    // an answer that begins and never ends is the time running out all the same, and is sent once more
+    const stalled: typeof fetch = async (_input, init) => new Response(new ReadableStream({
+        start(controller) { init?.signal?.addEventListener('abort', () => controller.error(Object.assign(new Error('aborted'), { name: 'AbortError' }))) }
+    }), { status: 200, headers: { 'content-type': 'application/json' } })
+    calls = 0
+    const cutOff = await ask((...args) => (calls === 1 ? stalled(...args) : answer(...args)))
+    assert.equal(calls, 2)
+    assert.deepEqual(cutOff?.output?.objectives[0].basis, ['MA-S3-NA-01.3'])
+    // so is an error answer whose body never ends
+    const stalledError: typeof fetch = async (_input, init) => new Response(new ReadableStream({
+        start(controller) { init?.signal?.addEventListener('abort', () => controller.error(Object.assign(new Error('aborted'), { name: 'AbortError' }))) }
+    }), { status: 503 })
+    calls = 0
+    const cutError = await ask((...args) => (calls === 1 ? stalledError(...args) : answer(...args)))
+    assert.equal(calls, 2)
+    assert.deepEqual(cutError?.output?.objectives[0].basis, ['MA-S3-NA-01.3'])
+    // with the budget already spent the model is not asked at all
+    calls = 0
+    assert.equal(await checkWithinBudget(timeoutMs => checkObjectives(['学生能比较两个分数的大小'], input, { timeoutMs, env: { KEBIAO_LLM_API_KEY: 'test-secret' }, fetchImpl: (...args) => { calls += 1; return answer(...args) } }), { firstMs: 600, totalMs: 1500, minMs: 200, started: performance.now() - 1400 }), null)
+    assert.equal(calls, 0)
+    // the budget is the whole tool call's: time spent before the model is asked is not given back
+    calls = 0
+    const late = Date.now()
+    const spent = await checkWithinBudget(timeoutMs => checkObjectives(['学生能比较两个分数的大小'], input, { timeoutMs, env: { KEBIAO_LLM_API_KEY: 'test-secret' }, fetchImpl: (...args) => { calls += 1; return hangUntilAborted()(...args) } }), { firstMs: 600, totalMs: 1500, minMs: 200, started: performance.now() - 1000 })
+    assert.equal(calls, 1)
+    assert.equal(spent?.output, null)
+    assert.ok(Date.now() - late < 750, String(Date.now() - late))
+    // a check that fails for another reason is not run a second time
+    let runs = 0
+    const refused = await checkWithinBudget(timeoutMs => { runs += 1; return checkObjectives(['学生能比较两个分数的大小'], input, { timeoutMs, env: {} }) }, { firstMs: 600, totalMs: 1500, minMs: 200 })
+    assert.equal(runs, 1)
+    assert.equal(refused?.status, 'disabled')
+})
+
+test('目标体检 that cannot finish says so and leaves the other tools usable; the plugin API answers 503', async () => {
+    const args = { objectives: '学生能比较两个分数的大小', subject: '数学', grade: '五年级', topic: '分数的大小比较' }
+    // no AI key in the tests: the check itself cannot run
+    const answer = await toolText('check_objectives', args)
+    assert.equal(answer.isError, true)
+    assert.match(answer.text, /目标体检这次没有完成/u)
+    assert.match(answer.text, /get_standard/u)
+    const plugin = await publicApp.request(`/api/v1/plugin/objectives-check?${new URLSearchParams(args)}`)
+    assert.equal(plugin.status, 503)
+    assert.match((await json(plugin)).error, /目标体检这次没有完成/u)
+})
+
+test('目标体检 spends the caller\'s AI budget, ten a minute, whether it comes by MCP or the plugin API', async t => {
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() })
+    const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'x-forwarded-for': '203.0.113.91' }
+    const check = async (args: Record<string, unknown>) => (await json(await publicApp.request('/mcp', { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'check_objectives', arguments: args } }) }))).result.content[0].text as string
+    // a call that is turned away for what it lacks never reaches the AI, and costs nothing
+    for (let i = 0; i < 12; i += 1) assert.match(await check({ objectives: '', subject: '数学' }), /至少一条学习目标/u)
+    const args = { objectives: '学生能比较两个分数的大小', subject: '数学', grade: '五年级', topic: '分数的大小比较' }
+    for (let i = 0; i < 10; i += 1) assert.doesNotMatch(await check(args), /次数用完了/u, `call ${i + 1}`)
+    assert.match(await check(args), /这一分钟的目标体检次数用完了/u)
+    const plugin = await publicApp.request(`/api/v1/plugin/objectives-check?${new URLSearchParams(args)}`, { headers: { 'x-forwarded-for': '203.0.113.91' } })
+    assert.equal(plugin.status, 429)
+    // another address has its own budget, and the other tools are not held back
+    assert.equal((await publicApp.request(`/api/v1/plugin/objectives-check?${new URLSearchParams(args)}`, { headers: { 'x-forwarded-for': '203.0.113.92' } })).status, 503)
+    assert.equal((await publicApp.request('/api/v1/plugin/subjects', { headers: { 'x-forwarded-for': '203.0.113.91' } })).status, 200)
+})
+
+test('an edition kebiao does not hold is named in the answer, never passed over', async () => {
+    const words = ['数学', '语文', '英语', '美术']
+    assert.deepEqual(parseLessonQuery('沪教版 五年级下册 分数的基本性质', words), { publisher: '沪教版', grade: 5, volume: '下册', subject: null, title: '分数的基本性质', label: '分数的基本性质' })
+    assert.equal(parseLessonQuery('译林版三上 Unit 1 Hello', words).publisher, '译林版')
+    // words that only look like an edition stay in the title
+    assert.deepEqual([parseLessonQuery('北京的春节', words).publisher, parseLessonQuery('北京的春节', words).title], [null, '北京的春节'])
+    assert.equal(parseLessonQuery('纸版画', words).title, '纸版画')
+    const inWords = await toolText('find_textbook_chapter', { query: '沪教版 五年级下册 分数的基本性质' })
+    assert.match(inWords.text, /kebiao 没有收录沪教版教材/u)
+    assert.match(inWords.text, /下面是其他版本里的/u)
+    assert.match(inWords.text, /人教版数学5年级下册/u)
+    const asArgument = await toolText('find_textbook_chapter', { query: '分数的基本性质', edition: '浙教版' })
+    assert.match(asArgument.text, /kebiao 没有收录浙教版教材/u)
+    assert.match(asArgument.text, /下面是其他版本里的/u)
+    // an edition nobody has listed is still not dropped
+    assert.match((await toolText('find_textbook_chapter', { query: '分数的基本性质', edition: '某某出版社' })).text, /kebiao 没有收录某某出版社的教材/u)
+    // a publisher written out in full is an edition too, wherever it stands; the site's search box reads `mismatch`
+    assert.equal(parseLessonQuery('湖南教育出版社《分数的基本性质》', words).publisher, '湖南教育出版社')
+    assert.equal(parseLessonQuery('分数的基本性质 湖南教育出版社', words).title, '分数的基本性质')
+    assert.equal(parseLessonQuery('人民教育出版社 五年级下册 分数的基本性质', words).publisher, '人教版')
+    for (const query of ['湖南教育出版社《分数的基本性质》', '《分数的基本性质》（湖南教育出版社）']) {
+        const full = await toolData('find_textbook_chapter', { query })
+        assert.match(full.mismatch, /kebiao 没有收录湖南教育出版社的教材/u, query)
+        assert.match(full.answer, /下面是其他版本里的/u, query)
+    }
+    assert.doesNotMatch((await toolText('find_textbook_chapter', { query: '人教版 五年级下册 分数的基本性质' })).text, /没有收录/u)
+})
+
+test('音乐 asked for brings 音乐 standards, not 美术: 艺术 is five subjects under one 课标', async () => {
+    const branches = (text: string) => [...new Set(codesListed(text).filter(code => code.startsWith('AR-')).map(code => code.split('-')[2]))]
+    assert.deepEqual(branches((await toolText('search_standards', { query: '欣赏', subject: '音乐', stage: '五年级' })).text), ['MU'])
+    assert.deepEqual(branches((await toolText('search_standards', { query: '欣赏', subject: '美术', stage: '五年级' })).text), ['VA'])
+    assert.deepEqual(branches((await toolText('search_standards', { query: '五年级 音乐 欣赏' })).text), ['MU'])
+    // 艺术 itself keeps every branch
+    assert.ok(branches((await toolText('search_standards', { query: '欣赏', subject: '艺术', stage: '五年级', limit: 10 })).text).length > 1)
+    const listed = (text: string) => [...new Set([...text.matchAll(/^- AR-S\d-([A-Z]+)-/gmu)].map(m => m[1]))]
+    assert.deepEqual(listed((await toolText('list_standards', { subject: '音乐', stage: '五年级' })).text), ['MU'])
+    assert.ok(listed((await toolText('list_standards', { subject: '艺术', stage: '五年级' })).text).length > 1)
+    // 学段目标 too, and every branch can be asked for by its name
+    assert.deepEqual(stagesListed((await toolText('get_stage_goals', { subject: '音乐', stage: '五年级' })).text), ['第二学段（3–5 年级） · 音乐'])
+    assert.deepEqual(stagesListed((await toolText('get_stage_goals', { subject: '美术', stage: '一年级' })).text), ['第一学段（1–2 年级） · 造型·美术'])
+    assert.ok(stagesListed((await toolText('get_stage_goals', { subject: '艺术', stage: '五年级' })).text).length > 1)
+    assert.deepEqual(branches((await toolText('search_standards', { query: '镜头', subject: '影视' })).text), ['FM'])
+    // a 学段 label copied back from an answer, grades and all, is still that 学段
+    const copied = codesListed((await toolText('search_standards', { query: '欣赏', subject: '音乐', stage: '第三学段（6–7 年级）' })).text)
+    assert.ok(copied.length > 0)
+    for (const code of copied) assert.ok(code.startsWith('AR-S3-MU'), code)
+})
+
+test('课堂诊断题 are whole in the text: the right way and the practice ladder the description promises', async () => {
+    const answer = await toolText('get_check_questions', { subject: '数学', grade: 5, topic: '通分' })
+    const data = await toolData('get_check_questions', { subject: '数学', grade: 5, topic: '通分' })
+    assert.ok(data.questions[0].right.length > 0 && data.questions[0].ladder.length > 0)
+    assert.ok(answer.text.includes(`正确做法：${data.questions[0].right.join(' ')}`))
+    assert.ok(answer.text.includes(data.questions[0].ladder[0].q))
+    assert.match(answer.text, /阶梯练习：/u)
+})
+
+test('目标体检 as a tool keeps names out of the AI call and out of shared caches, and says only what kebiao did', async t => {
+    // a minute of its own: the tool's calls share a cap
+    t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 10 * 60000 })
+    const bodies: string[] = []
+    const model = (objectives: unknown[]): typeof fetch => async (_input, init) => {
+        bodies.push(String(init?.body))
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ objectives, notes: [] }) } }] }), { status: 200, headers: { 'content-type': 'application/json' } })
+    }
+    const args = { objectives: '学生姓名：王小明 能说出分数的基本性质，家长电话 13800138000', subject: '数学', grade: '五年级', topic: '分数的基本性质' }
+    await withLiveLlm(model([{ n: 1, basis: [], from: '', level: 'unclear', level_note: '', missing: [], rewrite: '' }]), {}, async () => {
+        const plugin = await publicApp.request(`/api/v1/plugin/objectives-check?${new URLSearchParams(args)}`, { headers: { 'x-forwarded-for': '203.0.113.95' } })
+        assert.equal(plugin.status, 200)
+        // what a teacher wrote and the AI answered is not kept by the CDN; the other answers still are
+        assert.equal(plugin.headers.get('cache-control'), 'no-store')
+        assert.notEqual((await publicApp.request('/api/v1/plugin/subjects')).headers.get('cache-control'), 'no-store')
+        const answer = JSON.stringify(await json(plugin))
+        assert.ok(bodies.length > 0)
+        for (const sent of [...bodies, answer]) {
+            assert.doesNotMatch(sent, /王小明/u)
+            assert.doesNotMatch(sent, /13800138000/u)
+        }
+        assert.match(answer, /能说出分数的基本性质/u)
+        // the topic goes to the model too
+        const before = bodies.length
+        await toolText('check_objectives', { ...args, objectives: '学生能说出分数的基本性质', topic: '分数的基本性质 学生姓名：李小红' })
+        assert.ok(bodies.length > before)
+        for (const sent of bodies) assert.doesNotMatch(sent, /李小红/u)
+        // the lesson's 要点 are kebiao's own judgement, some from the title alone: not 「读教材」
+        const text = (await toolText('check_objectives', args)).text
+        assert.match(text, /这一课主要在教：[^\n]*（kebiao 逐课判断，待核验）/u)
+        assert.doesNotMatch(text, /逐课读教材判断/u)
+    })
+    // an objective the model passed over is said to be unchecked, not to have no basis
+    await withLiveLlm(model([{ n: 1, basis: [], from: '', level: 'unclear', level_note: '', missing: [], rewrite: '' }]), {}, async () => {
+        const partial = (await toolText('check_objectives', { ...args, objectives: '学生能说出分数的基本性质\n学生能用分数的基本性质把分数化成指定分母的分数' })).text
+        const second = partial.slice(partial.indexOf('2. '))
+        assert.match(second, /AI 这次没有检查这一条/u)
+        assert.doesNotMatch(second, /找不到这条目标的依据/u)
+        assert.match(partial.slice(0, partial.indexOf('2. ')), /找不到这条目标的依据/u)
+    })
+    // a model that answers none of the objectives has not checked them
+    await withLiveLlm(model([]), {}, async () => {
+        const empty = await toolText('check_objectives', { ...args, objectives: '学生能说出分数的基本性质' })
+        assert.equal(empty.isError, true)
+        assert.match(empty.text, /目标体检这次没有完成/u)
+    })
+})
+
+test('目标体检 checks against 要点 of the subject asked: codes of another subject are turned away before the AI', async () => {
+    const answer = await toolText('check_objectives', { objectives: '学生能比较两个分数的大小', subject: '数学', grade: '五年级', codes: ['PH-S4-MA-01.1'] })
+    assert.equal(answer.isError, true)
+    assert.match(answer.text, /PH-S4-MA-01\.1 不是数学五年级的/u)
+    // nor are 五年级 objectives held up to 初中 要点 of the same subject
+    const otherStage = await toolText('check_objectives', { objectives: '学生能比较两个分数的大小', subject: '数学', grade: '五年级', codes: ['MA-S4-NA-01.4'] })
+    assert.equal(otherStage.isError, true)
+    assert.match(otherStage.text, /MA-S4-NA-01\.4 不是数学五年级的/u)
+    assert.doesNotMatch((await toolText('check_objectives', { objectives: '学生能进行有理数的混合运算', subject: '数学', codes: ['MA-S4-NA-01.4'] })).text, /不是数学/u)
+    // one of the subject's own codes among them is enough
+    const mixed = await toolText('check_objectives', { objectives: '学生能比较两个分数的大小', subject: '数学', grade: '五年级', codes: ['PH-S4-MA-01.1', 'MA-S3-NA-01.3'] })
+    assert.doesNotMatch(mixed.text, /不是数学/u)
+})
+
+test('the plugin spec lists what 目标体检 answers when it cannot check: 400, 429, 503', async () => {
+    const spec = await readFile(resolve(process.cwd(), '../../docs/api/plugin-openapi.yaml'), 'utf8')
+    const section = spec.slice(spec.indexOf('/api/v1/plugin/objectives-check:'), spec.indexOf('/api/v1/plugin/textbook-chapter:'))
+    for (const status of ['200', '400', '429', '503']) assert.ok(section.includes(`'${status}':`), status)
+})
+
+test('a quote is said to come from where it was read: the textbook, the platform\'s lesson design, or only the title', async () => {
+    const index = JSON.parse(await readFile(resolve(process.cwd(), '../../public/data/v2/lesson_alignment.json'), 'utf8'))
+    const books = { ...JSON.parse(await readFile(resolve(process.cwd(), '../../public/data/v2/textbook_chapters.json'), 'utf8')).books, ...index.platform_books }
+    const titleOf = (row: any) => row[3].replace(/\s+/gu, '')
+    const lead: Record<string, RegExp> = { book: /教材里写着“/u, design: /国家平台教学设计里写着“/u, title: /依据课题“/u }
+    for (const source of Object.keys(lead)) {
+        // a lesson whose every quote comes from this one source, with a title no other lesson shares
+        const row = index.lessons.find((item: any) => item[0].startsWith('ed_') && item[6].length > 0 && item[6].every((m: any) => m[3] === source) && titleOf(item).length >= 4 && !/[_《》“”]/u.test(item[3]) && index.lessons.filter((other: any) => titleOf(other).includes(titleOf(item))).length === 1)
+        assert.ok(row, source)
+        const answer = await toolText('find_textbook_chapter', { query: row[3], grade: String(books[row[0]][2]) })
+        assert.match(answer.text, lead[source], `${source}: ${row[3]}`)
+        for (const other of Object.keys(lead)) if (other !== source) assert.doesNotMatch(answer.text.split('课堂学习目标')[0].split('另外，')[0], lead[other], `${source}: ${row[3]}`)
+    }
+})
+
+test('a search in English is told the 课标 is in Chinese', async () => {
+    assert.match((await toolText('search_standards', { query: 'comparing fractions' })).text, /请用中文/u)
+    assert.doesNotMatch((await toolText('search_standards', { query: '量子纠缠态制备' })).text, /请用中文/u)
+})
+
+test('the MCP server, its Registry entry, the WorkBuddy connector and the plugin spec are one version and state the data\'s own counts', async () => {
+    const root = resolve(process.cwd(), '../..')
+    const read = (path: string) => readFile(resolve(root, path), 'utf8')
+    const init = await json(await mcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } }))
+    const version = init.result.serverInfo.version
+    assert.match(version, /^\d+\.\d+\.\d+$/u)
+    assert.equal(JSON.parse(await read('docs/ai/server.json')).version, version)
+    const connector = 'docs/ai/workbuddy/connector/kebiao'
+    const meta = JSON.parse(await read(`${connector}/connector-meta.json`))
+    assert.equal(meta.version, version)
+    const skill = await read(`${connector}/skills/kebiao-standards/SKILL.md`)
+    assert.match(skill, new RegExp(`^version: ${version}$`, 'mu'))
+    assert.match(await read('docs/api/plugin-openapi.yaml'), new RegExp(`^  version: ${version}$`, 'mu'))
+    // the counts are the data's, wherever they are stated
+    const { totals } = JSON.parse(await read('public/data/v2/manifest.json'))
+    const counts = [`${totals.subjects} 门学科`, `${totals.standards} 条标准`, `${totals.indicators.toLocaleString('en-US')} 条要点`]
+    for (const count of counts) {
+        assert.ok(init.result.instructions.includes(count), `instructions: ${count}`)
+        assert.ok(skill.includes(count), `SKILL.md: ${count}`)
+    }
+    // the skill tells an assistant about every tool the server has, and no other
+    const tools: string[] = (await json(await mcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' }))).result.tools.map((tool: any) => tool.name)
+    assert.deepEqual([...new Set([...skill.matchAll(/^### ([a-z_]+) - /gmu)].map(m => m[1]))].sort(), [...tools].sort())
+    // what WorkBuddy's connector guide asks of the package
+    assert.match(meta.source, /^[a-z0-9]+(?:-[a-z0-9]+)*$/u)
+    assert.ok([...meta.name].length >= 2 && [...meta.name].length <= 20)
+    for (const key of ['description_zh', 'description_en']) assert.ok([...meta[key]].length >= 20 && [...meta[key]].length <= 100, `${key}: ${[...meta[key]].length}`)
+    for (const key of ['examples_zh', 'examples_en']) assert.ok(meta[key].length >= 2 && meta[key].length <= 5, key)
+    // a connector says who provides it, what it can call and how it signs in (开发者公约 2.3.2)
+    assert.match(meta.description, /kebiao\.org/u)
+    assert.match(meta.description, /无需登录/u)
+    assert.match(meta.description, new RegExp(`${tools.length} 个只读工具`, 'u'))
+    const servers = JSON.parse(await read(`${connector}/mcp.json`)).mcpServers
+    assert.deepEqual(Object.keys(servers), [meta.source])
+    assert.equal(servers[meta.source].url, 'https://www.kebiao.org/mcp')
+    assert.equal(servers[meta.source].type, 'streamableHttp')
+})
+
+test('an MCP endpoint that is asked to DELETE or GET answers 405 and names POST', async () => {
+    for (const method of ['GET', 'DELETE']) {
+        const response = await publicApp.request('/mcp', { method })
+        assert.equal(response.status, 405, method)
+        assert.equal(response.headers.get('allow'), 'POST', method)
+    }
 })
 
 test('find_textbook_chapter reads a lesson the way teachers name it', async () => {
@@ -2132,26 +2508,30 @@ test('find_textbook_chapter reads a lesson the way teachers name it', async () =
     const call = async (args: Record<string, unknown>) => (await json(await mcp({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'find_textbook_chapter', arguments: args } }))).result
     // a two-character title with the book in front, which used to find nothing
     const watch = await call({ query: '统编版 四年级上册 观潮' })
-    assert.match(watch.structuredContent.lessons[0].textbook, /统编版语文4年级上册/)
+    const watchData = await toolData('find_textbook_chapter', { query: '统编版 四年级上册 观潮' })
+    assert.match(watchData.lessons[0].textbook, /统编版语文4年级上册/)
     // the 2026 printing's lessons come from its printed 目录, numbered as printed (「1 观潮」)
-    assert.match(watch.structuredContent.lessons[0].lesson, /^(?:\d+\s*)?观潮$/u)
+    assert.match(watchData.lessons[0].lesson, /^(?:\d+\s*)?观潮$/u)
     // each 要点 comes with its 原文 and page, so one call answers 「列原文和页码」
-    const point = watch.structuredContent.lessons[0].points[0]
+    const point = watchData.lessons[0].points[0]
     assert.ok(point.text.length > 5 && /课标第 \d+/u.test(point.page), JSON.stringify(point))
     assert.match(watch.content[0].text, /按「统编版 · 4 年级 · 上册 · 观潮」查找/)
     // the edition asked for comes first and others only get a mention
     const light = await call({ query: '人教版 八年级上册 光的反射' })
-    assert.match(light.structuredContent.lessons[0].textbook, /^人教版物理8年级上册/)
-    assert.ok(light.structuredContent.lessons.every((item: any) => item.textbook.startsWith('人教版')))
+    const lightData = await toolData('find_textbook_chapter', { query: '人教版 八年级上册 光的反射' })
+    assert.match(lightData.lessons[0].textbook, /^人教版物理8年级上册/)
+    assert.ok(lightData.lessons.every((item: any) => item.textbook.startsWith('人教版')))
     // a numbered lesson title such as 「第2节 光的反射」
-    assert.ok(light.structuredContent.lessons.some((item: any) => normTitle(item.lesson) === '光的反射'))
+    assert.ok(lightData.lessons.some((item: any) => normTitle(item.lesson) === '光的反射'))
     // an English unit brings its first lessons
     const unit = await call({ query: '人教版 七年级上册 Unit 1 You and Me' })
-    assert.ok(unit.structuredContent.lessons.length > 0 && unit.structuredContent.lessons.every((item: any) => item.unit === 'Unit 1 You and Me'))
+    const unitData = await toolData('find_textbook_chapter', { query: '人教版 七年级上册 Unit 1 You and Me' })
+    assert.ok(unitData.lessons.length > 0 && unitData.lessons.every((item: any) => item.unit === 'Unit 1 You and Me'))
     // the wrong grade says where a lesson of that title is
     const elsewhere = await call({ query: '观潮', grade: '5' })
-    assert.equal(elsewhere.structuredContent.lessons.length, 0)
-    assert.deepEqual(elsewhere.structuredContent.elsewhere, ['统编版语文4年级上册'])
+    const elsewhereData = await toolData('find_textbook_chapter', { query: '观潮', grade: '5' })
+    assert.equal(elsewhereData.lessons.length, 0)
+    assert.deepEqual(elsewhereData.elsewhere, ['统编版语文4年级上册'])
     // no title at all is a caller mistake
     assert.equal((await call({ query: '人教版 五年级下册' })).isError, true)
 })
@@ -2178,6 +2558,8 @@ test('plugin API serves the 扣子/元器 OpenAPI file and answers each operatio
     assert.equal(missing.status, 400)
     assert.ok((await json(missing)).error)
     assert.equal((await publicApp.request('/api/v1/plugin/nothing')).status, 404)
+    // a grade is taken as a number or in the teacher's words
+    for (const grade of ['5', '五年级']) assert.deepEqual((await toolData('find_textbook_chapter', { query: '观潮', grade })).elsewhere, ['统编版语文4年级上册'], grade)
     // 目标体检 is reachable without MCP too; a missing subject is a caller mistake, answered before any AI call
     const objectives = await publicApp.request(`/api/v1/plugin/objectives-check?objectives=${encodeURIComponent('使学生掌握分数的基本性质')}`)
     assert.equal(objectives.status, 400)

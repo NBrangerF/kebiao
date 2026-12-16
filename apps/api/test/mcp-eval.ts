@@ -3,6 +3,7 @@
 //   npx tsx test/mcp-eval.ts --live     against https://www.kebiao.org/mcp
 // It samples real lessons (fixed seed), asks for each one in four ways, and checks the right lesson comes back;
 // then searches the lesson's title and checks a standard it 主要在教 is in the top 5.
+// It reads the answer text, which is all an assistant gets.
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { FileCurriculumRepository } from '@curriculum/core'
@@ -20,7 +21,7 @@ async function call(name: string, args: Record<string, unknown>) {
     const started = Date.now()
     const res = live ? await fetch('https://www.kebiao.org/mcp', init) : await app!.request('/mcp', init)
     const out = await res.json() as any
-    return { data: out.result?.structuredContent || {}, ms: Date.now() - started }
+    return { text: String(out.result?.content?.[0]?.text || ''), ms: Date.now() - started }
 }
 
 // a small seeded generator, so every run asks the same lessons
@@ -60,9 +61,9 @@ for (const [edition, , unit, title, lessonId, , matches] of sample) {
         raw: title
     }
     for (const [kind, query] of Object.entries(asks)) {
-        const { data: out, ms } = await call('find_textbook_chapter', { query })
+        const { text, ms } = await call('find_textbook_chapter', { query })
         latency.push(ms)
-        const ids = (out.lessons || []).map((item: any) => String(item.url).split('#lesson-')[1])
+        const ids = [...text.matchAll(/#lesson-(\S+)/gu)].map(m => m[1])
         const top1 = ids[0] === lessonId
         const found = ids.includes(lessonId)
         if (kind === 'full') { tally.full_top1 += Number(top1); tally.full_in += Number(found) }
@@ -72,9 +73,9 @@ for (const [edition, , unit, title, lessonId, , matches] of sample) {
         if (kind === 'full' && !top1) misses.push(`${book[0]} · ${unit} · ${title}  ← 「${query}」`)
     }
     const want = new Set(matches.filter((m: any) => m[1] === 'T').map((m: any) => m[0].replace(/\.\d+$/u, '')))
-    const { data: found, ms } = await call('search_standards', { query: plain, subject: ['art', 'music'].includes(book[1]) ? 'arts' : book[1], stage: `${book[2]}年级`, limit: 5 })
+    const { text: found, ms } = await call('search_standards', { query: plain, subject: ['art', 'music'].includes(book[1]) ? 'arts' : book[1], stage: `${book[2]}年级`, limit: 5 })
     latency.push(ms)
-    tally.search_hit += Number((found.results || []).some((r: any) => want.has(r.code)))
+    tally.search_hit += Number([...found.matchAll(/^\d+\. ([A-Z]{2}-S\d-[A-Z]+-\d+)/gmu)].some(m => want.has(m[1])))
 }
 const n = sample.length
 const pct = (k: string) => `${tally[k]}/${n} (${Math.round(100 * tally[k] / n)}%)`

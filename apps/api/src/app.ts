@@ -39,6 +39,7 @@ import {
     ok,
     parseInclude,
     rateLimitMiddleware,
+    takeAiBudget,
     requestIdMiddleware,
     securityHeadersMiddleware,
     type ApiBindings
@@ -52,7 +53,7 @@ import { resolveDataRoot } from './config.js'
 import { TextbookAssetService } from './textbook-assets.js'
 import { SOURCE_LABEL, createV2Store, v2TextbookItem } from './v2-store.js'
 import { batchV2, compareV2, domainsV2, metaV2, neighboursV2, progressionV2, publicStandard, resolveV2, searchV2, subjectsV2, validateV2Filters } from './v2-api.js'
-import { ToolInputError, findTool, runTool, type ToolContext } from './ai-tools.js'
+import { ToolBusyError, ToolInputError, findTool, runTool, type ToolContext } from './ai-tools.js'
 import { createCheckStore, findChecks, publicCheck } from './checks.js'
 import { handleMcp } from './mcp.js'
 import { judgeSearchCandidates, judgeTimeoutMs, searchJudgeCache, type JudgeCandidate, type JudgeResult, type Judgement } from './search-judge.js'
@@ -302,7 +303,7 @@ export function createApp(repository: FileCurriculumRepository, options: Curricu
 
     // AI clients: a remote MCP server (/mcp) and plain GET endpoints for 扣子 / 元器 plugins, over the same tools.
     const toolContext: ToolContext = { repository, textbookRepository, v2, checks }
-    app.on(['GET', 'POST'], ['/mcp', '/api/v1/mcp'], c => handleMcp(c, toolContext))
+    app.on(['GET', 'POST', 'DELETE'], ['/mcp', '/api/v1/mcp'], c => handleMcp(c, { ...toolContext, aiBudget: () => takeAiBudget(c) }))
     const PLUGIN_ROUTES: Record<string, string> = {
         subjects: 'list_subjects', search: 'search_standards', standard: 'get_standard', standards: 'list_standards',
         'stage-goals': 'get_stage_goals', textbooks: 'get_textbook_links', 'textbook-chapter': 'find_textbook_chapter', changes: 'compare_versions',
@@ -316,15 +317,19 @@ export function createApp(repository: FileCurriculumRepository, options: Curricu
         const tool = findTool(PLUGIN_ROUTES[name] || '')
         if (!tool) return c.json({ error: '没有这个接口。' }, 404)
         if (args.limit) args.limit = Number(args.limit)
-        if (args.grade) args.grade = Number(args.grade)
+        // a grade may be a number or the teacher's words (「五年级」), which the tools read themselves
+        if (/^\d+$/u.test(String(args.grade || ''))) args.grade = Number(args.grade)
         // codes arrive as one query value: 「MA-S3-NA-01.3,MA-S3-NA-01.4」
         if (typeof args.codes === 'string') args.codes = args.codes.split(/[,，\s]+/u).filter(Boolean)
         try {
-            const out = await runTool(tool, args, toolContext)
+            const out = await runTool(tool, args, { ...toolContext, aiBudget: () => takeAiBudget(c) })
+            // what a teacher wrote and the AI made of it is not for the CDN to keep
+            if (tool.callsAi) c.header('cache-control', 'no-store')
             // `answer` is the same text an MCP client gets: ready to quote, with codes, 原文 and links
             return c.json({ ...(out.data as Record<string, unknown>), answer: out.text })
         } catch (error) {
             if (error instanceof ToolInputError) return c.json({ error: error.message }, 400)
+            if (error instanceof ToolBusyError) return c.json({ error: error.message }, error.status)
             throw error
         }
     }

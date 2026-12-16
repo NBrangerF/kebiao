@@ -19,11 +19,11 @@ kebiao 给 AI 提供三个入口，都免费、只读、无需登录。给老师
 | `get_stage_goals` | `GET /api/v1/plugin/stage-goals?subject=` | 学段目标原文 |
 | `get_textbook_links` | `GET /api/v1/plugin/textbooks?code=` | 一条标准对应的教材章节 |
 | `find_textbook_chapter` | `GET /api/v1/plugin/textbook-chapter?query=` | 按老师的说法找到教材的一课（「人教版 八年级上册 光的反射」），给出它对应的要点原文、页码和教材原话 |
-| `check_objectives` | 仅 MCP | 目标体检：老师写的学习目标逐条对照课标要点 |
+| `check_objectives` | `GET /api/v1/plugin/objectives-check?objectives=&subject=` | 目标体检：老师写的学习目标逐条对照课标要点。只有它调用 AI，约 5–25 秒，26 秒内一定返回；每个来源每分钟 10 次；目标文字先去掉手机号、邮箱、身份证号和写明的姓名再发给模型，回答不进 CDN 缓存 |
 | `compare_versions` | `GET /api/v1/plugin/changes?code=` | 2025 修订改了哪些要点 |
 | `get_check_questions` | `GET /api/v1/plugin/checks?subject=&grade=&topic=&code=` | 课堂诊断题：全班作答，每个错误答案对应一种常见错法 |
 
-每个插件接口都返回 `answer` 字段：一段可直接引用的中文，带编码、要点原文和链接。MCP 工具把同样的文字放在 `content` 里，结构化数据放在 `structuredContent` 里。每个回答都至少带一个 kebiao.org 链接（`runTool` 兜底补「来源」一行），让老师能回到网站核对。
+每个插件接口都返回 `answer` 字段：一段可直接引用的中文，带编码、要点原文和链接。MCP 工具只返回这段文字（`content`），不带 `structuredContent`：有的客户端拿到结构化数据就只把它给模型看，文字里的「待核验」和出处说明就丢了。要结构化数据请用插件接口。（1.4.0 起；此前 MCP 结果带 `structuredContent`，依赖它的客户端改读文字或改用插件接口。）每个回答都至少带一个 kebiao.org 链接（`runTool` 兜底补「来源」一行），让老师能回到网站核对。
 
 速率：MCP 和插件接口匿名每个来源 IP 每分钟 300 次；同样的插件请求会被 CDN 缓存一天。
 
@@ -68,7 +68,7 @@ curl -s https://www.kebiao.org/mcp -H 'content-type: application/json' -H 'accep
 两个包都在 `docs/ai/workbuddy/`，按 open.workbuddy.cn 的文档（2026-11）组织：
 
 - `connector/kebiao/`：连接器包，打成 zip 上传。
-  - `connector-meta.json`：名称、中英文描述（各 20–100 字符）、`source: kebiao`、中英文示例；`minWorkbuddyVersion` 为 4.24.0。
+  - `connector-meta.json`：名称、中英文描述（各 20–100 字符）、`source: kebiao`、中英文示例；`minWorkbuddyVersion` 为 4.24.0（用了 `name_zh`、`examples_zh` 等字段）。`description` 里写明服务提供方（kebiao.org）、工具个数和无需登录，这是开发者公约 §2.3.2 对连接器的要求。
   - `mcp.json`：`type` 写 `streamableHttp`（驼峰）。
   - `icon.svg`：kebiao 合文标志。
   - `skills/kebiao-standards/SKILL.md`：随连接器加载的工具说明。
@@ -78,7 +78,9 @@ curl -s https://www.kebiao.org/mcp -H 'content-type: application/json' -H 'accep
 
 **上架**：个人实名认证（二代身份证 + 人脸），类目「教育服务 › 教育信息展示」。审核通过后在「待发布」里点发布。
 
-**更新**：改文件，`version` 加一，重新打包提审。
+**更新**：改文件，`version` 加一，重新打包提审。连接器的 `version` 与 MCP 服务器（`apps/api/src/mcp.ts`）、`docs/ai/server.json`、`docs/api/plugin-openapi.yaml` 用同一个号，`apps/api/test/api.test.ts` 会检查四处一致、技能文件写全了每个工具。打包：`node scripts/ai/build_workbuddy_packages.mjs`，连接器包是 `output/workbuddy/workbuddy-connector-kebiao.zip`。
+
+**连接器对服务器的要求**（open.workbuddy.cn/docs/connector）：单次请求 30 秒内响应。只有 `check_objectives` 调用 AI，它在 26 秒内一定返回：模型 15 秒没答完就放弃重发一次，还不行就如实说没有完成。
 
 **停服或换地址**：至少提前 20 个工作日通知（开发者公约 §2.3.4）。
 
@@ -98,10 +100,10 @@ curl -s https://www.kebiao.org/mcp -H 'content-type: application/json' -H 'accep
 
 1. 顶部选工作空间 → 左侧「资源库」→ 右上角「+资源」→「插件」。
 2. 类型选 **MCP**。插件名称「kebiao 课标」，一句话介绍和描述用第六节的文案，图标上传 `public/apple-touch-icon.png`；插件 URL 填 `https://www.kebiao.org/mcp`，授权方式选「不需要授权」。
-3. 确认后扣子会自动同步 9 个工具。试运行 `search_standards`，`query` 填「分数的大小比较」，返回里有编码和要点原文就算通过。
+3. 确认后扣子会自动同步 10 个工具。试运行 `search_standards`，`query` 填「分数的大小比较」，返回里有编码和要点原文就算通过。
 4. 右上角「发布」。问到是否收集个人信息时选不收集：这些工具不需要用户的任何个人信息。
 
-**备用：导入 OpenAPI**（MCP 类型不可用时）：同一入口点右上角「导入」→「URL 和原始数据」→ 填 `https://www.kebiao.org/api/v1/plugin/openapi.yaml` → 授权方式「不需要授权」。导入的 9 个工具默认没启用：逐个打开「启用」，点「调试」通过后再「发布」。
+**备用：导入 OpenAPI**（MCP 类型不可用时）：同一入口点右上角「导入」→「URL 和原始数据」→ 填 `https://www.kebiao.org/api/v1/plugin/openapi.yaml` → 授权方式「不需要授权」。导入的 10 个工具默认没启用：逐个打开「启用」，点「调试」通过后再「发布」。
 
 **上架插件商店**：资源库里找到插件点「上架插件」（或左侧「更多 → 社区 → 插件市场 → 上架插件」），填描述、使用说明和分类后提交。扣子插件商店和企业插件商店只能选一个，选扣子插件商店。插件以后有改动，先在插件页重新发布，再到插件市场的详情页点「提交更新」。
 
@@ -133,12 +135,13 @@ curl -s https://www.kebiao.org/mcp -H 'content-type: application/json' -H 'accep
 1. 老师问到某个教学内容时用 search_standards；问到教材里的一课时用 find_textbook_chapter，把老师的原话（如「人教版 八年级上册 光的反射」）直接放进 query。需要细节时再用 get_standard 看全部要点。
 2. 问学段目标用 get_stage_goals；问这条标准在哪本教材、哪一章，用 get_textbook_links；问 2025 修订改了什么，用 compare_versions。
 3. 老师给出旧编码（如 MA-D2-AL-005）时，用 get_standard 查它并入了哪条新标准。
+4. 老师写好了学习目标想核对，用 check_objectives（它调用 AI，约 5–25 秒）；要课堂诊断题，用 get_check_questions。
 
 回答要求：
 - 每条引用都写出编码（如 MA-S3-NA-01.2）、要点原文和 kebiao 链接。原文一字不改，放在引号里。
-- 只引用工具返回的内容，不要编造编码、页码或课标原文；工具没找到就说没找到，并建议换个说法。
+- 只引用工具返回的内容，不要编造编码、页码或课标原文；工具没找到、没有收录（高中、某个教材版本）或没有完成，就如实说明并建议下一步，不要拿别的版本或学段代替。
 - 标准句标为「kebiao 整理」的，是用课标原词写的概括，不是课标原句，引用时说明。
-- 教材对应是机器对齐，提醒老师核对教材。
+- 教材对应是 kebiao 的判断，注明「待核验」；每条依据照工具写的出处转述（教材某页、国家平台教学设计，或只有课题），不要都说成教材原话。
 - 写教案、学习目标或评价任务时，先列出依据的要点原文，再写你的建议，并把两者分开。
 - 用简洁的中文回答，先给结论。
 
@@ -201,7 +204,7 @@ mcp-publisher publish docs/ai/server.json
 - **名称**：kebiao 课标 / kebiao-curriculum-standards
 - **一句话介绍**：中国义务教育课程标准（2022年版2025年修订）的检索与查证：14 门学科，要点逐字取自课标原文并标明页码。
 - **英文一句话**（英文目录用，100 字符内）：Search and cite China's compulsory-education curriculum standards (2022, rev. 2025), 14 subjects.
-- **介绍**：kebiao 把义务教育 14 门学科的课程标准整理成「标准 → 要点」两层：每条标准对应一个学段的一个内容单元，要点逐字取自课标原文并标明页码，旧版编码可以跳到新标准。MCP 服务器提供 9 个只读工具：检索课标、查看标准、列出标准、列出学科、学段目标、标准对应的教材、从教材章节找课标、2025 修订对照、课堂诊断题。每个回答都带 kebiao.org 链接。适合备课、写教案、做单元设计时查依据。
+- **介绍**：kebiao 把义务教育 14 门学科的课程标准整理成「标准 → 要点」两层：每条标准对应一个学段的一个内容单元，要点逐字取自课标原文并标明页码，旧版编码可以跳到新标准。MCP 服务器提供 10 个只读工具：检索课标、查看标准、列出标准、列出学科、学段目标、标准对应的教材、从教材章节找课标、2025 修订对照、课堂诊断题。每个回答都带 kebiao.org 链接。适合备课、写教案、做单元设计时查依据。
 - **连接方式**：Streamable HTTP，`https://www.kebiao.org/mcp`，无需 API Key
 - **标签**：教育、课程标准、K12、中文、备课
 - **主页**：https://www.kebiao.org

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the WorkBuddy skill and expert zips from docs/ai/workbuddy plus a snapshot of the 课标 要点.
+// Builds the WorkBuddy connector, skill and expert zips from docs/ai/workbuddy plus a snapshot of the 课标 要点.
 // The kebiao connector (docs/ai/workbuddy/connector) is its own asset. The expert declares no MCP dependency:
 // it uses the connector's tools when a teacher has connected it, else reads kebiao over curl/WebFetch,
 // with references/standards-*.md as the offline copy.
@@ -86,7 +86,32 @@ for (const required of ['.codebuddy-plugin/plugin.json', `agents/${expertName}.m
 }
 const expertSize = zipDir(join(BUILD, 'expert'), expertName, expertZip, ['-x', '*/avatars/expert.svg'])
 
+// ---- connector: the folder as it is, checked against open.workbuddy.cn/docs/connector ----
+const connectorName = 'kebiao'
+const connectorSrc = join(SRC, 'connector', connectorName)
+const meta = JSON.parse(readFileSync(join(connectorSrc, 'connector-meta.json'), 'utf8'))
+const servers = JSON.parse(readFileSync(join(connectorSrc, 'mcp.json'), 'utf8')).mcpServers
+const chars = text => [...String(text || '')].length
+const problems = [
+    ...['name', 'name_en', 'description', 'description_zh', 'description_en', 'source', 'examples_zh', 'examples_en'].filter(key => !meta[key] || !meta[key].length).map(key => `connector-meta.json 缺少 ${key}`),
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(meta.source || '') ? '' : 'source 要用小写字母、数字和连字符',
+    chars(meta.name) >= 2 && chars(meta.name) <= 20 ? '' : 'name 要 2–20 个字符',
+    ...['description_zh', 'description_en'].map(key => (chars(meta[key]) >= 20 && chars(meta[key]) <= 100 ? '' : `${key} 要 20–100 个字符（现在 ${chars(meta[key])}）`)),
+    ...['examples_zh', 'examples_en'].map(key => (meta[key]?.length >= 2 && meta[key]?.length <= 5 ? '' : `${key} 要 2–5 个`)),
+    /^\d+\.\d+\.\d+$/u.test(meta.version || '') ? '' : 'version 要写成 1.2.3 这样',
+    Object.keys(servers || {}).length === 1 && servers[meta.source] ? '' : 'mcp.json 只能有一个 Server，key 与 source 相同',
+    servers?.[meta.source]?.type === 'streamableHttp' ? '' : 'mcp.json 的 type 要写 streamableHttp',
+    String(servers?.[meta.source]?.url || '').startsWith('https://') ? '' : 'mcp.json 的地址要用 HTTPS',
+    existsSync(join(connectorSrc, 'icon.svg')) || existsSync(join(connectorSrc, 'icon.png')) ? '' : '缺少 icon.svg 或 icon.png',
+    ...readdirSync(join(connectorSrc, 'skills')).filter(name => !name.startsWith('.')).map(name => (existsSync(join(connectorSrc, 'skills', name, 'SKILL.md')) && /^---\nname: [a-z0-9-]+\ndescription: .+\n/u.test(readFileSync(join(connectorSrc, 'skills', name, 'SKILL.md'), 'utf8')) ? '' : `skills/${name}/SKILL.md 缺少 name 或 description`))
+].filter(Boolean)
+if (problems.length) throw new Error(`connector: ${problems.join('；')}`)
+cpSync(connectorSrc, join(BUILD, 'connector', connectorName), { recursive: true })
+const connectorZip = join(OUT, `workbuddy-connector-${connectorName}.zip`)
+const connectorSize = zipDir(join(BUILD, 'connector'), connectorName, connectorZip)
+
 const mb = n => `${(n / 1024 / 1024).toFixed(2)} MB`
+console.log(`connector ${connectorZip}  ${(connectorSize / 1024).toFixed(1)} KB  (version ${meta.version})`)
 console.log(`skill  ${skillZip}  ${mb(skillSize)}  (limit 3 MB)`)
 console.log(`expert ${expertZip}  ${mb(expertSize)}  (limit 20 MB)`)
 if (skillSize > 3 * 1024 * 1024) throw new Error('skill zip is over 3 MB')

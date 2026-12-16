@@ -304,6 +304,20 @@ export const apiAccessMiddleware: MiddlewareHandler<ApiBindings> = async (c, nex
     await next()
 }
 
+// 目标体检 called as a tool (MCP, plugin API) calls the AI from a route with the larger tools budget, so each such call
+// is also counted against the caller's AI budget, the one the site's own AI routes use.
+export function takeAiBudget(c: Context<ApiBindings>) {
+    const tier = c.get('accessTier') || 'anonymous'
+    const now = Date.now()
+    const clientId = c.req.header('x-forwarded-for') || c.req.header('cf-connecting-ip') || 'local'
+    const bucketKey = `ai:${tier}:${c.get('apiKeyId')}:${clientId}`
+    const bucket = rateBuckets.get(bucketKey)
+    const current = bucket && bucket.resetAt > now ? bucket : { count: 0, resetAt: Math.ceil(now / 60000) * 60000 }
+    current.count += 1
+    rateBuckets.set(bucketKey, current)
+    return current.count <= AI_TIER_LIMITS[tier]
+}
+
 export const rateLimitMiddleware: MiddlewareHandler<ApiBindings> = async (c, next) => {
     const tier = c.get('accessTier') || 'anonymous'
     const isDraftRoute = c.req.path === '/api/v1/lesson-plans/draft'

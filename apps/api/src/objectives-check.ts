@@ -119,8 +119,13 @@ function adapter(objectives: string[], input: ObjectiveCheckInput): StructuredLl
             const record = value && typeof value === 'object' ? value as Record<string, unknown> : {}
             const list = Array.isArray(record.objectives) ? record.objectives as Array<Record<string, unknown>> : null
             if (!list) return null
+            // an answer with none of the objectives in it is no check: left as it is, every objective would read 「找不到依据」
+            if (!objectives.some((_, index) => list.some(item => Number(item?.n) === index + 1))) return null
             const checked = objectives.map((text, index): CheckedObjective => {
-                const answer = list.find(item => Number(item?.n) === index + 1) || {}
+                const answered = list.find(item => Number(item?.n) === index + 1)
+                // an objective the model passed over has not been checked: saying 「找不到依据」 would be a finding it never made
+                if (!answered) return { text, basis: [], from: '', level: null, level_note: '', missing: [], rewrite: '', flags: [{ kind: 'unchecked', message: 'AI 这次没有检查这一条；可以再体检一次，或自己对照要点看。' }] }
+                const answer = answered
                 const basis = [...new Set((Array.isArray(answer.basis) ? answer.basis : []).map(code => String(code).trim()).filter(code => points.has(code)))].slice(0, 2)
                 const fromRaw = String(answer.from || '').trim().replace(/^[「“"]|[」”"]$/gu, '')
                 const from = fromRaw && basis.some(code => squash(points.get(code)!.text).includes(squash(fromRaw))) ? fromRaw.slice(0, 40) : ''

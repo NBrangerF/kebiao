@@ -4,7 +4,7 @@
 // - legacy clients open with initialize and get 2025-11-25 or earlier;
 // - modern clients (2026-07-28) send the version in every request's _meta and the MCP-* headers, with no handshake.
 import type { Context } from 'hono'
-import { KEBIAO_TOOLS, ToolInputError, findTool, runTool, SITE, type ToolContext } from './ai-tools.js'
+import { KEBIAO_TOOLS, ToolBusyError, ToolInputError, findTool, runTool, SITE, type ToolContext } from './ai-tools.js'
 import type { McpMetrics } from './http.js'
 
 const MODERN_VERSION = '2026-07-28'
@@ -12,7 +12,7 @@ const LEGACY_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 const ALL_VERSIONS = [MODERN_VERSION, ...LEGACY_VERSIONS]
 export const MAX_BATCH = 20
 const SERVER_INFO = {
-    name: 'kebiao', title: 'kebiao 课标', version: '1.2.0', websiteUrl: SITE,
+    name: 'kebiao', title: 'kebiao 课标', version: '1.4.0', websiteUrl: SITE,
     description: '中国义务教育课程标准（2022年版2025年修订）原文、页码与教材逐课对应',
     icons: [{ src: `${SITE}/kebiao-mark.svg`, mimeType: 'image/svg+xml' }]
 }
@@ -25,9 +25,9 @@ const META = {
     serverInfo: 'io.modelcontextprotocol/serverInfo'
 }
 const INSTRUCTIONS = [
-    'kebiao 是中国义务教育课程标准（2022年版2025年修订）的结构化索引：14 门学科、655 条标准、2,587 条要点，要点逐字取自课标原文并标明页码；新教材逐课对到要点，附教材原话。所有工具只读，不需要老师的任何个人信息。',
-    '怎么选工具：老师说的是教材里的一课，用 find_textbook_chapter，把老师的原话（如「人教版 八年级上册 光的反射」）直接放进 query；说的是教学内容，用 search_standards；要一条标准的全部要点，用 get_standard；从课标反查教材，用 get_textbook_links；核对老师写的学习目标，用 check_objectives；要课堂诊断题，用 get_check_questions；问 2025 修订改了什么，用 compare_versions。',
-    '引用规则：课标原文、编码、页码、教材原话只复制工具返回的文字，原文一字不改并放在引号里，附工具给出的 kebiao 链接；编码不要自己拼；工具没找到就如实说没找到，不要凭记忆补写。',
+    'kebiao 是中国义务教育课程标准（2022年版2025年修订）的结构化索引：14 门学科、655 条标准、2,587 条要点，要点逐字取自课标原文并标明页码；新教材逐课对到要点，每条注明依据的原话和出处。只收录义务教育 1–9 年级，没有高中。所有工具只读，不需要老师的任何个人信息。',
+    '怎么选工具：老师说的是教材里的一课，用 find_textbook_chapter，把老师的原话（如「人教版 八年级上册 光的反射」）直接放进 query；说的是教学内容，用 search_standards；要一条标准的全部要点，用 get_standard；从课标反查教材，用 get_textbook_links；核对老师写的学习目标，用 check_objectives（只有它调用 AI，约 5–25 秒）；要课堂诊断题，用 get_check_questions；问 2025 修订改了什么，用 compare_versions。',
+    '引用规则：课标原文、编码、页码、教材原话只复制工具返回的文字，原文一字不改并放在引号里，附工具给出的 kebiao 链接；编码不要自己拼；工具没找到、没有收录（如某个教材版本）或没有完成，就如实告诉老师，不要凭记忆补写，也不要拿别的版本或学段代替。',
     '标准句可能是 kebiao 用课标原词的概括（会标明）；教材对应和课堂学习目标是 kebiao 判断，引用时注明「待核验」。',
     'kebiao 整理的数据以 CC BY-NC 4.0 发布：可用于教学、教研、研究等非商业用途，不得商用（商业使用需另行取得许可）；转用时署名「kebiao 课标（https://www.kebiao.org），CC BY-NC 4.0」；课标原文另注教育部《义务教育课程标准（2022年版2025年修订）》。'
 ].join('\n')
@@ -43,7 +43,7 @@ export const MCP_TOOL_LIST = KEBIAO_TOOLS.map(tool => ({
     title: tool.title,
     description: tool.description,
     inputSchema: tool.inputSchema,
-    annotations: { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+    annotations: { title: tool.title, readOnlyHint: true, destructiveHint: false, idempotentHint: !tool.callsAi, openWorldHint: Boolean(tool.callsAi) }
 }))
 
 async function callTool(message: JsonRpcMessage, ctx: ToolContext) {
@@ -52,10 +52,12 @@ async function callTool(message: JsonRpcMessage, ctx: ToolContext) {
     const args = (message.params?.arguments && typeof message.params.arguments === 'object') ? message.params.arguments as Record<string, unknown> : {}
     try {
         const out = await runTool(tool, args, ctx)
-        return { content: [{ type: 'text', text: out.text }], structuredContent: out.data, isError: false }
+        // Text only. A client that is given structured content may show the model that instead of the text, and the
+        // raw data has none of the text's 待核验 and source notes; the same data is served as JSON by /api/v1/plugin/*.
+        return { content: [{ type: 'text', text: out.text }], isError: false }
     } catch (error) {
         // A caller mistake is a tool result the model can read and correct; anything else is an internal error.
-        if (error instanceof ToolInputError) return { content: [{ type: 'text', text: error.message }], isError: true }
+        if (error instanceof ToolInputError || error instanceof ToolBusyError) return { content: [{ type: 'text', text: error.message }], isError: true }
         return { content: [{ type: 'text', text: 'kebiao 暂时无法完成这次查询，请稍后再试。' }], isError: true }
     }
 }
@@ -152,8 +154,9 @@ function describeCall(c: Context, messages: JsonRpcMessage[]): McpMetrics {
 
 export async function handleMcp(c: Context, ctx: ToolContext) {
     if (badOrigin(c.req.header('origin'))) return c.json(failure(null, -32600, 'Forbidden origin'), 403)
-    if (c.req.method === 'GET') {
-        // No server-to-client stream is offered; a browser visit gets a short pointer instead.
+    if (c.req.method !== 'POST') {
+        // No server-to-client stream is offered and there is no session to end (GET, DELETE); a browser visit gets a
+        // short pointer instead.
         return c.json({ name: 'kebiao 课标 MCP 服务器', endpoint: `${SITE}/mcp`, transport: 'streamable-http (POST JSON-RPC)', protocol_versions: ALL_VERSIONS, tools: MCP_TOOL_LIST.map(t => t.name), docs: `${SITE}/llms.txt` }, 405, { allow: 'POST' })
     }
     let body: unknown

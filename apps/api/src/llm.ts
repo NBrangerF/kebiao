@@ -441,7 +441,10 @@ async function callStructuredLlm<T>(
                     && index === 0
                     && [400, 404, 405, 422, 501].includes(response.status)
                 if (canFallback) continue
-                const text = await response.text().catch(() => '')
+                const text = await response.text().catch(error => {
+                    if (controller.signal.aborted) throw error
+                    return ''
+                })
                 const retryAfter = retryAfterMs(response.headers.get('retry-after'))
                 return {
                     ...base,
@@ -454,7 +457,11 @@ async function callStructuredLlm<T>(
                     ...(retryAfter !== undefined ? { retry_after_ms: retryAfter } : {})
                 }
             }
-            const payload = await response.json().catch(() => null)
+            // an answer that began and whose body never finished is the time running out, not JSON that does not fit
+            const payload = await response.json().catch(error => {
+                if (controller.signal.aborted) throw error
+                return null
+            })
             const output = adapter.validate(parseJsonText(extractResponseText(payload, protocol)))
             if (!output) {
                 return {
@@ -482,7 +489,7 @@ async function callStructuredLlm<T>(
             latency_ms: Math.round((performance.now() - started) * 100) / 100
         }
     } catch (error) {
-        const timedOut = error instanceof Error && error.name === 'AbortError'
+        const timedOut = controller.signal.aborted || (error instanceof Error && error.name === 'AbortError')
         return {
             ...base,
             status: timedOut ? 'timeout' : 'provider_error',
